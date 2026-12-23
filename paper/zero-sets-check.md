@@ -12,7 +12,7 @@ The report read an earlier source than the file in this folder.
 
 How they differ:
 
-- After the report seven lines were changed for its minor issues. No checker has read the changed lines.
+- After the report seven lines were changed for its minor issues. A later reading by an AI model of these seven lines found them correct; it did not read the rest of the text. Two suggestions below, for lines 36 and 229, were not applied; that reading found both lines true as they stand.
 - For this release the comment lines, the label on each page, the notice, the section on provenance and the document data were added, the reference list was written into the source, and one sentence on who takes responsibility was removed.
 
 Line numbers and section numbers in the report refer to the source that it read. Links to files which are not in this repository are written as plain words.

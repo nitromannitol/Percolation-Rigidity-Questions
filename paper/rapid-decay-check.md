@@ -9,12 +9,12 @@ The reports read earlier sources than the file in this folder.
 | read in part 1 | `d69838b4bcac13a61ba21efc0bda065cb9896b6968f7d55279038f5293746ae1` |
 | read in part 2 | `2079e51cb46e179c4d193bb91b19c324a8455b609bbc617dcb92fddd9af462f2` |
 | after the changes made for part 2 | `c635498b331df8557d39c0ce69052cf73a23bf76dabfe7e770fd1454d0e3e548` |
-| `rapid-decay.tex` in this folder | `358f6cb80cd46b9b99ede0c93183db22cb9b786461f5b2c9720b62c5c653b672` |
+| `rapid-decay.tex` in this folder | `bd9217570d59d8e737519286eebeb90f352fe2cddcb668d2a19672e85e45cd0f` |
 
 How they differ:
 
 - Between part 1 and part 2 the text was revised for the points of part 1.
-- After part 2 three paragraphs were changed for its two points: step 2 of the outline, the opening of Section 3 and step 1 of the proof of Proposition 4.1. No checker has read the changed paragraphs.
+- After part 2 three paragraphs were changed for its two points: step 2 of the outline, the opening of Section 3 and step 1 of the proof of Proposition 4.1. A later reading by an AI model of the three changed paragraphs found the change in step 1 of the proof of Proposition 4.1 correct and found the other two, both summaries of the proof, short of one clause; no proof, numbered statement or constant was affected. Both summaries were then replaced by the sentences which that reading proposed. The new wording was not read again.
 - For this release the comment lines, the label on each page, the notice, the section on provenance and the document data were added, the reference list was written into the source, and one sentence on who takes responsibility was removed.
 
 Line numbers and section numbers in the reports refer to the source that each report read. Links to files which are not in this repository are written as plain words.

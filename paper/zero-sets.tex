@@ -1,0 +1,315 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.2 Astra; exposition by Claude Opus 5.5
+% summary: A nonconstant harmonic function on the planar supercritical percolation cluster which takes the values 0 and 1 on sets of positive density, a counterexample to Problem 1.7 of Bou-Rabee, Cooperman and Dario in dimension two.
+% cites-repo: none
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Cinf}{\mathscr{C}_\infty}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Zero sets of harmonic functions on the planar cluster]{Harmonic functions on the planar percolation cluster can vanish on a set of positive density}
+\author{}
+\date{Draft of November 25, 2026}
+
+\hypersetup{pdftitle={Harmonic functions on the planar percolation cluster can vanish on a set of positive density},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\begin{document}
+
+\begin{abstract}
+On the infinite cluster of supercritical bond percolation on the square lattice, we construct a nonconstant harmonic function that vanishes on a set of positive density and equals one on another set of positive density. This answers negatively a question of Bou-Rabee, Cooperman and Dario (2025), who asked whether a harmonic function on the cluster that is bounded on a set of positive density must be constant. The function is constant on the cluster inside each square of a fixed sequence of separated squares, and one random index works for every choice of constants: the constants can be prescribed arbitrarily on all squares beyond it. The key estimate is that a finitely supported function on the planar cluster whose support is connected (allowing steps of length two), has a large diameter $D$ and lies within distance $10D$ of the origin has a nonzero Laplacian at no fewer than a constant multiple of $D$ sites. The same estimate shows that every nonzero harmonic function on the planar cluster is nonzero on a set of density bounded below.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models. Their only checks were by other AI agents, and the text was changed in a few places after the last of these checks. No person has verified the proofs, and no independent human referee has examined this text. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked. This version: 25 November 2026.\par\medskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Harmonic functions on the planar percolation cluster can vanish on a set of positive density.} Produced with AI agents run by A.~Bou-Rabee. Version of 25 November 2026. \url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section{Introduction}\label{s.intro}
+
+Declare each nearest-neighbor edge of $\Z^d$ open with probability $\pp\in(\pp_c(d),1)$, independently, where $\pp_c(d)$ is the critical probability of bond percolation on $\Z^d$, and let $\Cinf$ be the unique infinite cluster of open edges. We write $x\sim y$ if $\{x,y\}$ is an open edge with $x,y\in\Cinf$. A function $u\colon\Cinf\to\R$ is \textbf{harmonic} at $x$ if $\Delta u(x)=0$, where $\Delta u(x)\coloneqq\sum_{y\sim x}(u(y)-u(x))$ is the graph Laplacian of the cluster, and harmonic if it is harmonic at every vertex. Following~\citet*{BCD}, we say that a set $A\subset\Cinf$ has \textbf{positive density} if $\liminf_{N\to\infty}|B_N|^{-1}|A\cap B_N|>0$, where $B_N$ is the set of points of $\Z^d$ in the closed Euclidean ball of radius $N$ centered at the origin and $|\cdot|$ denotes cardinality.
+
+\citet*[Problem~1.7]{BCD} asked whether a harmonic function $h$ on $\Cinf$ must be constant if there is $M<\infty$ such that the set $\{x\in\Cinf:|h(x)|\leq M\}$ has positive density. On $\Z^2$ the answer depends on the density. \citet*[Theorem~1.1]{BLMS} proved that there is $\varepsilon>0$ such that a harmonic function $h$ on $\Z^2$ is constant if, for every sufficiently large axis-parallel lattice square $Q$ centered at the origin, $|h|\leq1$ on a $(1-\varepsilon)$ portion of $Q$. They also showed that this fails for $\varepsilon=\nf12$: there is a nonzero harmonic function on $\Z^2$ that vanishes on a half-plane \citep[Section~1.2]{BLMS}. On $\Z^d$ with $d\geq3$ there is a nonzero harmonic function whose zero set has density one \citep[Remark~1.3]{BLMS}. These examples use the exact symmetries of the lattice, and~\citet*{BCD} pointed out that a positive answer to their question would have to use the randomness of the cluster.
+
+\subsection{Main results}\label{s.results}
+
+We show that the answer is negative in two dimensions. The counterexample comes from the following interpolation theorem. Write $|x|_\infty$ for the $\ell^\infty$ norm, $Q_r(x)\coloneqq\{y\in\Z^2:|y-x|_\infty\leq r\}$ for the square of radius $r$ centered at $x$, and $e_1=(1,0)$, $e_2=(0,1)$.
+
+\begin{theorem}\label{t.interp}
+Let $d=2$ and $\pp\in(\pp_c(2),1)$. There is $a(\pp)\in(0,\nf1{32})$ such that, for the squares
+\begin{equation}\label{e.squares}
+I_j\coloneqq Q_{\lfloor a2^j\rfloor}(2^je_1)\,, \qquad j\geq1\,,
+\end{equation}
+and the smallest integer $j_0$ with $\lfloor a2^{j_0}\rfloor\geq2$, the following holds almost surely. There is an integer $J\geq j_0$ such that, for every sequence $(c_j)_{j\geq J}$ of real numbers, there exists a harmonic function $h\colon\Cinf\to\R$ with $h=0$ on $\Cinf\cap I_j$ for every $j_0\leq j<J$ and $h=c_j$ on $\Cinf\cap I_j$ for every $j\geq J$. If every $c_j$ is rational, then $h$ can be chosen to take rational values.
+\end{theorem}
+
+The squares in~\eqref{e.squares} are deterministic, pairwise disjoint and far apart: the square $I_j$ has radius $\lfloor a2^j\rfloor$ and, for $j\geq2$, distance of order $2^j$ from $I_{j-1}$. The squares and $j_0$ are deterministic. The cutoff $J$ may depend on the environment, and it works for every sequence $(c_j)_{j\geq J}$. Choosing alternating constants gives the counterexample.
+
+\begin{theorem}\label{t.counter}
+Let $d=2$ and $\pp\in(\pp_c(2),1)$. Almost surely there is a nonconstant harmonic function $h\colon\Cinf\to\Q$ such that the sets $\{x\in\Cinf:h(x)=0\}$ and $\{x\in\Cinf:h(x)=1\}$ both have positive density.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t.counter}, assuming Theorem~\ref{t.interp}]
+Apply Theorem~\ref{t.interp} with $c_j=0$ for even $j$ and $c_j=1$ for odd $j$. By the density estimate~\eqref{e.density} below, a consequence of~\citet*[Proposition~A.1]{DG}, and the Borel--Cantelli lemma, almost surely $|\Cinf\cap I_j|\geq c\,4^j$ for every sufficiently large $j$, where $c(\pp)>0$. For large $N$, let $j$ be the largest integer with $I_j\subset B_N$. Then $I_{j-1}\subset B_N$ as well, $2^{j-1}\geq N/8$, and one of $j,j-1$ is even and the other odd. Hence both level sets contain at least $c\,4^{-4}N^2$ sites of $B_N$.
+\end{proof}
+
+The construction prescribes values only on the selected squares. Too many zeros do force a harmonic function to vanish, and this holds throughout the supercritical phase.
+
+\begin{theorem}\label{t.nonzero}
+Let $d=2$ and $\pp\in(\pp_c(2),1)$. There is $c(\pp)>0$ such that, almost surely, every harmonic function $h\colon\Cinf\to\R$ that is not identically zero satisfies
+\begin{equation*}
+\liminf_{N\to\infty}|B_N|^{-1}\bigl|\{x\in\Cinf\cap B_N:h(x)\neq0\}\bigr|\geq c\,.
+\end{equation*}
+\end{theorem}
+
+Let $\theta(\pp)$ be the probability that the origin belongs to $\Cinf$, so that $|\Cinf\cap B_N|/|B_N|\to\theta(\pp)$ almost surely by the ergodic theorem. Theorem~\ref{t.nonzero} says that a harmonic function on the planar cluster vanishes identically if its zero set $Z$ satisfies $\limsup_{N\to\infty}|B_N|^{-1}|Z\cap B_N|>\theta(\pp)-c(\pp)$. On periodic planar graphs with positive conductances, \citet*[Theorem~1.3]{BCG} proved that, for all sufficiently large $n$, a function harmonic on the graph-metric ball $B_{2n}$ and vanishing on all but a small fraction of it vanishes on $B_n$. Theorem~\ref{t.nonzero} is a global counterpart on the cluster.
+
+\subsection{Strategy}\label{s.idea}
+
+The starting point is an exact criterion for interpolation by harmonic functions. A harmonic function $h$ with prescribed values $g$ on a set $A\subset\Cinf$ exists if and only if every finitely supported $v\colon\Cinf\to\R$ whose Laplacian vanishes outside $A$ satisfies $\sum_{y\in A}g(y)\Delta v(y)=0$ (Lemma~\ref{l.dual}). Necessity is summation by parts. Sufficiency is linear algebra on the space of finitely supported functions.
+
+For the squares $I_j$, let $A_j$ be the set of sites of $\Cinf$ on the boundary of $I_j$, take $A\coloneqq\bigcup_{j\geq j_0}A_j$, prescribe $c_j$ on $A_j$ for $j\geq J$ and zero for $j_0\leq j<J$, and call $\sum_{y\in A_j}\Delta v(y)$ the net charge of $v$ on $A_j$. For arbitrary constants $c_j$, the criterion asks exactly that every such $v$ has zero net charge on $A_j$ for every $j\geq J$. A finitely supported function whose Laplacian lives on a single boundary has total charge zero there, because $\sum_x\Delta v(x)=0$. Call a site where $\Delta v\neq0$ a \textbf{source} of $v$. So the danger is a function whose support has a component, connected at distance two, with sources on the boundaries of two different squares. If $j$ is the largest index of a boundary carrying a source of this component and $j\geq J$, then the component has diameter at least $2^j/3$, while its Laplacian is supported on boundaries with at most $16a2^j$ sites in total, and Proposition~\ref{p.sources} excludes it. Components with sources only on the boundaries of the squares with $j<J$ pair to zero with the prescribed zero values there.
+
+The main estimate rules this out (Proposition~\ref{p.sources}). Almost surely, a finitely supported $v$ whose support is connected (allowing steps of length two) and has diameter $D$, and which lies not too far from the origin, has $\Delta v\neq0$ at no fewer than $D/C(\pp)$ sites, once $D$ exceeds a random threshold. We choose $a$ with $16aC<\nf13$. We prove Proposition~\ref{p.sources} in Section~\ref{s.sources}, as follows.
+\begin{enumerate}
+\item Cover the plane by square tiles of a large side $K$, and walk along the outer boundary of the union of the tiles near the support of $v$. The boundary has at least $D/K$ edges. A Peierls argument shows that at least half of them border two good tiles: open paths cross the central squares of the neighboring tiles, and large open paths near the tile are connected to each other locally. The local connectivity comes from the well-connectedness estimate of~\citet*[Proposition~2.3]{BCD}.
+\item At the inside tile of a selected boundary edge, local connectivity gives an open path from outside the support of $v$ to the support. The first nonzero value of $v$ along it is preceded by a zero $z$ of $v$. Either $\Delta v(z)\neq0$, or $z$ has a neighbor where $v$ is positive and a neighbor where $v$ is negative.
+\item Each connected component of $\{v>0\}$ or $\{v<0\}$ is finite and contains a site where $\Delta v\neq0$. For the paths of the second step, which lie in disjoint regions, planarity bounds the number whose zero $z$ is of the second kind by twice the number of these components, through Euler's bound on the edges of a planar bipartite graph. This step is related to the topological lemma of~\citet*[Lemma~2.1]{BCG}.
+\end{enumerate}
+The proof of Theorem~\ref{t.interp}, in Section~\ref{s.interp}, combines the criterion with Proposition~\ref{p.sources}. Theorem~\ref{t.nonzero}, proved in Section~\ref{s.nonzero}, applies Proposition~\ref{p.sources} to the restriction of $h$ to a large square: after replacing $h$ by $-h$ if necessary, the connected component of $\{h>0\}$ through a fixed site where $h>0$ reaches the boundary of the square, and the Laplacian of the restriction lives on the two shells of sites on either side of the boundary.
+
+\begin{remark}\label{r.lattice}
+The proofs use the cluster only through the local connectivity in the first step and the volume lower bound in the proof of Theorem~\ref{t.counter}. On $\Z^2$, with every edge open, the local connectivity holds at every tile, so every multiple of four $K\geq4$ works with $s_0=1$ in the proof of Proposition~\ref{p.sources}, and $|I_j|=(2\lfloor a2^j\rfloor+1)^2$ replaces the volume lower bound. The same arguments then give Theorems~\ref{t.interp}--\ref{t.nonzero} for $\Z^2$ in place of $\Cinf$, with deterministic $\mathcal X_0$ and $J$; in Theorem~\ref{t.nonzero} the scale beyond which the bound holds can still depend on $h$. On $\Z^2$ much larger zero sets are known, as recalled above, but the construction of Theorem~\ref{t.interp} works equally for the Laplacian of the lattice and for that of the irregular cluster.
+\end{remark}
+
+In dimension $d\geq3$ the present argument leaves the question of~\citet*{BCD} open. The criterion holds in every dimension, and it reduces the construction to ruling out charge transfer between distant cubes. Two things fail: the planar count in the third step, and the boundaries of the cubes, which have of order $2^{j(d-1)}$ sites and so outgrow the diameter bound (Section~\ref{s.higher}).
+
+\subsection*{Use of artificial intelligence}
+
+Bou-Rabee, Cooperman and Dario posed the question answered here in~\citet*[Problem~1.7]{BCD}. Notes from earlier explorations with language models, dated August 2026, proved the conclusion of Theorem~\ref{t.nonzero} for $\pp$ close to one, by combining the topological lemma of~\citet*{BCG} with a Peierls estimate, and recorded several unsuccessful constructions of counterexamples. In November 2026, at the direction of the author, a GPT-6.2 Astra agent was given~\citet*{BCD}, the earlier notes and the question, and found the arguments of this paper, including Proposition~\ref{p.sources} and the interpolation on separated squares. Independent runs of GPT-6.2 Sol audited the arguments and this paper, and Claude Opus~5.5 set up the runs and wrote the exposition.
+
+\section{Preliminaries}\label{s.prelim}
+
+\subsection{Notation}\label{s.notation}
+
+From now on $d=2$, except in Section~\ref{s.higher}. We write $|x|_\infty$ for the $\ell^\infty$ norm on $\R^2$, $\diam_\infty$ and $\dist_\infty$ for the corresponding diameter and distance, and $Q_r(x)$ and $Q_r\coloneqq Q_r(0)$ for lattice squares as in Section~\ref{s.results}. A function $v\colon\Cinf\to\R$ is extended by zero to $\Z^2$ when we speak of its support $\supp v\coloneqq\{x:v(x)\neq0\}$. A set $S\subset\Z^2$ is \textbf{connected at distance two} if any two of its points are joined by a sequence of points of $S$ with consecutive points at $\ell^\infty$ distance at most two. Every finite set is the disjoint union of its components connected at distance two. We identify $\Z^2$ with the integer points of the plane, and an edge with the closed unit segment joining its endpoints. For $x\in\Cinf$, $\one_x$ is the indicator of $\{x\}$, and $B_r(z)$ is the set of points of $\Z^2$ in the closed Euclidean ball of radius $r$ centered at $z$.
+
+For a finitely supported $v\colon\Cinf\to\R$, the Laplacian $\Delta v$ is finitely supported and
+\begin{equation}\label{e.zero-sum}
+\sum_{x\in\Cinf}\Delta v(x)=\sum_{x\in\Cinf}\sum_{y\sim x}\bigl(v(y)-v(x)\bigr)=0\,,
+\end{equation}
+since each open edge contributes two opposite terms. If moreover $h\colon\Cinf\to\R$ is arbitrary, summation by parts gives $\sum_x h(x)\Delta v(x)=\sum_x v(x)\Delta h(x)$.
+
+The restriction of a finitely supported function to the components of its support separates the Laplacian. Let $S_1,\dots,S_k$ be the components of $\supp v$ connected at distance two, and $v_i\coloneqq v\one_{S_i}$. The function $\Delta v_i$ vanishes outside the set of sites at $\ell^1$ distance at most one from $S_i$. A site at $\ell^1$ distance at most one from both $S_i$ and $S_\ell$ would give points of $S_i$ and $S_\ell$ at $\ell^\infty$ distance at most two, so these sets are disjoint for $i\neq\ell$. Since $\Delta v=\sum_i\Delta v_i$, it follows that
+\begin{equation}\label{e.split}
+\{x:\Delta v_i(x)\neq0\}\subset\{x:\Delta v(x)\neq0\}\qquad\text{for every }1\leq i\leq k\,.
+\end{equation}
+
+\subsection{Inputs from percolation}\label{s.inputs}
+
+For a square $Q\subset\Z^2$, let $\mathscr C_*(Q)$ be the largest connected component of open edges contained in $Q$, with ties broken by a deterministic rule. Following~\citet*[Section~2.3]{BCD}, a square $Q$ is \textbf{crossing} if each pair of opposite sides of $Q$ is joined by a path in $\mathscr C_*(Q)$, and the square $Q_R(x)$ is \textbf{well-connected} if $R^{\nf1{400}}\leq R/100$, $Q_R(x)$ is crossing, and every square $Q_M(y)$ with $M\in[R^{\nf1{400}}/2,R/10]$ that intersects $Q_R(x)$ is crossing and has the property that every open path in $Q_M(y)$ with at least $M/100$ edges is connected by an open path in $Q_M(y)$ to $\mathscr C_*(Q_M(y))$. We index squares as~\citet*{BCD} do; they describe the index as a side length, and the application below is valid under either reading. By~\citet*[Proposition~2.3]{BCD}, there are $c(\pp)>0$, $C(\pp)<\infty$ and $s>0$ such that, for every $x\in\Z^2$ and $R\geq1$,
+\begin{equation}\label{e.wc}
+\PP[Q_R(x)\text{ is well-connected}]\geq1-C\exp(-cR^s)\,.
+\end{equation}
+We also use a density estimate: there are $c(\pp)>0$ and, for every $z\in\Z^2$, a random variable $\mathcal X(z)$ with $\PP[\mathcal X(z)>r]\leq C\exp(-cr^s)$ for every $r\geq1$, such that
+\begin{equation}\label{e.density}
+|\Cinf\cap B_r(z)|\geq cr^2\qquad\text{for every }r\geq\mathcal X(z)\,.
+\end{equation}
+This follows from~\citet*[Proposition~A.1]{DG}, which bounds by $C\exp(-c3^{ms})$ the probability that a triadic cube of side length $3^m$ contains fewer than $\theta(\pp)3^{2m}/2$ sites of $\Cinf$. By stationarity the same bound holds, uniformly in $z$, for the cube of side length $3^m$ centered at $z$. Call the scale $m$ bad at $z$ if this cube contains fewer than $\theta(\pp)3^{2m}/2$ sites of $\Cinf$, and let $\mathcal X(z)$ be $3^{m+1}$ for the largest bad scale $m$ at $z$, or $1$ if there is none. Summing the tail bound over $m$ gives the bound on $\PP[\mathcal X(z)>r]$, and in particular $\mathcal X(z)<\infty$ almost surely. For $3^m\leq r<3^{m+1}$ with $3^m\geq\mathcal X(z)$, the cube of side length $3^m$ centered at $z$ lies in $B_r(z)$ and contains at least $\theta(\pp)r^2/18$ sites of $\Cinf$.
+
+\section{Sources of a finitely supported function}\label{s.sources}
+
+In this section we prove the main estimate. It says that a finitely supported function on the planar cluster with a large connected support has many sites where its Laplacian does not vanish.
+
+\begin{proposition}\label{p.sources}
+Let $d=2$ and $\pp\in(\pp_c(2),1)$. There are $C(\pp)<\infty$ and an almost surely finite random variable $\mathcal X_0$ such that, almost surely, the following holds for every finitely supported $v\colon\Cinf\to\R$ with $\supp v$ connected at distance two. Let $D\coloneqq\diam_\infty\supp v$. If $D\geq\mathcal X_0$ and $\dist_\infty(0,\supp v)\leq10D$, then
+\begin{equation}\label{e.sources}
+D\leq C\,\bigl|\{x\in\Cinf:\Delta v(x)\neq0\}\bigr|\,.
+\end{equation}
+\end{proposition}
+
+The values of $v$ are arbitrary real numbers of either sign, and $\mathcal X_0$ does not depend on $v$. The proof has four steps. We first find good tiles along every long coarse contour (Step~1). We then walk along the outer boundary of the tiles near $\supp v$ (Step~2). At each good tile on it, an open path from outside the support reaches the support (Step~3). Planarity bounds the number of these paths whose first contact with the support does not produce a site where $\Delta v\neq0$ (Step~4).
+
+\begin{proof}
+Let $K$ be a large multiple of four, to be chosen depending only on $\pp$. For $i\in\Z^2$, the \textbf{tile} $T_i\coloneqq Ki+[-\nf K2,\nf K2)^2$ is half-open, so that each site of $\Z^2$ lies in exactly one tile. Its closure $\overline T_i$ is a closed square in the plane, and its central square is the lattice square $Q_{K/4}(Ki)$. Let $B_i\coloneqq Q_{10K}(Ki)$. The sides of the closed tiles are the \textbf{coarse edges}, and each coarse edge lies on the boundary of exactly two closed tiles. The tile $T_i$ is \textbf{good} if the following hold.
+\begin{enumerate}
+\item[(G1)] For each of the four tiles $T_{i\pm e_1},T_{i\pm e_2}$, its central square contains an open path joining two opposite sides.
+\item[(G2)] Any two open paths in $B_i$, each of $\ell^\infty$ diameter at least $K/5$, are joined by an open path in $B_i$.
+\end{enumerate}
+Both properties depend only on the edges with both endpoints in $B_i$. Let $q_K$ be the probability that $T_0$ is not good. If $Q_{500K}$ is well-connected, then $T_0$ is good. Indeed, the central squares in~(G1) are $Q_{K/4}(\pm Ke_1)$ and $Q_{K/4}(\pm Ke_2)$, and $B_0=Q_{10K}$. The indices $K/4$ and $10K$ lie in $[(500K)^{\nf1{400}}/2,50K]$ once $K$ is large, so these squares are crossing. An open path of diameter at least $K/5$ has at least $K/5\geq10K/100$ edges, so both paths in~(G2) are connected to $\mathscr C_*(B_0)$ inside $B_0$. If the indices are read as side lengths, the same argument applies to $Q_{1000K}$ with the indices $K/2$ and $20K$, which lie in $[(1000K)^{\nf1{400}}/2,100K]$, and the path threshold $20K/100=K/5$. By~\eqref{e.wc}, $q_K\to0$ as $K\to\infty$.
+
+\emph{Step 1.} We show that, for $K$ large, almost surely there is an integer $s_0$ with the following property: for every $s\geq s_0$, every connected set $\Gamma$ of $s$ coarse edges that meets $Q_{30Ks}$ contains at least $s/2$ coarse edges both of whose bordering tiles are good. Fix such a set $\Gamma$. If the property fails for $\Gamma$, then more than $s/2$ of its edges border a tile that is not good. Each tile borders four coarse edges, so at least $s/8$ distinct tiles that are not good border $\Gamma$, among at most $2s$ tiles bordering $\Gamma$. One of the $625$ residue classes of $i$ modulo $25$ contains at least $s/5000$ of them. For distinct $i,i'$ in one residue class, $|Ki-Ki'|_\infty\geq25K$, so the squares $B_i$ and $B_{i'}$ are disjoint and the events that $T_i$ and $T_{i'}$ are good are independent. Hence the probability that the property fails for $\Gamma$ is at most $625\cdot2^{2s}q_K^{s/5000}$. There are at most $C_0^s$ connected sets of $s$ coarse edges containing a given coarse edge, where $C_0$ is numerical, and at most $Cs^2$ coarse edges meet $Q_{30Ks}$. We choose $K$ so large that $q_K^{\nf1{5000}}\leq(8C_0)^{-1}$. The probability that the property fails for some $\Gamma$ of size $s$ is then at most $Cs^22^{-s}$, which is summable in $s$. By the Borel--Cantelli lemma, almost surely only finitely many sizes $s$ have a failing set $\Gamma$, and we let $s_0$ be one plus the largest such size, or $s_0=1$ if there is none. We set $\mathcal X_0\coloneqq Ks_0$.
+
+\emph{Step 2.} We find many good tiles along the outer boundary of the tiles near $\supp v$. Let $S\coloneqq\supp v$, assume $D\geq\mathcal X_0$ and $\dist_\infty(0,S)\leq10D$, and let $m$ be the number of sites where $\Delta v\neq0$. Let $U$ be the union of the closed tiles $\overline T_i$ over all $i$ with $|i-i'|_\infty\leq1$ for some tile $T_{i'}$ that meets $S$. Since $S$ is connected at distance two and $K\geq4$, the tiles meeting $S$ form a set of tiles in which consecutive tiles can be chosen at $\ell^\infty$ distance one, and adding their neighbors makes $U$ a union of closed tiles connected through common sides. Let $F$ be the unbounded component of $\R^2\setminus U$, and let $\Gamma$ be the set of coarse edges contained in the boundary of $F$. The sides of the closed tiles in $U$ form a finite connected plane graph, and $\Gamma$ is the set of edges of the closed walk around its outer face, so $\Gamma$ is connected. Let $s\coloneqq|\Gamma|$. Each edge of $\Gamma$ borders a tile of $U$ on one side and $F$ on the other, so the walk traverses it once and has $s$ steps of length $K$. The walk visits the extreme points of $U$ in each coordinate direction, so $D\leq\diam_\infty U\leq Ks$. In particular $s\geq s_0$, and $\Gamma$ meets $Q_{30Ks}$ because $U$ lies within $\ell^\infty$ distance $\diam_\infty U$ of $S$, which meets $Q_{10D}$. By Step~1, at least $s/2$ edges of $\Gamma$ have both bordering tiles good.
+
+Each edge $g\in\Gamma$ borders one closed tile contained in $U$, the \textbf{inside tile} $T_{i(g)}$, and one tile whose interior lies in $F$, the \textbf{outside tile} $T_{o(g)}$. Among the edges of $\Gamma$ with both bordering tiles good, we select greedily edges $g_1,\dots,g_r$ such that the squares $B_{i(g_k)}$ are at $\ell^\infty$ distance at least two from one another. Two such squares at distance less than two satisfy $|i-i'|_\infty\leq20$, and each tile is the inside tile of at most four edges, so each selection excludes at most $4\cdot41^2$ edges. Hence $r\geq c_0s$ with $c_0\coloneqq(8\cdot41^2)^{-1}$.
+
+\emph{Step 3.} We construct, for each selected edge, an open path from outside $S$ to $S$. Fix a selected edge $g$, and write $i=i(g)$ and $o=o(g)$. The outside tile is not in $U$, so neither it nor any of its eight neighboring tiles meets $S$, and $v=0$ on these nine tiles. The inside tile is in $U$, so there is $w\in S$ with $|w-Ki|_\infty\leq\nf{3K}2$. Since $w\in\Cinf$, there is an open path from $w$ to infinity, and its initial segment up to its first exit from $Q_{5K}(Ki)$ lies in $B_i$ and has diameter at least $K/5$. Since $T_o$ is one of the four neighbors of $T_i$, property~(G1) of $T_i$ gives an open path in the central square of $T_o$ of diameter at least $K/2-1\geq K/5$. By~(G2), the two paths are joined by an open path in $B_i$. Concatenating and erasing loops, we obtain a simple open path $\gamma_g$ in $B_i$ from a site $y_g$ of the central square of $T_o$ to $w$. Let $x_g$ be the first site of $\gamma_g$ with $v(x_g)\neq0$, let $z_g$ be the site before it, and let $\beta_g$ be the part of $\gamma_g$ from $y_g$ to $z_g$, on which $v$ vanishes. If $\Delta v(z_g)\neq0$, we call $g$ \textbf{charged}. Otherwise, since $v(z_g)=0$, we have $\sum_{y\sim z_g}v(y)=\Delta v(z_g)=0$, and $v(x_g)\neq0$, so $z_g$ has a neighbor $x_g^+$ with $v(x_g^+)>0$ and a neighbor $x_g^-$ with $v(x_g^-)<0$. Distinct selected edges have disjoint squares $B_i$, so they have distinct sites $z_g$, and at most $m$ selected edges are charged.
+
+\emph{Step 4.} We show that at most $2m$ selected edges are not charged. The \textbf{sign components} of $v$ are the connected components of the subgraphs of $\Cinf$ induced by $\{v>0\}$ and by $\{v<0\}$, and we let $n$ be their number. Each sign component $P$ is finite and is joined by at least one open edge to $\Cinf\setminus P$, because $\Cinf$ is infinite and connected. If $v>0$ on $P$, then
+\begin{equation*}
+\sum_{x\in P}\Delta v(x)=\sum_{x\in P,\ y\notin P,\ x\sim y}\bigl(v(y)-v(x)\bigr)<0\,,
+\end{equation*}
+since every term is negative, and similarly with the opposite sign if $v<0$ on $P$. Hence each sign component contains a site where $\Delta v\neq0$, and $n\leq m$.
+
+Let $t$ be the number of selected edges that are not charged. If $t=0$ there is nothing to prove, so assume $t\geq1$. For each such edge $g$, the site $y_g$ lies in the interior of the closed tile $\overline T_{o(g)}$, and this interior is contained in $F$. Since $F$ is open and connected, there is a connected finite union $E$ of line segments in $F$ that contains all these sites $y_g$, and we may take $E$ to meet the edges of $\Z^2$ at finitely many points. Every point within Euclidean distance one of $S$ lies in the interior of $U$, by the enlargement by one tile in the definition of $U$. Hence $E$ meets no sign component, no site $z_g$ and none of the segments from $z_g$ to $x_g^\pm$. Let $\beta_g'$ be the part of the curve $\beta_g$ from its last point in $E$ to $z_g$. The following sets are pairwise disjoint: $E$; the sign components, each viewed as the union of its sites and open edges; and the curves $\beta_g'$ with their first points removed. Indeed, the curves $\beta_g'$ lie in disjoint squares $B_{i(g)}$, and they meet no sign component because $v$ vanishes at their sites and two edges of $\Z^2$ meet only at common endpoints. The segments from $z_g$ to $x_g^+$ and to $x_g^-$ meet these sets only at their endpoints, by the same two facts.
+
+Let $p_g$ be the first point of $\beta_g'$, which lies in $E$, and choose a point $q_g$ of $\beta_g'$ strictly between $p_g$ and $z_g$. The union of $E$, the sign components, the curves $\beta_g'$ and the segments from $z_g$ to $x_g^\pm$ is a finite plane graph once the endpoints of the segments of $E$, their mutual intersections, the points $p_g$, $q_g$ and the intersections of $E$ with edges of $\Z^2$ are taken as vertices. Contract $E$ to one vertex $X$, each sign component to one vertex, and, for each $g$, the part of $\beta_g'$ from $q_g$ to $z_g$ to one vertex $b_g$. The arc of $\beta_g'$ from $p_g$ to $q_g$ becomes a path from $X$ to $b_g$ whose interior vertices have degree two; suppressing them turns it into one edge from $b_g$ to $X$. Contracting disjoint connected subgraphs of a plane graph gives a planar graph. Keeping, for each $g$, the edge from $b_g$ to $X$ and the edges from $b_g$ to the sign components of $x_g^+$ and of $x_g^-$, we obtain a simple planar bipartite graph. Its vertex classes are $\{b_g\}$, with $t$ elements, and $X$ together with the sign components, with at most $n+1$ elements. Each $b_g$ has three distinct neighbors: $X$, a positive sign component and a negative sign component. A simple planar bipartite graph with $N\geq3$ vertices has at most $2N-4$ edges, by Euler's formula, so $3t\leq2(t+n+1)-4$ and $t\leq2n-2\leq2m$.
+
+Combining the steps, $c_0s\leq r\leq m+2m$, and therefore $D\leq Ks\leq(3K/c_0)\,m$. This is~\eqref{e.sources} with $C\coloneqq3K/c_0$.
+\end{proof}
+
+\section{Harmonic functions constant on separated squares}\label{s.interp}
+
+In this section we prove Theorem~\ref{t.interp}. We first record the criterion for interpolation by harmonic functions, which holds on every locally finite graph.
+
+\begin{lemma}\label{l.dual}
+Let $\mathbb F$ be $\R$ or $\Q$, let $A\subset\Cinf$ and let $g\colon A\to\mathbb F$. Assume that every finitely supported $v\colon\Cinf\to\mathbb F$ with $\Delta v=0$ on $\Cinf\setminus A$ satisfies $\sum_{y\in A}g(y)\Delta v(y)=0$. Then there is a harmonic function $h\colon\Cinf\to\mathbb F$ with $h=g$ on $A$.
+\end{lemma}
+
+The converse holds by summation by parts, so the lemma is an exact criterion.
+
+\begin{proof}
+Let $W$ be the $\mathbb F$-vector space of finitely supported functions $\Cinf\to\mathbb F$, and let $W_0\subset W$ be the span of the functions $\Delta\one_x$ for $x\in\Cinf$ and $\one_y$ for $y\in A$. Define $\varphi$ on these generators by $\varphi(\Delta\one_x)=0$ and $\varphi(\one_y)=g(y)$. We check that $\varphi$ extends to a linear map on $W_0$. A finite relation $\sum_x\alpha_x\Delta\one_x+\sum_{y\in A}\beta_y\one_y=0$ says that $v\coloneqq\sum_x\alpha_x\one_x$ satisfies $\Delta v=-\sum_y\beta_y\one_y$. Then $\Delta v=0$ outside $A$, and the hypothesis gives $\sum_y\beta_yg(y)=-\sum_{y\in A}g(y)\Delta v(y)=0$, so the relation is respected. Since $W$ has a countable basis, $\varphi$ extends to a linear map on $W$. Set $h(x)\coloneqq\varphi(\one_x)$. Then $h=g$ on $A$, and, since $\Delta\one_x=\sum_{y\sim x}(\one_y-\one_x)$, we have $\Delta h(x)=\varphi(\Delta\one_x)=0$ for every $x\in\Cinf$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.interp}]
+Let $C$ and $\mathcal X_0$ be as in Proposition~\ref{p.sources}, choose $a\in(0,\nf1{32})$ with $16aC<\nf13$, and define $I_j$ by~\eqref{e.squares}. Let $A_j$ be the set of sites $x\in\Cinf\cap I_j$ with $|x-2^je_1|_\infty=\lfloor a2^j\rfloor$, so that $|A_j|\leq8a2^j$. Let $J$ be the smallest integer $J\geq j_0$ such that $2^J\geq\max\{3\mathcal X_0,48\}$. Fix real numbers $(c_j)_{j\geq J}$, set $c_j\coloneqq0$ for $j_0\leq j<J$, let $A\coloneqq\bigcup_{j\geq j_0}A_j$, and let $g\coloneqq c_j$ on $A_j$.
+
+\emph{Step 1.} We verify the hypothesis of Lemma~\ref{l.dual}. Let $v$ be finitely supported with $\Delta v=0$ outside $A$, let $S_1,\dots,S_k$ be the components of $\supp v$ connected at distance two, and let $v_i\coloneqq v\one_{S_i}$. By~\eqref{e.split}, each $\Delta v_i$ vanishes outside $A$. We show that each $\Delta v_i$ either vanishes outside a single set $A_j$ or vanishes outside $A_{j_0}\cup\dots\cup A_{J-1}$. Suppose instead that $\Delta v_i$ is nonzero somewhere on $A_j$ and somewhere on $A_{j'}$, with $j'<j$, $j\geq J$ and $j$ the largest index with $\Delta v_i\neq0$ somewhere on $A_j$. Then $S_i$ contains sites within distance one of $I_j$ and of $I_{j'}$, so
+\begin{equation*}
+D\coloneqq\diam_\infty S_i\geq(1-a)2^j-(1+a)2^{j-1}-2\geq\frac{2^j}3\,,
+\end{equation*}
+using $a\leq\nf1{32}$ and $2^j\geq48$. Moreover $\dist_\infty(0,S_i)\leq(1+a)2^j+1\leq10D$ and $D\geq2^J/3\geq\mathcal X_0$. By Proposition~\ref{p.sources} and since $\Delta v_i$ vanishes outside $A_{j_0}\cup\dots\cup A_j$,
+\begin{equation*}
+\frac{2^j}3\leq D\leq C\sum_{\ell=j_0}^j|A_\ell|\leq16aC2^j<\frac{2^j}3\,,
+\end{equation*}
+a contradiction. If $\Delta v_i$ vanishes outside a single $A_j$, then~\eqref{e.zero-sum} gives
+\begin{equation*}
+\sum_{y\in A_j}g(y)\Delta v_i(y)=c_j\sum_{y\in A_j}\Delta v_i(y)=0\,.
+\end{equation*}
+If $\Delta v_i$ vanishes outside $A_{j_0}\cup\dots\cup A_{J-1}$, then $\sum_{y\in A}g(y)\Delta v_i(y)=0$ because $g=0$ there. Summing over $i$ gives $\sum_{y\in A}g(y)\Delta v(y)=0$.
+
+\emph{Step 2.} We conclude. Lemma~\ref{l.dual} with $\mathbb F=\R$ gives a harmonic $h$ with $h=c_j$ on $A_j$ for every $j\geq j_0$, and with $\mathbb F=\Q$ a rational-valued one if every $c_j$ is rational, since the hypothesis over $\Q$ is a special case of the hypothesis over $\R$. Fix $j\geq j_0$ and let $U_j\coloneqq(\Cinf\cap I_j)\setminus A_j$; if $U_j$ is empty there is nothing to prove. The neighbors in $\Cinf$ of a site of $U_j$ lie in $U_j\cup A_j$. Every site of $U_j$ is joined to $A_j$ by an open path in $U_j\cup A_j$, namely the initial segment of an open path to infinity up to its first site outside $U_j$. Let $x\in U_j$ maximize $h$ over $U_j$, and suppose that $h(x)>c_j$. Then $h(x)$ is the average of the values at its neighbors, all of which are at most $h(x)$, so $h=h(x)$ at every neighbor of $x$. Repeating this along an open path from $x$ to $A_j$ gives $c_j=h(x)$, a contradiction. So $h\leq c_j$ on $U_j$, and by the same argument $h\geq c_j$. Hence $h=c_j$ on $\Cinf\cap I_j$.
+\end{proof}
+
+\section{The nonzero set}\label{s.nonzero}
+
+In this section we prove Theorem~\ref{t.nonzero}. We restrict $h$ to a large square. Its nonzero set reaches the boundary of the square, while the Laplacian of the restriction lives on the two shells of sites on either side of the boundary. Proposition~\ref{p.sources} then gives many nonzeros near the boundary.
+
+\begin{proof}[Proof of Theorem~\ref{t.nonzero}]
+Let $C$ and $\mathcal X_0$ be as in Proposition~\ref{p.sources}, and let $h$ be a harmonic function that is not identically zero. Replacing $h$ by $-h$ if necessary, we fix $x_0\in\Cinf$ with $h(x_0)>0$. The connected component $P_0$ of the subgraph of $\Cinf$ induced by $\{h>0\}$ that contains $x_0$ is infinite. Indeed, if it were finite, the computation in Step~4 of the proof of Proposition~\ref{p.sources} would give $\sum_{x\in P_0}\Delta h(x)<0$.
+
+Fix an integer $m\geq2|x_0|_\infty+1$, let $v\coloneqq h\one_{Q_m}$, and let $S_0$ be the component of $\supp v$ connected at distance two that contains $x_0$. Since $P_0$ is infinite and connected, it contains an open path from $x_0$ to a site outside $Q_m$, and the initial segment of this path inside $Q_m$ lies in $S_0$. Hence $D\coloneqq\diam_\infty S_0\geq m-|x_0|_\infty$, and $\dist_\infty(0,S_0)\leq|x_0|_\infty\leq10D$. For $x\in\Cinf\cap Q_m$ we have $\Delta v(x)=-\sum_{y\sim x,\,y\notin Q_m}h(y)$, and for $x\in\Cinf\setminus Q_m$ we have $\Delta v(x)=\sum_{y\sim x,\,y\in Q_m}h(y)$. So $\Delta v(x)\neq0$ only if $x$ is adjacent to a site $y$ with $h(y)\neq0$ such that one of $x,y$ lies on the shell $\{|\cdot|_\infty=m\}$ and the other on the shell $\{|\cdot|_\infty=m+1\}$. Let $N_m$ be the number of sites $x\in\Cinf$ with $|x|_\infty\in\{m,m+1\}$ and $h(x)\neq0$. Each site has at most four neighbors, so $\Delta v\neq0$ at no more than $4N_m$ sites. If $m-|x_0|_\infty\geq\mathcal X_0$, then Proposition~\ref{p.sources} applied to $v\one_{S_0}$, together with~\eqref{e.split}, gives
+\begin{equation*}
+m-|x_0|_\infty\leq D\leq4CN_m\,.
+\end{equation*}
+Hence $N_m\geq m/(8C)$ for every sufficiently large $m$. Summing over $\nf R2\leq m\leq R-2$ counts each site at most twice, so for every sufficiently large $R$,
+\begin{equation*}
+\bigl|\{x\in\Cinf\cap Q_R:h(x)\neq0\}\bigr|\geq\frac12\sum_{\nf R2\leq m\leq R-2}N_m\geq\frac{R^2}{80C}\,.
+\end{equation*}
+Since $Q_{\lfloor N/\sqrt2\rfloor}\subset B_N$, the theorem follows with $c\coloneqq(200\pi C)^{-1}$.
+\end{proof}
+
+\section{Higher dimensions}\label{s.higher}
+
+Let $d\geq3$, let $Q_r(x)$ be the cube of radius $r$ centered at $x$ in $\Z^d$, let $e_1$ be the first coordinate vector of $\Z^d$, fix $a\in(0,\nf1{32})$, and let $I_j\coloneqq Q_{\lfloor a2^j\rfloor}(2^je_1)$. Write $A_j$ for the set of sites $x\in\Cinf\cap I_j$ with $|x-2^je_1|_\infty=\lfloor a2^j\rfloor$. Lemma~\ref{l.dual}, the splitting~\eqref{e.split} and the maximum principle in Step~2 of the proof of Theorem~\ref{t.interp} hold in every dimension. Step~1 of that proof uses Proposition~\ref{p.sources}. In its place, the proof of the weaker form of Theorem~\ref{t.interp} without the prescribed zeros on the squares $I_j$ with $j<J$ goes through in dimension $d$ as soon as the following holds almost surely: there is $J$ such that every finitely supported $v\colon\Cinf\to\R$ whose Laplacian vanishes outside $\bigcup_{j\geq J}A_j$ satisfies $\sum_{y\in A_j}\Delta v(y)=0$ for every $j\geq J$. For a fixed environment and a fixed $J$, this condition is also necessary for prescribing arbitrary constants on the cubes $I_j$ with $j\geq J$, as one sees by prescribing one on a single cube and zero on the others.
+
+Two features of the planar proof fail. First, the bipartite graph built in Step~4 of the proof of Proposition~\ref{p.sources} from the selected zero paths need not be planar, and it can contain the complete bipartite graph $K_{3,n}$ for every $n$, so the number of these paths whose zero is adjacent to both signs is no longer controlled by the number of sign components. Second, the boundary of $I_j$ has of order $2^{j(d-1)}$ sites, so even a lower bound on the number of sources that is linear in the diameter would give no contradiction by the counting of Step~1. On $\Z^3$ itself, the example of~\citet*[Remark~1.3]{BLMS} vanishes outside a plane. The present argument leaves open whether the cluster in dimension $d\geq3$ admits a nonconstant harmonic function that is bounded on a set of positive density, or vanishes on one.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{1pt}
+\section*{Provenance of this text}
+
+\textbf{How the mathematics was produced.} In November 2026 a GPT-6.2 Astra agent (OpenAI, through Codex), run at the direction of A.~Bou-Rabee, was given the paper of Bou-Rabee, Cooperman and Dario, notes from earlier explorations with language models and the question, and found the arguments.
+
+\textbf{This text.} Claude Opus~5.5 (Anthropic) set up the runs and wrote the exposition. Where the text speaks of ``the author'', it means Bou-Rabee, who directed the agents and is not the author of the text. For this release the label on each page, the notice on page 1, this section and the document data were added, the reference list was written into the source, and one sentence of the section on the use of artificial intelligence, on who takes responsibility, was removed. No statement and no proof changed.
+
+\textbf{What has been checked.} GPT-6.2 Sol checked the argument once, in the notes from which this text was written, and then read the text in three rounds. The third round rated every numbered result correct or correct with minor fixes and ended ``AUDIT: ISSUES'', with minor issues only. Seven lines of the source were then changed for them, and no checker has read the changed lines. The file \texttt{zero-sets-check.md} next to this text reproduces the last report. Theorems~1.1 to~1.3 also have Lean statements and proofs in the same repository. The Lean code does not check the text, and it does not cover the other claims made here.
+
+\textbf{What Bou-Rabee did.} Bou-Rabee ran and directed the AI agents and released this text, has not verified the proofs and is not the author of this text.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-zero-sets,
+  author       = {{AI-generated text, unverified}},
+  title        = {Harmonic functions on the planar percolation
+                  cluster can vanish on a set of
+                  positive density},
+  howpublished =
+    {\url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 25 November 2026},
+  year         = {2026}
+}
+\end{verbatim}
+
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bou-Rabee et~al.(2025{\natexlab{a}})Bou-Rabee, Cooperman, and
+  Dario]{BCD}
+Ahmed Bou-Rabee, William Cooperman, and Paul Dario.
+\newblock Rigidity of harmonic functions on the supercritical percolation
+  cluster.
+\newblock \emph{Transactions of the American Mathematical Society},
+  378\penalty0 (6):\penalty0 3823--3896, 2025{\natexlab{a}}.
+\newblock \doi{10.1090/tran/9264}.
+
+\bibitem[Bou-Rabee et~al.(2025{\natexlab{b}})Bou-Rabee, Cooperman, and
+  Ganguly]{BCG}
+Ahmed Bou-Rabee, William Cooperman, and Shirshendu Ganguly.
+\newblock Unique continuation on planar graphs.
+\newblock \emph{Discrete Analysis}, 2025:\penalty0 Paper No. 16, 12 pp.,
+  2025{\natexlab{b}}.
+
+\bibitem[Buhovsky et~al.(2022)Buhovsky, Logunov, Malinnikova, and Sodin]{BLMS}
+Lev Buhovsky, Alexander Logunov, Eugenia Malinnikova, and Mikhail Sodin.
+\newblock A discrete harmonic function bounded on a large portion of
+  {$\mathbb{Z}^2$} is constant.
+\newblock \emph{Duke Mathematical Journal}, 171\penalty0 (6):\penalty0
+  1349--1378, 2022.
+\newblock \doi{10.1215/00127094-2021-0037}.
+
+\bibitem[Dario and Gu(2021)]{DG}
+Paul Dario and Chenlin Gu.
+\newblock Quantitative homogenization of the parabolic and elliptic {G}reen's
+  functions on percolation clusters.
+\newblock \emph{The Annals of Probability}, 49\penalty0 (2):\penalty0 556--636,
+  2021.
+\newblock \doi{10.1214/20-aop1456}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,600 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.2 Astra; exposition by Claude Opus 5.5
+% summary: Corrected forms of Problems 1.5 and 1.6 of Bou-Rabee, Cooperman and Dario on the supercritical percolation cluster, with counterexamples to the printed forms.
+% cites-repo: none
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage{tikz}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cinf}{\mathscr{C}_\infty}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\uL}{\underline{L}}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\fint}{\mathop{\ooalign{$\int$\cr$-$}}\nolimits}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Rapidly decaying potentials]{Rapidly decaying potentials on the supercritical percolation cluster have finite support}
+\author{}
+\date{Draft of November 25, 2026}
+
+\hypersetup{pdftitle={Rapidly decaying potentials on the supercritical percolation cluster have finite support},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\begin{document}
+
+\begin{abstract}
+On the infinite cluster of supercritical bond percolation on $\Z^d$, consider a function whose graph Laplacian is integer-valued and finitely supported. Bou-Rabee, Cooperman and Dario (2025) proved in two dimensions that such a function has finite support if it decays faster than the reciprocal of the distance, and asked for the analogue in higher dimensions. We prove that in every dimension $d\geq3$ it has finite support if it decays faster than $|x|^{1-d}$, and that this rate cannot be weakened. The main step shows that if a finitely supported function on $n$ sites is orthogonal to all harmonic functions that grow slower than a polynomial of degree $n+2$, then the decaying solution of the Poisson equation with this function as right-hand side has finite support. Its proof combines a double counting over the opening and closing of single edges with interpolation by harmonic polynomials. We also answer a corrected form of their question on the level sets of such potentials.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models. Their only checks were by other AI agents, and the text was changed in a few places after the last of these checks. No person has verified the proofs, and no independent human referee has examined this text. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked. This version: 25 November 2026.\par\medskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Rapidly decaying potentials on the supercritical percolation cluster have finite support.} Produced with AI agents run by A.~Bou-Rabee. Version of 25 November 2026. \url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section{Introduction}\label{s.intro}
+
+Let $d\geq2$. Declare each nearest-neighbor edge of $\Z^d$ open with probability $\pp\in(\pp_c(d),1)$, independently, where $\pp_c(d)$ is the critical probability of bond percolation on $\Z^d$, and let $\Cinf$ be the unique infinite cluster of open edges. We write $E(\Cinf)$ for the set of open edges of $\Cinf$, and $x\sim y$ if $\{x,y\}\in E(\Cinf)$. A function $u\colon\Cinf\to\R$ is \textbf{harmonic} at $x$ if $\Delta u(x)=0$, where $\Delta u(x)\coloneqq\sum_{y\sim x}(u(y)-u(x))$ is the graph Laplacian of the cluster. For $d\geq3$ and $y\in\Cinf$, the Green function $G(\cdot,y)$ is the function on $\Cinf$ with $-\Delta G(\cdot,y)=\one_y$ that tends to zero at infinity, where $\one_y$ is the indicator of $\{y\}$. For a finitely supported $f\colon\Cinf\to\R$, which we call a \textbf{source}, the \textbf{potential} $u_f\coloneqq\sum_yG(\cdot,y)f(y)$ is the unique solution of $-\Delta u_f=f$ that tends to zero at infinity. For an edge $\{y,z\}\in E(\Cinf)$, the source $\one_y-\one_z$ is a \textbf{dipole}.
+
+On $\Z^d$, iterated differences of the lattice Green function (the potential kernel in two dimensions) are harmonic outside a finite set and do not have finite support, and by taking enough differences one obtains such functions that decay faster than any prescribed power \citep{SV,HJL}. \citet*[Theorem~1.3]{BCD} proved that this construction fails on the cluster in two dimensions: almost surely, if $f\colon\Z^2\to\Z$ has finite support and $-\Delta u=f$ on $\Cinf$ with $|u(x)|=o(|x|^{-1})$, then $u$ has finite support. They asked for the same statement in higher dimensions \citep[Problem~1.5]{BCD}. Their proof reduces the theorem to a statement on the level sets of the potential, which is the only step that uses planarity, and they also asked for a version of that statement in dimensions $d>2$ \citep[Problem~1.6]{BCD}.
+
+Read literally, both questions have negative answers. For $d\geq4$, the Green function $G(\cdot,y)$ is positive, is $O(|x|^{2-d})=o(|x|^{-1})$ and does not have finite support. For $d=3$, the potential of a suitable dipole is $O(|x|^{-2})=o(|x|^{-1})$ and does not have finite support (Section~\ref{s.sharp}). Problem~1.6 asks that a potential vanish outside a finite set if it takes equal values at the two endpoints of each edge in a set of positive density. But the edges of $E(\Cinf)$ with an endpoint of degree one in $\Cinf$ have positive density, and every function that is harmonic at a vertex of degree one takes equal values at the two endpoints of its edge, so $G(\cdot,y)$ is again a counterexample. We prove the corrected forms of both statements.
+
+\subsection{Main results}\label{s.results}
+
+The first result answers Problem~1.5 with the rate $o(|x|^{1-d})$ in place of $o(|x|^{-1})$. We write $B_R$ for the Euclidean ball of radius $R$ centered at the origin.
+
+\begin{theorem}\label{t.fast}
+Let $d\geq3$. Almost surely, for every finitely supported $f\colon\Z^d\to\Z$ and every $u\colon\Cinf\to\R$ with $-\Delta u=f$ on $\Cinf$ and
+\begin{equation}\label{e.rate}
+\lim_{R\to\infty}\ R^{d-1}\sup_{\Cinf\cap(B_R\setminus B_{R/2})}|u|=0\,,
+\end{equation}
+the support of $u$ is finite.
+\end{theorem}
+
+The rate in~\eqref{e.rate} cannot be weakened to $O(R^{1-d})$: for suitable edges, the potential of the dipole is $O(|x|^{1-d})$ and does not have finite support (Section~\ref{s.sharp}). If $u$ tends to zero and $-\Delta u$ is integer-valued, then $-\Delta u$ automatically has finite support on $\Cinf$, since $\Delta u$ tends to zero. The theorem also holds for finitely supported sources with values in any fixed countable subset of $\R$. It fails if arbitrary real coefficients are allowed; the counterexample chooses them using the cluster. It also fails on the full lattice: on $\Z^d$, the potential of the source $\one_{e_1}+\one_{-e_1}-2\cdot\one_0$ is $O(|x|^{-d})$ and does not have finite support. The disorder of the cluster is therefore used in an essential way.
+
+The heart of the proof is a rigidity statement for potentials of arbitrary real sources. For an integer $k\geq0$, let $\cA_k$ be the space of functions $q\colon\Cinf\to\R$ that are harmonic at every vertex and satisfy $R^{-(k+1)}\|q\|_{\uL^2(\Cinf\cap B_R)}\to0$, where $\|q\|_{\uL^2(A)}\coloneqq(|A|^{-1}\sum_{x\in A}q(x)^2)^{\nf12}$. \citet*{AD} proved that $\cA_k$ has the same dimension as the space of harmonic polynomials of degree at most $k$ on $\R^d$. We write $\ip fg\coloneqq\sum_xf(x)g(x)$, and say that $f$ is \textbf{orthogonal} to $\cA_k$ if $\ip fq=0$ for every $q\in\cA_k$. If $u_f$ has finite support, then $\ip fq=\ip{u_f}{-\Delta q}=0$ for every harmonic $q$, so $f$ is orthogonal to every $\cA_k$. Conversely, orthogonality to $\cA_k$ forces $u_f$ to have finite support once $k$ exceeds the number of points in the support of $f$.
+
+\begin{theorem}\label{t.moments}
+Let $d\geq3$. Almost surely, for every finite set $D\subset\Cinf$ with $n$ elements and every $f\colon\Cinf\to\R$ supported in $D$, if $f$ is orthogonal to $\cA_{n+1}$, then $u_f$ has finite support.
+\end{theorem}
+
+The source $f$ may depend on the cluster in an arbitrary way. For a source that does not depend on the cluster, the proof shows that orthogonality to $\cA_2$ suffices. The randomness cannot be dropped: on a deterministic subgraph of $\Z^d$, a dipole can be orthogonal to every harmonic function of polynomial growth while its potential decays exponentially and does not have finite support (Proposition~\ref{p.channel}). For sources chosen depending on the cluster, orthogonality to $\cA_1$ does not suffice (Section~\ref{s.sharp}).
+
+For the level-set question, we use the corrected planes. By~\citet*{AD}, every $q\in\cA_1$ can be written uniquely as $q=c+p\cdot\Phi$, where $c\in\R$, $p\in\R^d$, and the \textbf{harmonic coordinates} $\Phi=(\Phi_1,\dots,\Phi_d)\colon\Cinf\to\R^d$ have the form $\Phi(x)=x+\chi(x)$, where the corrector $\chi$ satisfies $\chi(x)=o(|x|)$. We normalize $\chi$ to vanish at the vertex of $\Cinf$ closest to the origin, with a deterministic rule for ties. For $p\in\R^d$, the function $\ell_p\coloneqq p\cdot\Phi$ is the \textbf{corrected plane} of slope $p$. We orient each edge of $\Z^d$ as $e=(x_e,x_e+e_i)$ with $1\leq i\leq d$, and write $\nabla u(e)\coloneqq u(x_e)-u(x_e+e_i)$ whenever both endpoints lie in $\Cinf$.
+
+\begin{theorem}\label{t.sensitive}
+Let $d\geq3$. Almost surely, for every finitely supported $f\colon\Cinf\to\R$ with $\sum_xf(x)=0$ such that $u_f$ does not have finite support, and every $p\in\R^d\setminus\{0\}$, we have
+\begin{equation}\label{e.sensitive}
+\liminf_{R\to\infty}\ R^{-d}\,\bigl|\{e\in E(\Cinf):x_e\in B_R,\ \nabla u_f(e)\neq0,\ \nabla\ell_p(e)\neq0\}\bigr|>0\,.
+\end{equation}
+\end{theorem}
+
+This is the counterpart in dimensions $d\geq3$ of the planar sensitivity argument in~\citet*[Section~5]{BCD}, which concerns integer sources in two dimensions; that argument requires the potential to be normalized to tend to zero (Remark~\ref{r.bcd}). The lower density in~\eqref{e.sensitive} is what the proof of Theorem~\ref{t.fast} uses (Remark~\ref{r.bcd}).
+
+Part~(i) of the next theorem shows that the edges with $\nabla\Phi(e)=0$ are exactly the edges on which every function that is harmonic on a suitable finite set around the edge has zero gradient. Part~(ii) shows that, with these edges removed, the level-set question has a positive answer. A set $S$ of edges has \textbf{positive upper density} if $\limsup_{R\to\infty}R^{-d}|\{e\in S:x_e\in B_R\}|>0$.
+
+\begin{theorem}\label{t.level}
+Let $d\geq3$. Almost surely the following hold.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Edges with forced zero gradient}}: an edge $e\in E(\Cinf)$ satisfies $\nabla\Phi(e)=0$ if and only if there is a finite set $K\subset\Cinf$ containing both endpoints of $e$ such that $\nabla h(e)=0$ for every $h\colon\Cinf\to\R$ that is harmonic at every vertex of $K$.
+\item[(ii)] \underline{\emph{Level sets}}: let $u\colon\Cinf\to\R$ be harmonic outside a finite set and tend to zero at infinity. If the set of edges $e\in E(\Cinf)$ with $\nabla\Phi(e)\neq0$ and $\nabla u(e)=0$ has positive upper density, then $u$ vanishes outside a finite set.
+\end{enumerate}
+\end{theorem}
+
+Conversely, if $u$ has finite support, then $\nabla u$ vanishes on all but finitely many edges, while the edges with $\nabla\Phi(e)\neq0$ have positive density; so part~(ii) characterizes the functions of finite support. It does not suffice to remove only the edges with an endpoint in a finite set of vertices that is joined to the rest of the cluster through at most two vertices, such as the edges with an endpoint of degree one. Proposition~\ref{p.gadget} gives a positive density of edges on which every function harmonic at five nearby vertices has zero gradient, although each of their endpoints is joined to infinity by three paths that are disjoint except at that endpoint.
+
+\subsection{Outline of the proof}\label{s.idea}
+
+All four theorems rest on Theorem~\ref{t.moments}, whose proof is the main new step. The proof has four steps.
+
+\begin{enumerate}
+\item \emph{Moments and decay} (Section~\ref{s.prelim}). Using the large-scale regularity of~\citet*{AD} and the Green function asymptotics of~\citet*{DG}, we show that if $f$ is orthogonal to $\cA_j$, then $u_f=O(|x|^{1-d-j})$, and that if $\ip fq\neq0$ for some $q\in\cA_k$, then $u_f$ is not $o(R^{2-d-k})$ in mean square on the annuli $B_{4R}\setminus B_{\nf R2}$. Since $\cA_1$ consists of the functions $c+\ell_p$, the rate~\eqref{e.rate} for $u_f$ is equivalent to $\sum_xf(x)=0$ and $\sum_xf(x)\Phi(x)=0$.
+
+\item \emph{Counting closed and opened edges} (Section~\ref{s.moments}). Fix a deterministic set $D$ of $n$ sites, and let the coefficients of a source on $D$ depend on the configuration. Suppose that $f$ is supported in $D$ and orthogonal to $\cA_{n+1}$, and that $u_f$ does not have finite support. The edges with $\nabla u_f(e)\neq0$ contain an infinite path, so $B_R$ contains at least $R$ divided by a power of $\log R$ edges with $\nabla u_f(e)\neq0$ on which $|\nabla\Phi(e)|$ is at least an inverse power of $\log R$. Closing such an edge keeps the vertex set of the cluster and changes the Green function by a rank-one term. This gives $\ip fq=\nabla u_f(e)\,\nabla q(e)$ for every $q$ in the space $\cA_{n+1}$ of the new configuration, where $\nabla u_f(e)$ is computed before the closing. So, in the new configuration, the linear functional $q\mapsto\nabla q(e)$ on $\cA_{n+1}$ is a combination of the $n$ evaluations $q\mapsto q(z)$ at the sites $z$ of the support. We show that, in every configuration in which the homogenization estimates hold above a scale that is a power of $\log R$, at most a power of $\log R$ closed edges in $B_R$ on which $|\nabla\Phi(e)|$ is at least an inverse power of $\log R$ have this property. For this we lift to $\cA_{n+1}$ harmonic polynomials of the form $\Re F((a_1+ia_2)\cdot x)$, where $a_1,a_2$ are orthogonal unit vectors and $F$ is a polynomial of one complex variable with prescribed critical points. These lifts show that, for any $n+1$ such edges in a ball of radius $s$ at mutual distances at least $s^{1-\varepsilon}$, with $s$ at least a large power of $\log R$, the functionals $q\mapsto\nabla q(e)$ are linearly independent. Finally, in configurations in which the homogenization estimates hold above that scale, count the open edges $e$ in $B_R$ with $|\nabla\Phi(e)|$ at least an inverse power of $\log R$ and $\nabla u_g(e)\neq0$ for some source $g$ supported in $D$ and orthogonal to $\cA_{n+1}$; in other configurations, count no edges. Since opening a closed edge multiplies the probability of a configuration by $\pp/(1-\pp)$, the expected number of these edges is $\pp/(1-\pp)$ times the expected number of closed edges whose opening makes them counted. On the event of a counterexample in which the homogenization estimates hold above that scale, the first number is at least $R$ divided by a power of $\log R$, and the second is always at most a power of $\log R$. Letting $R\to\infty$, counterexamples have probability zero.
+
+\item \emph{Zero gradients are rare} (Section~\ref{s.rare}). By Theorem~\ref{t.moments}, if $u_f$ does not have finite support, there is a smallest $k\leq n+1$ such that $f$ is not orthogonal to $\cA_k$. Along a subsequence of every sequence of radii $R\to\infty$, the rescaled potentials $x\mapsto R^{d+k-2}u_f(Rx)$, defined on the rescaled cluster, converge in mean square on compact subsets of $\R^d\setminus\{0\}$ to a nonzero harmonic function $U$ that tends to zero at infinity, and $R^{d+k-1}\nabla u_f(e)$ is close to $\nabla\Phi(e)\cdot\nabla U(\nf{x_e}{R})$ for all but a small fraction of the edges. Since $v\cdot\nabla U$ does not vanish identically for any $v\neq0$, the edges with $\nabla\Phi(e)\neq0$ and $\nabla u_f(e)=0$ have zero density. This gives Theorem~\ref{t.sensitive} and part~(ii) of Theorem~\ref{t.level}.
+
+\item \emph{From gradients to decay} (Sections~\ref{s.fast} and~\ref{s.level}). As in the proof of~\citet*[Proposition~5.7]{BCD}, fix a deterministic integer source $f$ and a nonzero slope $p$, and consider the event that $\sum_xf(x)=0$, $\ip f{\ell_p}=0$ and $u_f$ does not have finite support. Closing an edge on which both $\nabla u_f$ and $\nabla\ell_p$ are nonzero makes $\ip f{\ell_p}$ nonzero. An event has probability zero if, for almost every configuration in it, flipping any one of a set of edges of positive lower density gives a configuration outside the event. This proves Theorem~\ref{t.fast}. Part~(i) of Theorem~\ref{t.level} follows by applying Theorem~\ref{t.fast} to dipoles.
+\end{enumerate}
+
+Throughout, $C$ and $c$ denote positive constants that may change from line to line, and we indicate their dependence by writing, for example, $C(d,\pp)$. A random variable $X$ has a \textbf{stretched exponential tail} if $\PP(X>t)\leq C\exp(-t^{\kappa}/C)$ for some $C<\infty$, $\kappa>0$ and every $t\geq0$.
+
+\subsection*{Use of artificial intelligence}
+
+Bou-Rabee, Cooperman and Dario posed Problems~1.5 and~1.6 in~\citet*{BCD}. Notes from earlier explorations with language models, dated September 2026, proposed corrected forms of both problems and contained partial results, among them the equivalence in the first step of the outline and the conclusion of Theorem~\ref{t.sensitive} for sources that are not orthogonal to some $\cA_k$. They left unresolved the case of a source that is orthogonal to every $\cA_k$ while its potential does not have finite support. In November 2026, at the direction of the author, a GPT-6.2 Astra agent was given~\citet*{BCD}, the earlier notes and the corrected problems, and wrote the arguments of this paper, including the proof of Theorem~\ref{t.moments}. Independent runs of GPT-6.2 Sol audited the arguments and this paper, and Claude Opus~5.5 set up the runs and wrote the exposition.
+
+\section{Preliminaries}\label{s.prelim}
+
+In this section we fix notation, state the homogenization estimates we use, and prove three consequences: the relation between moments and decay (Lemma~\ref{l.moments}), the effect of flipping one edge (Lemma~\ref{l.edge}), and a criterion for an event to have probability zero (Lemma~\ref{l.flip}). From now on, $d\geq3$.
+
+\subsection{Notation}\label{s.notation}
+
+We write $B_r(z)$ for the Euclidean ball of radius $r$ centered at $z\in\R^d$, and $|A|$ for the cardinality of a finite set $A$. For an edge $e=(x_e,x_e+e_i)$, the dipole $b_e\coloneqq\one_{x_e}-\one_{x_e+e_i}$ satisfies $\ip{b_e}u=\nabla u(e)$. The gradient $\nabla u(e)$ is also defined for a closed edge whose endpoints both lie in $\Cinf$.
+
+A configuration is an element $\ba\in\{0,1\}^{E(\Z^d)}$, where $\ba(e)=1$ means that $e$ is open. For an edge $e$, let $\ba^e$ be the configuration obtained from $\ba$ by flipping the value at $e$. Every object defined from $\ba$ also has a version defined from $\ba^e$, and we mark it with a superscript $e$: $\Cinf^e$, $G^e$, $u_f^e$, $\cA_k^e$, $\Phi^e$, $\ell_p^e$. For every edge $e$, the change of measure from $\ba$ to $\ba^e$ has density at most $c_\pp\coloneqq\max\{\nf{\pp}{(1-\pp)},\nf{(1-\pp)}{\pp}\}$, that is, $\PP(\ba^e\in H)\leq c_\pp\PP(\ba\in H)$ for every event $H$.
+
+We intersect the events of probability one on which the infinite cluster is unique and on which the almost sure statements below hold, and use~\citet*[Lemma~2.1]{BCD} to make this intersection stable under flipping finitely many edges. We work on the resulting event, of probability one. On this event, if $u\colon\Cinf\to\R$ is harmonic at every vertex and tends to zero at infinity, then $u=0$ by the maximum principle; so $u_f$ is the only solution of $-\Delta u=f$ that tends to zero at infinity.
+
+\subsection{Homogenization estimates}\label{s.homog}
+
+We use the following results of~\citet*{AD} and~\citet*{DG}. \citet*{AD} state their estimates at the origin; by stationarity they hold at every $z\in\Z^d$, with random scales whose laws do not depend on $z$. \citet*{DG} state theirs at arbitrary poles and centers. For a harmonic polynomial $P$, the norm $\|P\|_{\uL^2(B_r(z))}$ is the normalized $L^2$ norm over the ball $B_r(z)\subset\R^d$ with respect to Lebesgue measure. Indices $k$, $j$ and $m$ of the spaces $\cA_k$ are integers.
+
+\begin{theorem}[\citealp{AD}, Theorem~1.2]\label{t.AD}
+There are $\delta(d,\pp)>0$ and, for every $z\in\Z^d$, a random variable $\cX_1(z)$ with a stretched exponential tail, such that for every $k\geq0$ there is $C(k,d,\pp)<\infty$ with the following properties.
+\begin{enumerate}
+\item[(i)] For every $q\in\cA_k$, there is a harmonic polynomial $P$ of degree at most $k$ such that $\|q-P\|_{\uL^2(\Cinf\cap B_r(z))}\leq Cr^{-\delta}\|P\|_{\uL^2(B_r(z))}$ for every $r\geq\cX_1(z)$.
+\item[(ii)] For every harmonic polynomial $P$ of degree at most $k$, there is $q\in\cA_k$ such that the inequality in~(i) holds for every $r\geq\cX_1(z)$.
+\item[(iii)] For every $s\geq2\cX_1(z)$ and every $v$ harmonic at every vertex of $\Cinf\cap B_s(z)$, there is $q\in\cA_k$ such that, for every $r\in[\cX_1(z),\nf s2]$,
+\begin{equation*}
+\|v-q\|_{\uL^2(\Cinf\cap B_r(z))}\leq C\Bigl(\frac rs\Bigr)^{k+1}\|v\|_{\uL^2(\Cinf\cap B_s(z))}\,.
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+
+We also use the Caccioppoli inequality, a local form of~\citet*[Lemma~3.5]{AD}: if $r\geq2$ and $v$ is harmonic at every vertex of $\Cinf\cap B_{2r}(z)$, then, for every $c\in\R$,
+\begin{equation}\label{e.cacc}
+\sum_{e\in E(\Cinf):\,x_e\in B_r(z)}|\nabla v(e)|^2\leq\frac C{r^2}\sum_{x\in\Cinf\cap B_{2r}(z)}|v(x)-c|^2\,.
+\end{equation}
+
+\begin{theorem}[\citealp{DG}]\label{t.DG}
+There are $c_0(d,\pp)>0$ and, for every $z\in\Z^d$, a random variable $\cX_2(z)$ with a stretched exponential tail, such that the following hold.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Green function}} \citep[Theorem~2(1)]{DG}: if $y\in\Cinf$, then $|G(x,y)-c_0|x-y|^{2-d}|\leq C|x-y|^{\nf32-d}$ for every $x\in\Cinf$ with $|x-y|\geq\cX_2(y)$.
+\item[(ii)] \underline{\emph{Corrector}} \citep[Proposition~2.12]{DG}: for every $r\geq\cX_2(z)$ and every $p\in\R^d$, $\osc_{\Cinf\cap B_r(z)}(p\cdot\chi)\leq C|p|r^{\nf12}$.
+\item[(iii)] \underline{\emph{Density}} \citep[Proposition~A.1]{DG}: $|\Cinf\cap B_r(z)|\geq cr^d$ for every $r\geq\cX_2(z)$.
+\item[(iv)] \underline{\emph{Moments}} \citep[(2.11)]{DG}: for every edge $e$, the product of $|\nabla\Phi(e)|$ with the indicator that both endpoints of $e$ lie in $\Cinf$ has finite moments of every order.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) is the case $\delta=\nf12$ of~\citet*[Theorem~2(1)]{DG}; the constant $c_0$ includes the reciprocal of the density $\PP(0\in\Cinf)$ of the cluster. Part~(iii) follows from~\citet*[(A.2)]{DG}, applied to a triadic cube of comparable size inside the ball. The Green function is symmetric, $G(x,y)=G(y,x)$, and positive. By part~(iii) and the trivial bound $|\Cinf\cap B_r(z)|\leq Cr^d$, for $r\geq\cX_2(z)$ the normalized norm of a function over $\Cinf\cap B_r(z)$ is comparable to $r^{-\nf d2}$ times its unnormalized norm over the same set.
+
+Let $\cX(z)\coloneqq\max\{\cX_1(z),\cX_2(z)\}$, the \textbf{minimal scale} at $z$. Its tail is stretched exponential. The next lemma bounds the minimal scales at all centers in a large ball, both in $\ba$ and in every configuration obtained from $\ba$ by flipping one edge.
+
+\begin{lemma}\label{l.scales}
+There is $A(d,\pp)<\infty$ with the following property. For $R\geq1$, let $T_R\coloneqq(\log(2+R))^A$, and let $\cG_R$ be the event that $\cX(z)\leq T_R$ for every $z\in\Z^d\cap B_{10R}$, both in $\ba$ and in $\ba^e$ for every edge $e$ with an endpoint in $B_{2R}$. Then $\PP(\cG_R)\to1$ as $R\to\infty$, and almost surely $\cG_{2^j}$ holds for every large integer $j$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa>0$ be the tail exponent of $\cX$. There are at most $CR^{2d}$ pairs of a center and a flipped edge. By the change of measure, each has $\cX(z)>T_R$ with probability at most $Cc_\pp\exp(-(\log(2+R))^{A\kappa}/C)$. If $A\kappa>1$, the union bound gives $\PP(\cG_R^c)\leq CR^{2d}\exp(-(\log(2+R))^{A\kappa}/C)$, which tends to zero and is summable along $R=2^j$. The Borel--Cantelli lemma gives the last assertion.
+\end{proof}
+
+\subsection{Moments and decay}\label{s.decay}
+
+Let $\cA_{-1}\coloneqq\{0\}$. The first part of the next lemma bounds the potential of a source orthogonal to $\cA_j$, and the second part bounds every moment of a source by the size of its potential on an annulus.
+
+\begin{lemma}\label{l.moments}
+Almost surely the following hold for every finitely supported $f\colon\Cinf\to\R$.
+\begin{enumerate}
+\item[(i)] If $j\geq-1$ and $f$ is orthogonal to $\cA_j$, then there is $C(j,f,\ba)<\infty$ such that $|u_f(x)|\leq C(1+|x|)^{1-d-j}$ for every $x\in\Cinf$.
+\item[(ii)] For every $k\geq0$ and $q\in\cA_k$, there is $C(f,q,\ba)<\infty$ such that, for every $c\in\R$ and every $R\geq C$,
+\begin{equation}\label{e.lower}
+|\ip fq|\leq CR^{\nf d2+k-2}\,\|u_f-c\|_{L^2(\Cinf\cap(B_{4R}\setminus B_{R/2}))}\,.
+\end{equation}
+\item[(iii)] The following are equivalent: $u_f(x)=o(|x|^{1-d})$; $f$ is orthogonal to $\cA_1$; $\sum_xf(x)=0$ and $\sum_xf(x)\Phi(x)=0$. If they hold, then $|u_f(x)|\leq C(1+|x|)^{-d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: We prove~(i).} For $j=-1$, this follows from Theorem~\ref{t.DG}(i) with the poles in the support of $f$. Let $j\geq0$. By the Borel--Cantelli lemma, $\cX(x)\leq|x|^{\nf12}$ for all but finitely many $x$. Let $x\in\Cinf$ with $R=|x|$ large. The function $G(\cdot,x)$ is harmonic at every vertex of $\Cinf\cap B_{R/3}$, and it is at most $CR^{2-d}$ there by Theorem~\ref{t.DG}(i). Fix $r_0\geq\cX(0)$ with $\operatorname{supp}f\subset B_{r_0}$. Theorem~\ref{t.AD}(iii) of order $j$ at the origin gives $\phi\in\cA_j$ with $\|G(\cdot,x)-\phi\|_{\uL^2(\Cinf\cap B_{r_0})}\leq C(\nf{r_0}R)^{j+1}R^{2-d}$. Since $f$ is orthogonal to $\phi$, symmetry of $G$ gives
+\begin{equation*}
+|u_f(x)|=|\ip f{G(\cdot,x)-\phi}|\leq C(j,f,\ba)R^{1-d-j}\,.
+\end{equation*}
+
+\emph{Step 2: We prove~(ii).} Let $w\coloneqq u_f-c$ and choose $\eta\colon\Z^d\to[0,1]$ equal to one on $B_R$ and to zero outside $B_{2R}$, with $|\eta(x)-\eta(y)|\leq\nf CR$ for $x\sim y$. Assume $\operatorname{supp}f\subset B_{R/2}$. Since $-\Delta w=f$, $-\Delta q=0$ and $\eta f=f$,
+\begin{equation*}
+\ip fq=\ip{-\Delta w}{\eta q}-\ip{-\Delta q}{\eta w}=\sum_{e\in E(\Cinf)}\nabla\eta(e)\bigl(\bar q_e\,\nabla w(e)-\bar w_e\,\nabla q(e)\bigr)\,,
+\end{equation*}
+by summation by parts, where $\bar q_e$ and $\bar w_e$ are the averages of $q$ and $w$ over the endpoints of $e$. Only edges within one lattice step of $B_{2R}\setminus B_R$ contribute. By the Cauchy--Schwarz inequality, the Caccioppoli inequality~\eqref{e.cacc} for $w$ and $q$ on balls of radius comparable to $R$ covering this annulus, and $\|q\|_{L^2(\Cinf\cap B_{4R})}\leq C(q,\ba)R^{k+\nf d2}$, both terms are at most $CR^{-2}R^{k+\nf d2}\|w\|_{L^2(\Cinf\cap(B_{4R}\setminus B_{R/2}))}$.
+
+\emph{Step 3: We prove~(iii).} If $u_f=o(|x|^{1-d})$, then~\eqref{e.lower} with $c=0$ and $k\in\{0,1\}$ gives $|\ip fq|\leq CR^{\nf d2+k-2}\,o(R^{\nf d2+1-d})=o(R^{k-1})$, so $f$ is orthogonal to $\cA_1$. Conversely, (i) with $j=1$ gives $|u_f(x)|\leq C(1+|x|)^{-d}$. Finally, $\cA_1$ consists of the functions $c+p\cdot\Phi$.
+\end{proof}
+
+\subsection{Flipping one edge}\label{s.flip}
+
+The following lemma describes the effect of closing one open edge. It is used in every later section.
+
+\begin{lemma}\label{l.edge}
+Let $e$ be an edge that is open in $\ba$ and has both endpoints in $\Cinf$.
+\begin{enumerate}
+\item[(i)] If $\nabla\Phi(e)\neq0$, then $\Cinf^e$ and $\Cinf$ have the same vertex set.
+\end{enumerate}
+Assume that $\Cinf^e$ and $\Cinf$ have the same vertex set, let $\psi\coloneqq u^e_{b_e}$ and $r_e\coloneqq\nabla\psi(e)$. Then $r_e\geq0$, and the following hold.
+\begin{enumerate}
+\item[(ii)] For every $m\geq0$ and $q\in\cA^e_m$, the function $q-(1+r_e)^{-1}\nabla q(e)\,\psi$ belongs to $\cA_m$.
+\item[(iii)] For every finitely supported $f$, we have $u_f=u_f^e-(1+r_e)^{-1}\nabla u^e_f(e)\,\psi$, so that $\nabla u_f^e(e)=(1+r_e)\nabla u_f(e)$. Also $\nabla\Phi^e(e)=(1+r_e)\nabla\Phi(e)$.
+\item[(iv)] If $m\geq0$ and $f$ is finitely supported and orthogonal to $\cA_m$, then
+\begin{equation}\label{e.rankone}
+\ip fq=\nabla u_f(e)\,\nabla q(e)\qquad\text{for every }q\in\cA_m^e\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), suppose that closing $e$ disconnects $\Cinf$. By uniqueness of the infinite cluster of $\ba^e$, one of the two pieces, say $F$, is finite. Summing $\Delta\Phi=0$ over $F$, every edge inside $F$ cancels, and the only edge between $F$ and its complement is $e$. So $\nabla\Phi(e)=0$.
+
+Assume now that the vertex sets agree. Then $-\Delta=-\Delta^e+b_eb_e^{\mathsf T}$ as operators on functions on this vertex set, and $r_e=\ip{b_e}{G^eb_e}\geq0$ since $G^e$ is a limit of inverses of positive definite Dirichlet Laplacians. For~(ii), since $-\Delta^e\psi=b_e$ and $\ip{b_e}\psi=r_e$,
+\begin{equation*}
+-\Delta\bigl(q-(1+r_e)^{-1}\nabla q(e)\psi\bigr)=b_e\nabla q(e)-(1+r_e)^{-1}\nabla q(e)(b_e+r_eb_e)=0\,,
+\end{equation*}
+and $\psi$ tends to zero, so the growth class is preserved. The same computation shows that $u_f^e-(1+r_e)^{-1}\nabla u_f^e(e)\psi$ solves $-\Delta u=f$ and tends to zero, so it equals $u_f$, which gives the first part of~(iii) after taking the gradient at $e$. Applied to the coordinates of $\Phi^e$, (ii) gives an element of $\cA_1$ with the same linear part as $\Phi^e$, hence equal to $\Phi$ plus a constant, and taking the gradient at $e$ gives $\nabla\Phi(e)=(1+r_e)^{-1}\nabla\Phi^e(e)$. For~(iv), let $q\in\cA^e_m$. By~(ii) and orthogonality, $0=\ip fq-(1+r_e)^{-1}\nabla q(e)\ip f\psi$. By symmetry of $G^e$ and~(iii), $\ip f\psi=\ip{b_e}{u^e_f}=\nabla u^e_f(e)=(1+r_e)\nabla u_f(e)$.
+\end{proof}
+
+The last lemma of this section is the probabilistic input of Sections~\ref{s.fast} and~\ref{s.consequences}.
+
+\begin{lemma}\label{l.flip}
+Let $H$ be an event such that, for almost every $\ba\in H$,
+\begin{equation*}
+\liminf_{R\to\infty}\ R^{-d}\,\bigl|\{e:x_e\in B_R,\ \ba^e\notin H\}\bigr|>0\,.
+\end{equation*}
+Then $\PP(H)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon>0$ and choose an event $H_0$ depending on finitely many edges with $\PP(H\triangle H_0)<\varepsilon$. Let $e$ be an edge on which $H_0$ does not depend. If $\ba\in H$ and $\ba^e\notin H$, then either $\ba\in H\setminus H_0$, or $\ba\in H_0$ and hence $\ba^e\in H_0\setminus H$. By the change of measure, $\PP(\ba\in H,\ \ba^e\notin H)\leq(1+c_\pp)\varepsilon$. Hence the expected number of edges $e$ with $x_e\in B_R$, $\ba\in H$ and $\ba^e\notin H$, divided by $R^d$, has $\limsup$ at most $C\varepsilon$, so it tends to zero. By Fatou's lemma, the $\liminf$ in the hypothesis vanishes almost surely on $H$, so $\PP(H)=0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t.moments}}\label{s.moments}
+
+In this section we prove Theorem~\ref{t.moments}. Fix a finite set $D$ with $n$ elements. A \textbf{counterexample} is a configuration in which $D\subset\Cinf$ and some source supported in $D$ is orthogonal to $\cA_{n+1}$ while its potential does not have finite support. The proof compares two counts of edges. In a counterexample, many open edges can be closed without changing the vertex set of the cluster, and the potential has nonzero gradient on them (Lemma~\ref{l.path}). In any configuration, few closed edges $e$ have the property that opening $e$ produces a configuration in which the homogenization estimates hold above a scale that is a power of $\log R$, and in which $e$ is an open edge with $\nabla u_g(e)\neq0$ for some source $g$ supported in $D$ and orthogonal to $\cA_{n+1}$, and with $|\nabla\Phi(e)|$ bounded below: in the configuration before the opening, the functional $q\mapsto\nabla q(e)$ of such an edge lies in a fixed space of dimension at most $n$, and harmonic polynomials show that few edges have this property (Lemma~\ref{l.interp}). An exact identity for Bernoulli variables relates the two counts.
+
+\subsection{Interpolation with harmonic polynomials}\label{s.interp}
+
+Let $T_R$ be as in Lemma~\ref{l.scales}. We write $\cA_m^*$ for the dual space of $\cA_m$, and identify an edge $e$ with both endpoints in $\Cinf$ with its gradient functional $q\mapsto\nabla q(e)$ in $\cA_m^*$.
+
+\begin{lemma}\label{l.interp}
+Let $m\geq2$ and $b>0$. There are $C(d,\pp,m,b)<\infty$ and $R_0(d,\pp,m,b)$ with the following property. Let $R\geq R_0$, and consider a configuration with $\cX(z)\leq T_R$ for every $z\in\Z^d\cap B_{10R}$. Let $W\subset\cA_m^*$ be a linear subspace of dimension less than $m$. Then at most $(\log(2+R))^C$ edges $e$ with both endpoints in $\Cinf$, $x_e\in B_{2R}$ and $|\nabla\Phi(e)|\geq T_R^{-b}$ have their gradient functional in $W$.
+\end{lemma}
+
+\begin{proof}
+Write $T=T_R$, and let $\tau,\varepsilon\in(0,1)$ be chosen below, depending on $d$, $\pp$ and $m$.
+
+\emph{Step 1: We show that edges at large mutual distances have linearly independent gradient functionals.} Let $s\in[T^{C_1},4R]$, with $C_1$ chosen below, and let $z_0\in\Z^d\cap B_{2R}$. Let $e_1,\dots,e_m$ be edges as in the lemma with $x_{e_j}\eqqcolon z_j\in B_s(z_0)$ and $|z_i-z_j|\geq s^{1-\varepsilon}$ for $i\neq j$, and write $V_j\coloneqq\nabla\Phi(e_j)$. We show that their gradient functionals are linearly independent on $\cA_m$.
+
+Choose a unit vector $a_1$ such that $|a_1\cdot v|\geq c(d,m)|v|$ for each of the vectors $v\in\{V_j\}\cup\{z_i-z_j\}$; this is possible since each condition excludes only the unit vectors in a thin neighborhood of the hyperplane orthogonal to $v$. Choose a unit vector $a_2$ orthogonal to $a_1$, let $\zeta(y)\coloneqq(a_1+ia_2)\cdot(y-z_0)/s$, and, for $1\leq i\leq m$, let $F_i$ be the polynomial of one complex variable with $F_i(0)=0$ and $F_i'(t)=\prod_{j\neq i}(t-\zeta(z_j))$. Since $(a_1+ia_2)\cdot(a_1+ia_2)=0$, the function
+\begin{equation*}
+P_i(y)\coloneqq s\,\Re\bigl(e^{i\theta_i}F_i(\zeta(y))\bigr)
+\end{equation*}
+is a harmonic polynomial of degree $m$ on $\R^d$ for every $\theta_i\in\R$, with $\nabla P_i(y)=\Re(e^{i\theta_i}F_i'(\zeta(y))(a_1+ia_2))$. Its gradient vanishes at $z_j$ for $j\neq i$. Since $|\zeta(z_i)-\zeta(z_j)|\geq|a_1\cdot(z_i-z_j)|/s\geq cs^{-\varepsilon}$, we can choose $\theta_i$ such that
+\begin{equation*}
+\nabla P_i(z_i)\cdot V_i=|F_i'(\zeta(z_i))|\,|(a_1+ia_2)\cdot V_i|\geq cs^{-(m-1)\varepsilon}|V_i|\,.
+\end{equation*}
+Since $|\zeta|\leq2$ on $B_{2s}(z_0)$, we have $|P_i|\leq Cs$, $|\nabla P_i|\leq C$ and $|\nabla^2P_i|\leq\nf Cs$ there.
+
+By Theorem~\ref{t.AD}(ii) at $z_0$, there is $q_i\in\cA_m$ with $\|q_i-P_i\|_{\uL^2(\Cinf\cap B_{2s}(z_0))}\leq Cs^{1-\delta}$. Let $r\coloneqq s^{1-\tau}$; choosing $C_1(1-\tau)>1$ and $R_0$ large, we have $r\geq2T$. Near $z_j$, compare $q_i$ with the element of $\cA_1$
+\begin{equation*}
+A_{ij}(y)\coloneqq P_i(z_j)+\nabla P_i(z_j)\cdot(\Phi(y)-\Phi(z_j))\,.
+\end{equation*}
+Restricting the lift error to $B_r(z_j)$ costs the factor $C(\nf sr)^{\nf d2}$ by Theorem~\ref{t.DG}(iii), Taylor's formula bounds $|P_i(y)-P_i(z_j)-\nabla P_i(z_j)\cdot(y-z_j)|$ by $\nf{Cr^2}s$ on $B_r(z_j)$, and Theorem~\ref{t.DG}(ii) bounds the oscillation of the corrector on $B_r(z_j)$ by $Cr^{\nf12}$. Hence
+\begin{equation*}
+\|q_i-A_{ij}\|_{\uL^2(\Cinf\cap B_r(z_j))}\leq C\bigl((\nf sr)^{\nf d2}s^{1-\delta}+\nf{r^2}s+r^{\nf12}\bigr)\,.
+\end{equation*}
+Theorem~\ref{t.AD}(iii) of order zero at $z_j$, from radius $r$ to radius $T$, gives a constant $c_{ij}$ with $\|q_i-A_{ij}-c_{ij}\|_{\uL^2(\Cinf\cap B_T(z_j))}\leq C(\nf Tr)\|q_i-A_{ij}\|_{\uL^2(\Cinf\cap B_r(z_j))}$, and each value of $q_i-A_{ij}-c_{ij}$ on $\Cinf\cap B_T(z_j)$ is at most $CT^{\nf d2}$ times this normalized norm. Both endpoints of $e_j$ lie in $B_T(z_j)$, and $\nabla A_{ij}(e_j)=\nabla P_i(z_j)\cdot V_j$, so
+\begin{equation}\label{e.interr}
+|\nabla q_i(e_j)-\nabla P_i(z_j)\cdot V_j|\leq CT^{1+\nf d2}\bigl(s^{-\delta+(1+\nf d2)\tau}+s^{-\tau}+s^{-\nf{(1-\tau)}2}\bigr)\,.
+\end{equation}
+This holds whether $e_j$ is open or closed. Choose $0<\tau<\min\{\nf12,\nf\delta{(2+d)}\}$, so that the parenthesis is at most $3s^{-\sigma}$ for some $\sigma(d,\pp)>0$, and then $0<\varepsilon<\nf\sigma{(2m)}$. Since $|V_j|\geq T^{-b}$, for $C_1$ large the right side of~\eqref{e.interr} is less than $c\,s^{-(m-1)\varepsilon}T^{-b}/(2m)$. The matrix $(\nabla q_i(e_j))_{i,j}$ is then strictly diagonally dominant, since $\nabla P_i(z_j)=0$ for $i\neq j$, so it is invertible, and the gradient functionals of $e_1,\dots,e_m$ are linearly independent on $\cA_m$.
+
+\emph{Step 2: We count the edges with functional in $W$.} Let $Z$ be the set of points $x_e$ for the edges $e$ in the lemma whose functional lies in $W$; if $Z$ is empty, there is nothing to count. Let $s_*\coloneqq T^{C_1}$. If $z_0\in Z$ and $s\geq s_*$, then a maximal $s^{1-\varepsilon}$-separated subset of $Z\cap B_s(z_0)$ has at most $m-1$ points, by Step~1 and $\dim W<m$, so $Z\cap B_s(z_0)$ is covered by at most $m-1$ balls of radius $s^{1-\varepsilon}$ centered at points of $Z$. Starting from $B_{4R}(z_0)\supset B_{2R}$ and iterating, after $N\leq C\log\log(2+R)$ generations all radii are below $s_*$. There are at most $(m-1)^N\leq(\log(2+R))^C$ terminal balls, each containing at most $Cs_*^d$ sites, and each site is the point $x_e$ of at most $d$ edges.
+\end{proof}
+
+\subsection{Paths of nonzero gradient}\label{s.path}
+
+On a counterexample to Theorem~\ref{t.moments}, the potential has nonzero gradient along an infinite path. The next lemma extracts from this path many edges that can be closed.
+
+\begin{lemma}\label{l.path}
+Let $f\colon\Cinf\to\R$ be finitely supported, and assume that $u_f$ does not have finite support.
+\begin{enumerate}
+\item[(i)] There is an infinite simple path in $\Cinf$, starting in the support of $f$, with $\nabla u_f(e)\neq0$ on each of its edges.
+\item[(ii)] There are $c(d)>0$ and $R_0$, depending only on $d$, $\pp$ and the support of $f$, such that, for every $R\geq R_0$ with $\cX(z)\leq T_R$ for every $z\in\Z^d\cap B_{10R}$, at least $\nf{cR}{T_R}$ edges $e\in E(\Cinf)$ with $x_e\in B_R$ satisfy $\nabla u_f(e)\neq0$ and $|\nabla\Phi(e)|\geq T_R^{-d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), consider the graph on $\Cinf$ whose edges are the edges of $E(\Cinf)$ with $\nabla u_f(e)\neq0$. Each of its components with at least one edge meets the support of $f$. Indeed, since $u_f$ tends to zero, $|u_f|$ attains its maximum over such a component at some vertex $x$, and we may assume $u_f(x)>0$. Across edges outside the component, the neighbors of $x$ have the value $u_f(x)$; across edges of the component, they have values at most $u_f(x)$, and at least one of them is smaller. So $-\Delta u_f(x)>0$, and $x$ lies in the support of $f$. In particular there are finitely many such components. If all of them were finite, closing their edges would leave finitely many components on each of which $u_f$ is constant, and the constant on each infinite component would be zero since $u_f$ tends to zero; so $u_f$ would have finite support. Hence some component is infinite. It is locally finite and connected, so it contains an infinite simple path from a vertex of the support of $f$.
+
+For~(ii), let $T=T_R$ and take $R_0$ so large that the support of $f$ lies in $B_{R/2}$ and $T$ is large. Follow the path of~(i) from its first vertex $y_0$ until it leaves $B_R$, and define $y_{k+1}$ as the first vertex after $y_k$ outside $B_T(y_k)$. The piece of the path from $y_k$ to $y_{k+1}$ lies in $B_{T+2}(y_k)$, so it has at most $CT^d$ edges. Each completed piece, and the remaining piece up to the first exit from $B_R$, has displacement at most $T+1$. Since the path starts in $B_{R/2}$, at least $\nf R{(2T+2)}-1\geq\nf{cR}T$ pieces are completed inside $B_R$. By Theorem~\ref{t.DG}(ii) at $y_k$ with radius $T+2$, we have $|\Phi(y_{k+1})-\Phi(y_k)|\geq T-CT^{\nf12}\geq\nf T2$. Since $\Phi(y_{k+1})-\Phi(y_k)$ is a signed sum of $\nabla\Phi(e)$ over the edges of the piece, one of these edges has $|\nabla\Phi(e)|\geq cT^{1-d}\geq T^{-d}$.
+\end{proof}
+
+\subsection{Counting closed and opened edges}\label{s.count}
+
+\begin{proof}[Proof of Theorem~\ref{t.moments}]
+The case $D=\varnothing$ is immediate, so assume $n\geq1$. Fix a finite set $D\subset\Z^d$ with $n$ elements, let $m\coloneqq n+1$, and let $H_D$ be the event that $D\subset\Cinf$ and that some $f\colon\Cinf\to\R$ supported in $D$ is orthogonal to $\cA_m$ while $u_f$ does not have finite support. Since there are countably many sets $D$, it suffices to show that $\PP(H_D)=0$.
+
+For a configuration $\ba$ with $D\subset\Cinf$ and $R\geq1$, let $N_R^-(\ba)$ be the number of edges $e\in E(\Cinf)$ with $x_e\in B_R$ and $|\nabla\Phi(e)|\geq T_R^{-d}$ such that $\nabla u_f(e)\neq0$ for some $f$ supported in $D$ and orthogonal to $\cA_m$; set $N^-_R(\ba)\coloneqq0$ if $\ba\notin\cG_R$ or $D\not\subset\Cinf$. For a configuration $\ba$, let $N_R^+(\ba)$ be the number of edges $e$ that are closed in $\ba$ with $x_e\in B_R$ such that $e$ is one of the edges counted by $N_R^-(\ba^e)$. Since the value at $e$ is independent of the other edges,
+\begin{align*}
+\E N_R^-&=\sum_e\PP\bigl(\ba(e)=1,\ e\text{ is counted by }N^-_R(\ba)\bigr)\\
+&=\frac\pp{1-\pp}\sum_e\PP\bigl(\ba(e)=0,\ e\text{ is counted by }N^-_R(\ba^e)\bigr)=\frac\pp{1-\pp}\,\E N_R^+\,.
+\end{align*}
+
+We first bound $N_R^+$ from above. Let $e$ be counted by $N_R^+(\ba)$, and let $f$ be a source for which $e$ is counted by $N^-_R(\ba^e)$. Apply Lemma~\ref{l.edge} to the configuration $\ba^e$, in which $e$ is open. Since $\nabla\Phi^e(e)\neq0$, the clusters of $\ba$ and $\ba^e$ have the same vertex set, so $D\subset\Cinf$ and both endpoints of $e$ lie in $\Cinf$. By Lemma~\ref{l.edge}(iii), $|\nabla\Phi(e)|=(1+r_e)|\nabla\Phi^e(e)|\geq T_R^{-d}$. By~\eqref{e.rankone} and $\nabla u^e_f(e)\neq0$, the gradient functional of $e$ on $\cA_m$ lies in the span $W_D$ of the evaluations $q\mapsto q(z)$, $z\in D$. The space $W_D$ depends only on $\ba$ and $D$, not on $e$ or $f$, and has dimension at most $n<m$. Since $\ba^e\in\cG_R$ and $x_e\in B_R$, the configuration $\ba$ has $\cX(z)\leq T_R$ for every $z\in\Z^d\cap B_{10R}$. Lemma~\ref{l.interp} with $b=d$ gives $N_R^+(\ba)\leq(\log(2+R))^C$.
+
+Since the threshold $R_0$ of Lemma~\ref{l.path}(ii) depends only on $d$, $\pp$ and $D$, for $R\geq R_0$ every configuration in $H_D\cap\cG_R$ has $N_R^-\geq\nf{cR}{T_R}$, by Lemma~\ref{l.path}(ii) applied to a source $f$ as in the definition of $H_D$. Hence
+\begin{equation*}
+\PP(H_D)\leq\PP(\cG_R^c)+\PP\bigl(N_R^-\geq\nf{cR}{T_R}\bigr)\leq\PP(\cG_R^c)+\frac{CT_R}R\,\E N_R^+\,,
+\end{equation*}
+by Markov's inequality. Since $N_R^+\leq(\log(2+R))^C$, the right side is at most $\PP(\cG_R^c)+CT_R(\log(2+R))^C/R$, which tends to zero by Lemma~\ref{l.scales}. So $\PP(H_D)=0$.
+
+For a fixed deterministic $f$, the functional $q\mapsto\ip fq$ spans a line, so the same argument works with $m=2$.
+
+It remains to check that $H_D$ and the counts are measurable. Take $G$ as the increasing limit of the Green functions killed outside large balls. For $\Phi_i$, let $x_*$ be the vertex at which $\chi$ is normalized, and let $h_R$ be the solution on $\Cinf\cap B_R$ of the Dirichlet problem with exterior values $x\mapsto x_i$; it is measurable since the finite Dirichlet matrix is invertible. By Theorem~\ref{t.DG}(ii) and the maximum principle, $h_R-\Phi_i$ differs from a constant by at most $CR^{\nf12}$ on $\Cinf\cap B_R$, and Theorem~\ref{t.AD}(iii) of order zero on a fixed ball containing $x$ and $x_*$ gives $|(h_R-\Phi_i)(x)-(h_R-\Phi_i)(x_*)|=O(R^{-\nf12})$. Hence $h_R(x)-h_R(x_*)+(x_*)_i\to\Phi_i(x)$, so $\Phi$ is measurable. Let $S_D$ be the linear space of sources supported in $D$ that are orthogonal to $\cA_m$. By Lemma~\ref{l.moments}(i) and~\eqref{e.lower}, $f\in S_D$ if and only if $|u_f(x)|\leq M(1+|x|)^{1-d-m}$ for some $M$ and every $x$. For a fixed edge $e$, the event that some $f\in S_D$ has $\nabla u_f(e)\neq0$ is the union over integers $M$ of the events that some $f$ with $|f|\leq M$ satisfies $\nabla u_f(e)\geq1$ and $|u_f(x)|\leq M(1+|x|)^{1-d-m}$ for every $x$. For each $M$, these are closed conditions on a compact set of coefficients, so their feasibility is equivalent to the feasibility of every finite subsystem, which is measurable. This shows that the counts are measurable. Finally, $H_D$ is the event that infinitely many edges $e$ have $\nabla u_f(e)\neq0$ for some $f\in S_D$, with $f$ allowed to depend on $e$. Indeed, applying the definition to a basis of $S_D$ shows that some element of the basis then has infinitely many edges with nonzero gradient, so its potential does not have finite support; conversely, a potential with nonzero gradient on only finitely many edges has finite support, by the argument in the proof of Lemma~\ref{l.path}(i).
+\end{proof}
+
+\section{Zero gradients are rare}\label{s.rare}
+
+In this section we prove that if the potential of a source does not have finite support, then it has nonzero gradient on all edges with $\nabla\Phi(e)\neq0$ except a set of zero density.
+
+\begin{proposition}\label{p.rare}
+Almost surely, for every finitely supported $f\colon\Cinf\to\R$ such that $u_f$ does not have finite support,
+\begin{equation}\label{e.rare}
+\lim_{R\to\infty}\ R^{-d}\,\bigl|\{e\in E(\Cinf):x_e\in B_R,\ \nabla\Phi(e)\neq0,\ \nabla u_f(e)=0\}\bigr|=0\,.
+\end{equation}
+\end{proposition}
+
+Let $k$ be the smallest integer such that the source is not orthogonal to $\cA_k$; it exists by Theorem~\ref{t.moments}. The proof rescales the potential by $R^{d+k-2}$. Along a subsequence of every sequence of radii, the rescaled potentials converge to a continuum harmonic function $U$, and their gradients converge to the directional derivatives of $U$ along the increments $\nabla\Phi(e)$. We work on the event of probability one on which Lemma~\ref{l.scales} holds along dyadic radii (for a general radius we use the next dyadic radius), Lemma~\ref{l.moments} and Theorem~\ref{t.moments} hold, and the ergodic theorem holds for the countable families of test functions used below.
+
+\begin{proof}
+By Theorem~\ref{t.moments}, there is a smallest $k\geq0$ such that $\ip fq\neq0$ for some $q\in\cA_k$; then $f$ is orthogonal to $\cA_{k-1}$. Let $\alpha\coloneqq d+k-2>0$ and $v_R(x)\coloneqq R^\alpha u_f(x)$. By Lemma~\ref{l.moments}(i), $|v_R(x)|\leq C|\nf xR|^{-\alpha}$. Let $\theta\coloneqq\PP(0\in\Cinf)$. By the ergodic theorem, the measures $R^{-d}\sum_{x\in\Cinf}\delta_{x/R}$ converge vaguely to $\theta\,dy$. It suffices to prove~\eqref{e.rare} with $B_R$ replaced by $B_{2R}\setminus B_R$, and to prove it along a subsequence of every sequence of radii.
+
+\emph{Step 1: We show that, along a subsequence, $v_R$ converges to a nonzero harmonic function $U$ on $\R^d\setminus\{0\}$ with $|U(y)|\leq C|y|^{-\alpha}$, in the sense that}
+\begin{equation}\label{e.strong}
+\lim_{R\to\infty}R^{-d}\sum_{x\in\Cinf\cap RK}|v_R(x)-U(\nf xR)|^2=0\qquad\text{for every compact }K\subset\R^d\setminus\{0\}\,.
+\end{equation}
+Pass to a subsequence along which the measures $R^{-d}\sum_{x\in\Cinf}v_R(x)\delta_{x/R}$ and $R^{-d}\sum_{x\in\Cinf}v_R(x)^2\delta_{x/R}$ converge vaguely on $\R^d\setminus\{0\}$, to $\theta U\,dy$ and $\theta W\,dy$, with $|U|\leq C|y|^{-\alpha}$ and $W\leq C|y|^{-2\alpha}$. Fix a compact set $K\subset\R^d\setminus\{0\}$ and $\rho_0>0$ such that every ball of radius $2\rho_0$ centered in $K$ is at distance at least $\rho_0$ from the origin, and let $B$ be a ball of radius $\rho\leq\nf{\rho_0}4$ centered in $K$. In applying Theorem~\ref{t.AD} to $RB$, we use balls centered at the lattice point $z_R$ closest to the center of $RB$, with radius $\rho R+\nf{\sqrt d}2$, which contain $RB$ and, for $R$ large, have radius at most $\nf{\rho_0R}2$. Since $RB$ contains $B_{\rho R/2}(z_R)$, Theorem~\ref{t.DG}(iii) shows that restricting from these balls to $RB$ changes the normalized norms by at most a constant factor. Theorem~\ref{t.AD}(iii) of order zero, from radius $\rho_0R$ down to radius $\rho R+\nf{\sqrt d}2$, followed by restriction to $RB$, shows that the variance of $v_R$ over $\Cinf\cap RB$, that is, the average of $v_R^2$ minus the square of the average of $v_R$, is at most $C\rho^2$. In the limit, since $|\Cinf\cap RB|/R^d\to\theta|B|$, this gives $\fint_BW-(\fint_BU)^2\leq C\rho^2$, and Lebesgue's differentiation theorem gives $W=U^2$ almost everywhere. Theorem~\ref{t.AD}(iii) of order two gives $q\in\cA_2$ with $\|v_R-q\|_{\uL^2(\Cinf\cap RB)}\leq C\rho^3$, and Theorem~\ref{t.AD}(i) gives a harmonic polynomial $P_R$ of degree at most two with $\|q-P_R\|_{\uL^2(\Cinf\cap RB)}\leq C(\rho R)^{-\delta}\|P_R\|_{\uL^2(RB)}$. The Gram matrices of the rescaled polynomials of degree at most two for the cluster measures converge to those for $\theta\,dy$, so these polynomials are bounded, and a further subsequence gives a harmonic polynomial $P$ with $\|U-P\|_{\uL^2(B)}\leq C\rho^3$, with $C$ uniform over the balls centered in $K$. Let $\varphi_\rho$ be a smooth radial mollifier supported in a ball of radius $\rho$. At each point $y$ of $K$, with $P$ chosen for the ball of radius $\rho$ centered at $y$, it follows that $|\Delta(U*\varphi_\rho)(y)|=|((U-P)*\Delta\varphi_\rho)(y)|\leq C\rho$. Letting $\rho\to0$, $U$ is harmonic. Since $U$ is continuous and $W=U^2$, expanding the square, against a continuous cutoff equal to one on $K$, proves~\eqref{e.strong}. By~\eqref{e.lower} with $c=0$, $R^{-d}\sum_{x\in\Cinf\cap(B_{4R}\setminus B_{R/2})}v_R(x)^2$ is bounded below, so $U\neq0$.
+
+\emph{Step 2: We show that $v\cdot\nabla U$ is not identically zero for any $v\in\R^d\setminus\{0\}$.} If $v\cdot\nabla U=0$, then $U$ is constant on every line in the direction $v$ that misses the origin. Along such a line $U$ tends to zero, so $U$ vanishes on the union of these lines, which is dense, and $U=0$, a contradiction. Since $v\cdot\nabla U$ is real analytic, its zero set has Lebesgue measure zero.
+
+\emph{Step 3: We show that, for every compact $K\subset\R^d\setminus\{0\}$,}
+\begin{equation}\label{e.gradconv}
+\lim_{R\to\infty}R^{-d}\sum_{e\in E(\Cinf):\,x_e/R\in K}\bigl|R\,\nabla v_R(e)-\nabla\Phi(e)\cdot\nabla U(\nf{x_e}R)\bigr|^2=0\,.
+\end{equation}
+Fix $\rho>0$ and $z\in K$, and compare $v_R$ on $\Cinf\cap B_{2\rho R}(Rz)$ with the harmonic function $h\coloneqq U(z)+\nabla U(z)\cdot(\nf\Phi R-z)$. By~\eqref{e.strong}, Taylor's formula and $\Phi(x)/R-x/R\to0$ uniformly for $x\in\Cinf\cap B_{CR}$, which follows from Theorem~\ref{t.DG}(ii) and the normalization of $\chi$, the quantity $\|v_R-h\|_{\uL^2(\Cinf\cap B_{2\rho R}(Rz))}$ has $\limsup$ at most $C\rho^2$. The Caccioppoli inequality~\eqref{e.cacc} on $B_{\rho R}(Rz)$ then bounds the sum in~\eqref{e.gradconv} over $x_e\in B_{\rho R}(Rz)$, with $\nabla U(z)$ in place of $\nabla U(\nf{x_e}R)$, by $C\rho^{d+2}$ in the limit, since $R\nabla h(e)=\nabla U(z)\cdot\nabla\Phi(e)$. Cover $K$ by $C\rho^{-d}$ such balls with bounded overlap. Replacing $\nabla U(z)$ by $\nabla U(\nf{x_e}R)$ costs at most $C\rho^2R^{-d}\sum|\nabla\Phi(e)|^2$, which is bounded by the ergodic theorem and Theorem~\ref{t.DG}(iv). Letting $\rho\to0$ proves~\eqref{e.gradconv}.
+
+\emph{Step 4: We prove~\eqref{e.rare}.} Let $\nu$ be the measure on $\R^d$ given by $\nu(A)\coloneqq\sum_{i=1}^d\PP((0,e_i)\in E(\Cinf),\ \nabla\Phi((0,e_i))\in A\setminus\{0\})$. Since the increments of $\Phi$ are stationary, the ergodic theorem shows that the empirical measures $R^{-d}\sum\delta_{(x_e/R,\nabla\Phi(e))}$, over $e\in E(\Cinf)$ with $\nabla\Phi(e)\neq0$, converge vaguely to $dy\,\nu(dv)$. By Step~2 and Fubini's theorem, the set of $(y,v)$ with $v\cdot\nabla U(y)=0$ has measure zero for $dy\,\nu(dv)$. Let $\varepsilon>0$ and let $K\coloneqq\overline{B_2}\setminus B_1$. On an edge with $\nabla u_f(e)=0$ and $|\nabla\Phi(e)\cdot\nabla U(\nf{x_e}R)|>\varepsilon$, the summand in~\eqref{e.gradconv} exceeds $\varepsilon^2$, so by Chebyshev's inequality there are $o(R^d)$ such edges with $x_e/R\in K$. The edges with $\nabla\Phi(e)\neq0$ and $|\nabla\Phi(e)\cdot\nabla U(\nf{x_e}R)|\leq\varepsilon$ number at most $R^d$ times the $dy\,\nu(dv)$ measure of the closed set $\{(y,v):y\in K,\ |v\cdot\nabla U(y)|\leq\varepsilon\}$, up to $o(R^d)$, since these measures are tight in the variable $v$ by Theorem~\ref{t.DG}(iv); and this measure tends to zero as $\varepsilon\to0$. This proves~\eqref{e.rare} on annuli along the subsequence, and hence~\eqref{e.rare}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.sensitive}]
+The support of $\nu$ spans $\R^d$: otherwise there would be $p\neq0$ with $\nabla\ell_p=0$ on every edge of $E(\Cinf)$ almost surely, so that $\ell_p$ would be constant on the connected cluster, which contradicts its linear growth. Let $p\neq0$. Choose $v$ in the support of $\nu$ with $p\cdot v\neq0$, and a ball $N$ around $v$ with $|p\cdot w|\geq c>0$ for $w\in N$. By the ergodic theorem, the number of edges $e\in E(\Cinf)$ with $x_e\in B_R$ and $\nabla\Phi(e)\in N$, divided by $R^d$, converges to $|B_1|\,\nu(N)>0$, and these edges satisfy $\nabla\ell_p(e)\neq0$. By Proposition~\ref{p.rare}, all but a set of zero density of them satisfy $\nabla u_f(e)\neq0$. Taking $N$ in a countable family of balls makes the statement hold simultaneously for every $p$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t.fast}}\label{s.fast}
+
+In this section we deduce Theorem~\ref{t.fast} from Theorem~\ref{t.sensitive}, following the proof of~\citet*[Proposition~5.7]{BCD}, and we show that its hypotheses cannot be weakened.
+
+\begin{proof}[Proof of Theorem~\ref{t.fast}]
+Let $f$ and $u$ be as in the theorem. By~\eqref{e.rate}, $u$ tends to zero, so $u=u_f$, where $f$ also denotes the restriction to $\Cinf$. This restriction is a finitely supported integer function on $\Z^d$ with support in $\Cinf$, so we may assume that $f$ is deterministic with support in $\Cinf$, at the cost of a countable union. By Lemma~\ref{l.moments}(iii), $\sum_xf(x)=0$ and $\ip f{\ell_{e_1}}=0$.
+
+Fix a deterministic finitely supported $f\colon\Z^d\to\Z$ and $p\neq0$, and let $H$ be the event that the support of $f$ lies in $\Cinf$, that $\sum_xf(x)=0$ and $\ip f{\ell_p}=0$, and that $u_f$ does not have finite support. Let $\ba\in H$, and let $e\in E(\Cinf)$ satisfy $\nabla u_f(e)\neq0$ and $\nabla\ell_p(e)\neq0$. By Lemma~\ref{l.edge}(i), the clusters of $\ba$ and $\ba^e$ have the same vertex set, and Lemma~\ref{l.edge}(ii) applied to $\ell_p^e$ gives an element of $\cA_1$ with slope $p$, that is, $\ell_p$ plus a constant. Since $\sum_xf(x)=0$ and $\ip f{\ell_p}=0$, the computation in the proof of Lemma~\ref{l.edge}(iv) gives
+\begin{equation*}
+\ip f{\ell_p^e}=\nabla u_f(e)\,\nabla\ell_p^e(e)=(1+r_e)\,\nabla u_f(e)\,\nabla\ell_p(e)\neq0\,,
+\end{equation*}
+so $\ba^e\notin H$. By Theorem~\ref{t.sensitive}, these edges have positive lower density, and Lemma~\ref{l.flip} gives $\PP(H)=0$. Taking the union over the countably many $f$ with $p=e_1$ proves the theorem.
+\end{proof}
+
+The same proof applies to sources with values in any fixed countable subset of $\R$.
+
+\begin{remark}\label{r.bcd}
+In~\citet*{BCD}, the proof of Theorem~1.3 reduces, through Propositions~5.7 and~5.11, to a planar sensitivity statement for a fixed deterministic integer source restricted to the cluster, with zero mass on the cluster and a potential without finite support, and a fixed nonzero slope. In two dimensions,~\citet*{BCD} normalize the Green function by $G(y,y)=0$. With this normalization, for $f$ with zero sum, $\sum_yf(y)G(\cdot,y)$ tends to the constant $\sum_yf(y)K(y)$, which need not vanish; here $K(y)\coloneqq\lim_{|x|\to\infty}(G(x,y)-\bar G(x-y))$ and $\bar G$ is the homogenized planar Green function \citep[Theorem~2(2)]{DG}. For example, if $a$ is a vertex of degree one in $\Cinf$ attached to $b$ and $f=\one_a-\one_b$, then $G(a,a)=G(a,b)=0$, and $\sum_yf(y)G(\cdot,y)=\one_a-1$: this function does not have finite support, $f$ is orthogonal to every corrected plane, and the gradient vanishes on every edge except $\{a,b\}$, where every corrected plane has zero gradient. So the support and decay statements of Propositions~5.7, 5.8 and~5.11 of~\citet*{BCD} require the potential $\sum_yf(y)(G(\cdot,y)-K(y))$, which tends to zero, in place of $\sum_yf(y)G(\cdot,y)$. The vanishing of $\ip f{\ell_p}$ defines the event in the proof of Proposition~5.7. The expectation argument in that proof is justified by a positive lower density, along dyadic radii, of edges whose flip leaves the event, as in Lemma~\ref{l.flip}; a positive $\limsup$ alone does not contradict the convergence of the expected normalized counts to zero. The planar argument of~\citet*{BCD} supplies such a bound at all large dyadic scales for the slope $p=e_1$, with the potential normalized to tend to zero, and Theorem~\ref{t.sensitive} supplies it in dimensions $d\geq3$. In place of the planar flip calculation, we use Lemmas~\ref{l.edge} and~\ref{l.flip}. To see that closing an edge keeps the vertex set of the cluster, Lemma~\ref{l.edge}(i) uses the corrected plane rather than the potential: a bridge cutting off a finite piece that contains part of the source can carry a nonzero gradient of the potential, but not of the corrected plane. Finally, Lemma~\ref{l.moments} replaces the first-order expansion of~\citet*[Proposition~5.8]{BCD} in showing that the decay~\eqref{e.rate} is equivalent to $\sum_xf(x)=0$ and $\sum_xf(x)\Phi(x)=0$.
+\end{remark}
+
+\subsection{Sharpness}\label{s.sharp}
+
+We collect the examples mentioned in the introduction.
+
+\emph{The rate.} The corrected planes are not all constant, so some edge $e\in E(\Cinf)$ has $\nabla\Phi(e)\neq0$. The dipole $b_e$ has zero sum, so $u_{b_e}=O(|x|^{1-d})$ by Lemma~\ref{l.moments}(i) with $j=0$. It does not have finite support, since $\ip{b_e}{\ell_p}=\nabla\ell_p(e)\neq0$ for some $p$, whereas a source with a finitely supported potential is orthogonal to every harmonic function. So $o$ cannot be replaced by $O$ in~\eqref{e.rate}. For $d=3$, this potential is $o(|x|^{-1})$, and for $d\geq4$ the Green function $G(\cdot,y)$ is positive, is $O(|x|^{2-d})=o(|x|^{-1})$ by Theorem~\ref{t.DG}(i), and does not have finite support; so the rate in~\citet*[Theorem~1.3]{BCD} does not extend to $d\geq3$.
+
+\emph{The disorder.} On $\Z^d$, the potential of $f=\one_{e_1}+\one_{-e_1}-2\cdot\one_0$ is a centered second difference of the Green function of $\Z^d$, which is $c_d|x|^{2-d}+O(|x|^{-d})$ \citep[see, for example,][]{Uchiyama}; so the potential is $O(|x|^{-d})$. Since $\ip f{x_1^2-x_2^2}=2$, it does not have finite support.
+
+\emph{Real sources.} Choose $q\in\cA_2\setminus\cA_1$, a finite set $D_0\subset\Cinf$ on which evaluation is injective on $\cA_1$, If no element of $\cA_1$ agrees with $q$ on $D_0$, let $D\coloneqq D_0$. Otherwise, let $\phi\in\cA_1$ be the element that agrees with $q$ on $D_0$, and add to $D_0$ a point where $q\neq\phi$. In both cases, $D$ is a finite set such that the restriction of $q$ to $D$ is not the restriction of any element of $\cA_1$. Hence there is $f\colon D\to\R$ that is orthogonal to $\cA_1$ with $\ip fq\neq0$. Its potential is $O(|x|^{-d})$ by Lemma~\ref{l.moments}(i) and does not have finite support. So Theorem~\ref{t.fast} fails if arbitrary real coefficients, chosen using the cluster, are allowed, and Theorem~\ref{t.moments} fails with $\cA_1$ in place of $\cA_{n+1}$.
+
+\emph{Edges with an endpoint of degree one.} Some neighbor of the origin is joined to infinity, off the origin, with positive probability. Opening the edge to that neighbor and closing the other edges at the origin gives, with positive probability, an edge of $E(\Cinf)$ whose endpoint at the origin has degree one. By the ergodic theorem these edges have positive density. Every function harmonic at the vertex of degree one has zero gradient on its edge, so the Green function $G(\cdot,y)$, which is positive, has zero gradient on all of them except possibly one. This shows that Problem~1.6 of~\citet*{BCD} fails as stated.
+
+\section{Level sets: proof of Theorem~\ref{t.level}}\label{s.level}
+
+In this section we prove Theorem~\ref{t.level} and show that its part~(ii) fails if only finite pieces attached through at most two vertices are removed. We first characterize the edges of part~(i) by their dipoles.
+
+\begin{lemma}\label{l.forced}
+An edge $e\in E(\Cinf)$ satisfies the condition in Theorem~\ref{t.level}(i) for some finite set $K$ if and only if $u_{b_e}$ has finite support.
+\end{lemma}
+
+\begin{proof}
+Suppose that $K$ is as in Theorem~\ref{t.level}(i). For $y\notin K$, the function $G(\cdot,y)$ is harmonic at every vertex of $K$, so by symmetry $u_{b_e}(y)=\ip{b_e}{G(\cdot,y)}=\nabla G(\cdot,y)(e)=0$. Conversely, if $u_{b_e}$ is supported in a finite set $K$ containing the endpoints of $e$ and $h$ is harmonic at every vertex of $K$, then summation by parts gives $\nabla h(e)=\ip{-\Delta u_{b_e}}h=\ip{u_{b_e}}{-\Delta h}=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.level}]
+For~(i), the dipole $b_e$ is an integer source with zero sum and $\ip{b_e}\Phi=\nabla\Phi(e)$. If $\nabla\Phi(e)=0$, then $u_{b_e}=o(|x|^{1-d})$ by Lemma~\ref{l.moments}(iii), so $u_{b_e}$ has finite support by Theorem~\ref{t.fast}. If $\nabla\Phi(e)\neq0$, then $\ip{b_e}{\ell_p}\neq0$ for some $p$, so $u_{b_e}$ does not have finite support. Lemma~\ref{l.forced} gives~(i), simultaneously for all edges since there are countably many dipoles.
+
+For~(ii), let $f\coloneqq-\Delta u$, which is finitely supported. Since $u$ tends to zero, $u=u_f$. If $u$ does not have finite support, Proposition~\ref{p.rare} shows that the set in~(ii) has zero density.
+\end{proof}
+
+The next proposition shows that the edges with $\nabla\Phi(e)=0$ include more than the edges with an endpoint in a finite set of vertices joined to the rest of the cluster through at most two vertices. For a set $F\subset\Cinf$, let $\partial F$ be the set of vertices of $\Cinf\setminus F$ joined by an edge of $E(\Cinf)$ to a vertex of $F$.
+
+\begin{proposition}\label{p.gadget}
+Almost surely, the edges $e=\{x,y\}\in E(\Cinf)$ with the following two properties have positive density.
+\begin{enumerate}
+\item[(a)] There is a set $K\subset\Cinf$ of five vertices containing $x$ and $y$ such that $\nabla h(e)=0$ for every $h\colon\Cinf\to\R$ harmonic at every vertex of $K$.
+\item[(b)] Neither $x$ nor $y$ lies in a finite set $F\subset\Cinf$ with $|\partial F|\leq2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=1.25,every node/.style={circle,fill,inner sep=1.4pt}]
+\coordinate (E1) at (2,0); \coordinate (E2) at (0.9,0.65); \coordinate (E3) at (0,1.8);
+\node (x) at (0,0) {}; \node (y) at (2,0) {};
+\node (t1) at (0.9,0.65) {}; \node (t2) at (-0.9,-0.65) {}; \node (t3) at (0,1.8) {};
+\node (w1) at (2.9,0.65) {}; \node (w2) at (1.1,-0.65) {}; \node (w3) at (2,1.8) {};
+\draw[very thick,BrickRed] (x)--(y);
+\draw[thick] (x)--(t1) (x)--(t2) (x)--(t3);
+\draw[thick] (y)--(w1) (y)--(w2) (y)--(w3);
+\draw[thick] (w1)--(t1) (w2)--(t2) (w3)--(t3);
+\draw[thick,dashed,->] (t1)--++(1.0,0.72);
+\draw[thick,dashed,->] (t2)--++(-1.0,-0.72);
+\draw[thick,dashed,->] (t3)--++(0,1.0);
+\end{tikzpicture}
+\caption{The configuration in the proof of Proposition~\ref{p.gadget}. Every function harmonic at the two endpoints of the red edge and at the other three neighbors of its right endpoint has equal values at the two endpoints. The other three neighbors of its left endpoint are joined to infinity by disjoint open paths, shown dashed.}\label{f.gadget}
+\end{figure}
+
+\begin{proof}
+Let $x=0$ and $y=e_1$, let $t$ range over the three vertices $e_2$, $-e_2$ and $e_3$, and let $w_t\coloneqq e_1+t$. Consider the event that the edges $\{x,y\}$, $\{x,t\}$, $\{y,w_t\}$ and $\{w_t,t\}$ are open, that every other edge with an endpoint in $\{x,y,w_{e_2},w_{-e_2},w_{e_3}\}$ is closed, and that the three vertices $t$ are joined to infinity by disjoint open paths avoiding these five vertices (Figure~\ref{f.gadget}).
+
+On this event, let $h$ be harmonic at $x$, $y$ and the three vertices $w_t$, and let $S$ be the sum of the three values $h(t)$. Harmonicity at $w_t$ gives $h(w_t)=\nf{(h(y)+h(t))}2$, and harmonicity at $x$ and $y$ then gives $4h(x)-h(y)=S$ and $5h(y)-2h(x)=S$. So $h(x)=h(y)=\nf S3$, which is~(a) with $K=\{x,y,w_{e_2},w_{-e_2},w_{e_3}\}$. Each of $x$ and $y$ is the first vertex of three paths to infinity that are disjoint except at that vertex, through the three vertices $t$. If $x\in F$ with $F$ finite, each of these paths leaves $F$ through a different vertex of $\partial F$, so $|\partial F|\geq3$; the same holds for $y$, which gives~(b).
+
+We show that the event has positive probability. Let $M$ be large, and consider the three slabs where the coordinates $z_j$ with $j\geq4$ lie in $[-M,M]$ and the coordinate $z_2$ lies in $[-M,M]$, $[3M,5M]$ or $[-5M,-3M]$, respectively, while $z_1$ and $z_3$ are free. By the slab theorem of~\citet*{GM}, in its version for bond percolation, for $M$ large, percolation restricted to each slab has an infinite cluster almost surely. Join $e_2$ to the upper slab and $-e_2$ to the lower slab by straight open paths along the second coordinate axis, and remove these two paths, the vertices $\pm e_2$ and the five vertices of $K$ from the middle slab; call the resulting graph the punctured middle slab. Removing finitely many vertices from a slab leaves an infinite open cluster almost surely. Outside a large box in the two free coordinates, the punctured middle slab is connected, so it has a unique infinite connected component, and every infinite open cluster in it lies in this component. This component contains $e_3$, as the ray $\{(0,0,j,0,\dots,0):j\geq1\}$ shows. So some vertex of that component is joined to infinity inside it with positive probability, and opening a finite path to it shows that $e_3$ is joined to infinity inside the punctured middle slab with positive probability. Likewise, the endpoints of the two straight paths in the outer slabs are joined to infinity inside these slabs with positive probability. These three events depend on disjoint sets of edges, which are also disjoint from the edges prescribed above, so their intersection with the prescriptions has positive probability. By the ergodic theorem, the translates of the event have positive density.
+\end{proof}
+
+Fix $z\in\Cinf$. On every translate of this event whose set $K$ does not contain $z$, the Green function $G(\cdot,z)$ has zero gradient on the edge $e$, and only finitely many translates have $z\in K$. So the conclusion of Theorem~\ref{t.level}(ii) fails if one removes only the edges with an endpoint in a finite set $F$ with $|\partial F|\leq2$.
+
+\section{Energy and a deterministic counterexample}\label{s.consequences}
+
+In this section we record a consequence of Proposition~\ref{p.rare} for the energy of a potential, and an example showing that Theorem~\ref{t.moments} uses the randomness of the cluster.
+
+\begin{corollary}\label{c.energy}
+Almost surely the following hold.
+\begin{enumerate}
+\item[(i)] For every finitely supported $f\colon\Cinf\to\R$ with real algebraic values, $u_f$ has finite support if and only if its energy $\sum_{e\in E(\Cinf)}|\nabla u_f(e)|^2$ is algebraic.
+\item[(ii)] For every $x\in\Cinf$, the numbers $G(x,x)$ and $\nf1{G(x,x)}$ are transcendental.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The energy of $u_f$ equals $\ip f{u_f}$, by summation by parts against a cutoff; the boundary terms are $O(R^{2-d})$ by Lemma~\ref{l.moments}(i) and the Caccioppoli inequality~\eqref{e.cacc}. If $u_f$ is supported in a finite set $K$, then it solves a linear system with the integer Dirichlet matrix of $K$, so its values and its energy are algebraic.
+
+Fix a deterministic finitely supported $f\colon\Z^d\to\R$ with algebraic values and a real number $t$, and let $H$ be the event that the support of $f$ lies in $\Cinf$, that $u_f$ does not have finite support, and that $\ip f{u_f}=t$. By Proposition~\ref{p.rare} and the ergodic theorem, on $H$ the edges $e\in E(\Cinf)$ with $\nabla\Phi(e)\neq0$ and $\nabla u_f(e)\neq0$ have positive lower density. For such an edge, closing it keeps the vertex set of the cluster by Lemma~\ref{l.edge}(i), and Lemma~\ref{l.edge}(iii) and $\ip f\psi=\ip{b_e}{u^e_f}=\nabla u^e_f(e)$ give
+\begin{equation*}
+\ip f{u^e_f}-\ip f{u_f}=(1+r_e)^{-1}\nabla u_f^e(e)\,\ip f\psi=(1+r_e)\bigl(\nabla u_f(e)\bigr)^2>0\,,
+\end{equation*}
+so $\ba^e\notin H$, and Lemma~\ref{l.flip} gives $\PP(H)=0$. A countable union over $f$ and algebraic $t$ proves~(i). For~(ii), apply~(i) to $f=\one_x$: the potential $G(\cdot,x)$ is positive, so it does not have finite support, and its energy is $G(x,x)$; since the reciprocal of a nonzero algebraic number is algebraic, $\nf1{G(x,x)}$ is transcendental too.
+\end{proof}
+
+The last result shows that Theorem~\ref{t.moments} has no deterministic counterpart, even for subgraphs of $\Z^d$. Write the vertices of $\Z^d$ as $(n,z)$ with $n\in\Z$ and $z\in\Z^{d-1}$, let $a\coloneqq e_1$ and $b\coloneqq-e_1$ in $\Z^{d-1}$, and let $H_0$ be the graph obtained from $\Z^{d-1}$ by removing every edge incident to $a$ or $b$ except the edges to the origin. Let $\Gamma\subset\Z^d$ be the product of $\Z$ with $H_0$.
+
+\begin{proposition}\label{p.channel}
+On $\Gamma$, let $\lambda\coloneqq\nf{(3-\sqrt5)}2$, $f\coloneqq\one_{(0,a)}-\one_{(0,b)}$ and $u(n,z)\coloneqq5^{-\nf12}\lambda^{|n|}(\one_a(z)-\one_b(z))$. Then $-\Delta_\Gamma u=f$, $u$ decays exponentially and does not have finite support, and $\ip fh=0$ for every function $h$ on $\Gamma$ that is harmonic at every vertex and grows at most polynomially.
+\end{proposition}
+
+\begin{proof}
+The vertex $(n,a)$ has the three neighbors $(n\pm1,a)$ and $(n,0)$, and $u(n,0)=0$, so
+\begin{equation*}
+-\Delta_\Gamma u(n,a)=5^{-\nf12}\bigl(3\lambda^{|n|}-\lambda^{|n-1|}-\lambda^{|n+1|}\bigr)\,.
+\end{equation*} Since $\lambda+\lambda^{-1}=3$, this vanishes for $n\neq0$, and for $n=0$ it equals $5^{-\nf12}(3-2\lambda)=1$. The same computation at $(n,b)$ gives $-\one_{n=0}$. At $(n,0)$, the contributions of $(n,a)$ and $(n,b)$ cancel. At every other vertex, $u$ vanishes at the vertex and at all its neighbors. Now let $h$ be harmonic of polynomial growth and $w(n)\coloneqq h(n,a)-h(n,b)$. Subtracting the equations at $(n,a)$ and $(n,b)$ gives $3w(n)-w(n-1)-w(n+1)=0$, so $w(n)=\beta_1\lambda^n+\beta_2\lambda^{-n}$, and polynomial growth as $n\to\pm\infty$ forces $\beta_1=\beta_2=0$. Hence $\ip fh=w(0)=0$.
+\end{proof}
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{1pt}
+\section*{Provenance of this text}
+
+\textbf{How the mathematics was produced.} In November 2026 a GPT-6.2 Astra agent (OpenAI, through Codex), run at the direction of A.~Bou-Rabee, was given the paper of Bou-Rabee, Cooperman and Dario, notes from earlier explorations with language models and the corrected problems, and wrote the arguments.
+
+\textbf{This text.} Claude Opus~5.5 (Anthropic) set up the runs and wrote the exposition. Where the text speaks of ``the author'', it means Bou-Rabee, who directed the agents and is not the author of the text. For this release the label on each page, the notice on page 1, this section and the document data were added, the reference list was written into the source, and one sentence of the section on the use of artificial intelligence, on who takes responsibility, was removed. No statement and no proof changed.
+
+\textbf{What has been checked.} GPT-6.2 Sol checked the argument once, in the notes from which this text was written, and then read the text in four rounds. The third round read the whole text. The fourth looked at the points still open and ended ``PAPER: MINOR FIXES REMAIN'', for two points: a radius in the proof of Proposition~4.1 and a counting rule in two summaries. Three paragraphs were then changed for these two points, and no checker has read the changed paragraphs. The file \texttt{rapid-decay-check.md} next to this text reproduces the last two reports. Theorems~1.1 to~1.4 also have Lean statements and proofs in the same repository; at one point, the expansion of the Green kernel at infinity, the Lean proof uses an argument that is not in this text. The Lean code does not check the text, and it does not cover the other claims made here, such as those of the last section.
+
+\textbf{What Bou-Rabee did.} Bou-Rabee ran and directed the AI agents and released this text, has not verified the proofs and is not the author of this text.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-rapid-decay,
+  author       = {{AI-generated text, unverified}},
+  title        = {Rapidly decaying potentials on the supercritical
+                  percolation cluster have
+                  finite support},
+  howpublished =
+    {\url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 25 November 2026},
+  year         = {2026}
+}
+\end{verbatim}
+
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Armstrong and Dario(2018)]{AD}
+Scott Armstrong and Paul Dario.
+\newblock Elliptic regularity and quantitative homogenization on percolation
+  clusters.
+\newblock \emph{Communications on Pure and Applied Mathematics}, 71\penalty0
+  (9):\penalty0 1717--1849, 2018.
+\newblock \doi{10.1002/cpa.21726}.
+
+\bibitem[Bou-Rabee et~al.(2025)Bou-Rabee, Cooperman, and Dario]{BCD}
+Ahmed Bou-Rabee, William Cooperman, and Paul Dario.
+\newblock Rigidity of harmonic functions on the supercritical percolation
+  cluster.
+\newblock \emph{Transactions of the American Mathematical Society},
+  378\penalty0 (6):\penalty0 3823--3896, 2025.
+\newblock \doi{10.1090/tran/9264}.
+
+\bibitem[Dario and Gu(2021)]{DG}
+Paul Dario and Chenlin Gu.
+\newblock Quantitative homogenization of the parabolic and elliptic {G}reen's
+  functions on percolation clusters.
+\newblock \emph{The Annals of Probability}, 49\penalty0 (2):\penalty0 556--636,
+  2021.
+\newblock \doi{10.1214/20-aop1456}.
+
+\bibitem[Grimmett and Marstrand(1990)]{GM}
+Geoffrey~R. Grimmett and John~M. Marstrand.
+\newblock The supercritical phase of percolation is well behaved.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  430\penalty0 (1879):\penalty0 439--457, 1990.
+
+\bibitem[Hough et~al.(2019)Hough, Jerison, and Levine]{HJL}
+Robert~D. Hough, Daniel~C. Jerison, and Lionel Levine.
+\newblock Sandpiles on the square lattice.
+\newblock \emph{Communications in Mathematical Physics}, 367\penalty0
+  (1):\penalty0 33--87, 2019.
+\newblock \doi{10.1007/s00220-019-03408-5}.
+
+\bibitem[Schmidt and Verbitskiy(2009)]{SV}
+Klaus Schmidt and Evgeny Verbitskiy.
+\newblock Abelian sandpiles and the harmonic model.
+\newblock \emph{Communications in Mathematical Physics}, 292\penalty0
+  (3):\penalty0 721--759, 2009.
+\newblock \doi{10.1007/s00220-009-0884-3}.
+
+\bibitem[Uchiyama(1998)]{Uchiyama}
+K\^ohei Uchiyama.
+\newblock Green's functions for random walks on {$\mathbb{Z}^N$}.
+\newblock \emph{Proceedings of the London Mathematical Society. Third Series},
+  77\penalty0 (1):\penalty0 215--240, 1998.
+\newblock \doi{10.1112/S0024611598000458}.
+
+\end{thebibliography}
+
+\end{document}

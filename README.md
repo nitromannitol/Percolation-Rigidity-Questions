@@ -2,12 +2,14 @@
 
 [![CI](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml)
+[![CI, all dimensions](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/all-dimensions.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/all-dimensions.yml)
+[![Comparator audit, all dimensions](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/all-dimensions-comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/all-dimensions-comparator.yml)
 
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee.
 
 Ahmed Bou-Rabee, William Cooperman and Paul Dario [BCD] proved rigidity theorems for harmonic functions on the infinite
 cluster of supercritical percolation, and posed Problems 1.4 to 1.7 about what remains. This repository answers Problems
-1.5 and 1.6, and Problem 1.7 in dimension two.
+1.5, 1.6 and 1.7.
 The work on Problem 1.4 is not finished, and nothing here claims an answer to it.
 
 ## Setting
@@ -25,7 +27,7 @@ to `|x| → ∞` in `C∞`.
 |---|---|---|---|
 | 1.5 | a rapid-decay rigidity theorem of dimension two holds for `d > 2` | false | it is true with the rate `o(\|x\|^(1−d))`, and this rate is sharp |
 | 1.6 | a solution whose gradient vanishes on many edges has finite support | false | it is true if the forced edges are not counted |
-| 1.7 | a harmonic function bounded on a set of positive density is constant | false in `d = 2` | a counterexample in `d = 2` with the two values `0` and `1` on large sets |
+| 1.7 | a harmonic function bounded on a set of positive density is constant | false in every `d ≥ 2` | counterexamples for every `d ≥ 2`; in `d = 2` one with the two values `0` and `1` on large sets |
 
 ## Problem 1.5: rapidly decaying solutions
 
@@ -101,11 +103,36 @@ The question reads: *Let `h` be a harmonic function on `C∞`. Show that if the 
 has positive density, then `h` is a constant.* A set `A` of sites of the cluster has *positive density* if there is `c > 0`
 with `|A ∩ B_N| ≥ c |B_N|` for all large `N`, where `B_N` is the set of points of `ℤᵈ` within distance `N` of the origin.
 
-**In dimension two the statement that Problem 1.7 asks to prove is false as printed, for every `p` with `p_c(2) < p < 1`.**
-Only dimension two is treated here.
+**The statement that Problem 1.7 asks to prove is false as printed, in every dimension `d ≥ 2`, for every `p` with
+`p_c(d) < p < 1`.**
 
 On the full lattice, that is for `p = 1`, such counterexamples were known: Buhovsky, Logunov, Malinnikova and Sodin [BLMS]
 give them for a low density in `d = 2` and for any density in `d ≥ 3`.
+
+### Every dimension
+
+> **AI-generated text, unverified.** *Harmonic functions with small values on a positive fraction of the percolation cluster.*
+> Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026. Not posted.
+
+AI models wrote the text, and no person has verified its proofs. Of this text the main theorem is in Lean.
+
+**Theorem.** Let `d ≥ 2`. There are `a > 0` and `c > 0`, depending on `d` only, such that the following holds for every `p` with
+`p_c(d) < p < 1`. For almost every configuration there are a harmonic `h : C∞ → ℝ` which is not constant and a number `T₀`
+such that
+
+* `|h(x)| ≤ exp(−c T^(1/8))` for every power of two `T ≥ T₀` and every `x ∈ C∞` with `|x − T e_1| ≤ aT`;
+* the set of all sites `x` of these balls, over all powers of two `T ≥ T₀`, has positive density.
+
+So `h` is bounded on a set of positive density, even tends to zero along it, and is not constant.
+
+The reason: take `h = χ − u`, where `χ` is the indicator function of the part of a large ball about the origin that lies in the
+cluster, and `u` solves `Δu = Δχ` and is very small on the far balls. At a site of the cluster near the origin `χ = 1` and `|u|`
+is at most `1/2`, so `h` is at least `1/2` there, while it tends to zero on the far balls. Such a `u` exists by a weighted estimate on
+the cluster, which comes from a Carleman estimate in `ℝᵈ` by way of the local limit theorem.
+
+### Dimension two: exact values
+
+In the plane a second proof gives more.
 
 **Theorem.** Let `d = 2` and `p_c(2) < p < 1`. Almost surely there is a harmonic `h : C∞ → ℚ` which is not constant, such that
 both `{h = 0}` and `{h = 1}` have positive density.
@@ -133,6 +160,7 @@ surely, for every harmonic `h : C∞ → ℝ` which is not identically zero, `|{
 |---|---|---|---|
 | 1.5, 1.6 | [`RapidDecay`](RapidDecay/Statements.lean) | `rapidDecayResult_holds` in [`RapidDecay/Final.lean`](RapidDecay/Final.lean) | [`statements/Problems-1.5-1.6.md`](statements/Problems-1.5-1.6.md) |
 | 1.7, `d = 2` | [`RigidityZeroSets`](RigidityZeroSets/Statements.lean) | `planarProblem17Result_holds` in [`RigidityZeroSets/Final.lean`](RigidityZeroSets/Final.lean) | [`statements/Problem-1.7-plane.md`](statements/Problem-1.7-plane.md) |
+| 1.7, all `d` | [`RigidityAllD`](all-dimensions/RigidityAllD/Statements.lean) | `problem17Disproof_holds` in [`all-dimensions/RigidityAllD/Discharge.lean`](all-dimensions/RigidityAllD/Discharge.lean) | [`Vocabulary.lean`](all-dimensions/RigidityAllDAudit/Vocabulary.lean) |
 
 | Result | Lean statement |
 |---|---|
@@ -143,9 +171,11 @@ surely, for every harmonic `h : C∞ → ℝ` which is not identically zero, `|{
 | Problem 1.6, corrected form, and the description of forced edges | `LevelSets` |
 | A criterion for finite support | `OrthogonalFiniteSupport` |
 | Sensitivity | `Sensitivity` |
+| Problem 1.7, the counterexample in every dimension | `SmallOnDenseSet`, `¬ PrintedProblem` |
 | Problem 1.7, the two values in the plane | `TwoLevelSets`, `¬ PrintedProblemPlanar` |
 | The values that can be prescribed | `Interpolation` |
 | A limit to the counterexample | `NonzeroDensity` |
+| Such `p` exist: `p_c(d) < 1` for every `d ≥ 2` | `criticalProbability_lt_one`, in [`all-dimensions/RigidityAllD/CriticalBelowOne.lean`](all-dimensions/RigidityAllD/CriticalBelowOne.lean) |
 
 To read the statements:
 
@@ -154,8 +184,8 @@ To read the statements:
 - In Lean a corrected plane is also asked to lie in the space of harmonic functions of growth at most linear.
 - "Bounded on a set of positive density" means that for some `M` the set `{|h| ≤ M}` has positive density. The density is
   measured against all of `B_N`.
-- `¬ PrintedProblemPlanar` alone says that the property does not hold almost surely. `TwoLevelSets` says more: almost surely
-  there is a counterexample.
+- `¬ PrintedProblem` and `¬ PrintedProblemPlanar` alone say that the property does not hold almost surely. `SmallOnDenseSet`
+  and `TwoLevelSets` say more: almost surely there is a counterexample.
 - In Problem 1.7 the balls `B_N` are Euclidean, as in [BCD]. Lean takes closed balls where [BCD] takes open ones, which does
   not change whether a set has positive lower density; this remark is not proved in Lean.
 - Theorem and lemma numbers in the comments of the Lean files are not the theorem numbers of [BCD].
@@ -165,7 +195,9 @@ To read the statements:
 - **Bounded on a set of high density.** The sets in the counterexamples to Problem 1.7 are not claimed to have density near
   one. Apart from the limit for zero sets in the plane, nothing is claimed about whether a harmonic function which is bounded
   on a set of sufficiently high density must be constant.
-- **Problem 1.7 in dimensions `d ≥ 3`.** Nothing is claimed about it.
+- **Exact zeros in `d ≥ 3`.** There the function is small on the set; it is not claimed to be zero.
+- **The random scale.** For Problem 1.7 in every dimension nothing is claimed about the law of `T₀`, and there are no values
+  for `a` and `c`.
 
 ## Checking the proofs
 
@@ -174,8 +206,15 @@ of Dario and Gu [DG] which are used are proved in Lean libraries that Lake fetch
 [`CONTRIBUTING.md`](CONTRIBUTING.md) lists them. The proofs contain no `sorry` and use only the axioms `propext`,
 `Classical.choice` and `Quot.sound`.
 
-The folders [`RapidDecayAudit/`](RapidDecayAudit/) and
-[`RigidityZeroSetsAudit/`](RigidityZeroSetsAudit/) state the closing theorems again with nothing but Mathlib, for
+Problem 1.7 in every dimension uses two results of [DG]: the local limit theorem (Theorem 1), needed for conductances `0`
+and `1` only, and the concentration of the density of the cluster in cubes (Proposition A.1). That case of Theorem 1,
+Proposition A.1, and the existence and uniqueness of the infinite cluster are proved in
+[Sandpile-Percolation-Ball](https://github.com/nitromannitol/Sandpile-Percolation-Ball), which Lake fetches at commit
+`063c8c425cbda2ab2111b9f65f1a48d15362c72f`.
+
+The folders [`RapidDecayAudit/`](RapidDecayAudit/),
+[`RigidityZeroSetsAudit/`](RigidityZeroSetsAudit/) and [`all-dimensions/RigidityAllDAudit/`](all-dimensions/RigidityAllDAudit/)
+state the closing theorems again with nothing but Mathlib, for
 [leanprover/comparator](https://github.com/leanprover/comparator). To check what is claimed, it is enough to read the
 vocabulary and `Challenge.lean` there.
 
@@ -191,6 +230,17 @@ python3 -I scripts/forbidden.py             # no sorry, axiom, native_decide or 
 python3 -I scripts/check_axioms.py          # every theorem uses only the three standard axioms
 ```
 
+The proof of Problem 1.7 in every dimension is a Lake project of its own in [`all-dimensions/`](all-dimensions/): Lean
+`v4.35.0-rc2`, Mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
+
+```bash
+cd all-dimensions
+lake exe cache get
+lake build
+python3 -I scripts/forbidden.py RigidityAllD
+python3 -I scripts/check_axioms.py
+```
+
 ## How this was made
 
 **Problems 1.5 and 1.6.** The proof follows the text [*Rapidly decaying potentials on the supercritical percolation cluster have
@@ -201,6 +251,8 @@ that text.
 **Problem 1.7 in dimension two.** The proof follows the text [*Harmonic functions on the planar percolation cluster can vanish
 on a set of positive density*](paper/zero-sets.pdf), which was generated by AI models and which no person has verified
 ([check by an AI model](paper/zero-sets-check.md)).
+
+**Problem 1.7 in every dimension.** The text is named where the result is stated.
 
 The Lean code was written with AI assistance, using models from Anthropic (Claude).
 `RapidDecay/RectangleErgodic.lean` is ported from Lattice-Probability at commit `22677ece`, whose README names its own models.

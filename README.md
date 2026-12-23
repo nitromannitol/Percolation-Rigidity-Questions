@@ -1,5 +1,8 @@
 # Problems 1.5 and 1.6 on the supercritical percolation cluster
 
+[![CI](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml)
+[![Comparator audit](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml)
+
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee.
 
 Open each edge of the lattice `ℤᵈ` independently with probability `p`, where `d ≥ 3` and `p_c(d) < p < 1`. Almost surely

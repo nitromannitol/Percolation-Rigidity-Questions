@@ -2,7 +2,7 @@
 The definitions below the two theorems of `Challenge.lean`, with Mathlib only: the lattice, bond
 percolation and its law, the critical probability, the infinite open component, harmonic functions
 on it, and the statement `Problem17Disproof`. The code is that of the same declarations in
-`RigidityAllD/Statements.lean`, word for word.
+`RigidityAllD/Statements.lean`, word for word, in a namespace of its own, `RigidityAllDAudit`.
 -/
 import Mathlib
 
@@ -14,7 +14,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped BigOperators Topology Classical Laplacian
 
-namespace RigidityAllD
+namespace RigidityAllDAudit
 
 /-! ## The lattice and bond percolation -/
 
@@ -186,4 +186,4 @@ def Problem17Disproof : Prop :=
     ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) < 1 →
       SmallOnDenseSet d p a c ∧ ¬ PrintedProblem d p
 
-end RigidityAllD
+end RigidityAllDAudit

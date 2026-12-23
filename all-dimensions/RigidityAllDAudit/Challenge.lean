@@ -13,11 +13,11 @@ Permitted axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 namespace RigidityAllDAudit
 
-theorem problem17Disproof_holds : RigidityAllD.Problem17Disproof := by
+theorem problem17Disproof_holds : RigidityAllDAudit.Problem17Disproof := by
   sorry
 
 theorem criticalProbability_lt_one (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
-    RigidityAllD.criticalProbability d < 1 := by
+    RigidityAllDAudit.criticalProbability d < 1 := by
   sorry
 
 end RigidityAllDAudit

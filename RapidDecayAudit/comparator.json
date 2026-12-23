@@ -1,0 +1,8 @@
+{
+  "challenge_module": "RapidDecayAudit.Challenge",
+  "solution_module": "RapidDecayAudit.Solution",
+  "theorem_names": ["RapidDecayAudit.rapidDecay"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

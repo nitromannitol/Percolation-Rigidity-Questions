@@ -5,8 +5,9 @@
 
 A formalization in Lean 4 with Mathlib of the main theorem of this text:
 
-> **AI-generated text, unverified.** *Harmonic functions with small values on a positive fraction of the percolation cluster.*
-> Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026. Not posted.
+> **AI-generated text, unverified.** [*Harmonic functions with small values on a positive fraction of the percolation
+> cluster*](../paper/small-values.pdf). Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026
+> ([check by an AI model](../paper/small-values-check.md)).
 
 AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
 statements and proofs, and the Lean kernel checks every proof in this library.

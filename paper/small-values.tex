@@ -1,0 +1,333 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathcal C_\infty}
+\newcommand{\nf}{\nicefrac}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\title[Small values on the percolation cluster]{Harmonic functions with small values on a positive fraction of the percolation cluster}
+\author{}
+\date{Draft of December 13, 2026}
+
+\hypersetup{pdftitle={Harmonic functions with small values on a positive fraction of the percolation cluster},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\begin{document}
+\begin{abstract}
+On the infinite cluster of supercritical bond percolation there is almost surely a nonconstant harmonic function that tends to zero on a set of positive lower density. This answers a question of Bou-Rabee, Cooperman and Dario in the negative. The set can be taken to be the cluster in a sequence of balls whose centers and radii double at each step. We construct the function by solving a Poisson equation with a bound which is exponentially small on these balls. To obtain the required Carleman estimate on the cluster we average the homogenized heat flow over a time interval and use the quantitative local central limit theorem of Dario and Gu.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models. Their only checks were by other AI agents. No person has verified the proofs, and no independent human referee has examined this text. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked. This version: 13 December 2026.\par\medskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Harmonic functions with small values on a positive fraction of the percolation cluster.} Produced with AI agents run by A.~Bou-Rabee. Version of 13 December 2026. \url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section{The counterexample}
+
+Open each nearest-neighbor bond of~$\Z^d$ independently with probability~$p$. Let $\G$ be the infinite cluster and write $x\sim y$ when $x$ and $y$ are joined by an open bond. We use unit conductances, so the Laplacian of $u\colon\G\to\R$ is
+\begin{equation*}
+ \Delta_\omega u(x)=\sum_{y\sim x}(u(y)-u(x))\,.
+\end{equation*}
+Let $B_r(x)$ denote the Euclidean ball and let $e_i$ be the $i$th coordinate vector. Problem~1.7 of~\citet*{bcd} asks whether boundedness on a set of positive lower density forces a harmonic function to be constant. In fact the bound on the set can tend to zero.
+
+\begin{theorem}\label{thm}
+Let $d\geq 2$ and $p_c(d)<p<1$. There exist $a(d),c(d)>0$ such that almost surely there is a nonconstant function $h\colon\G\to\R$ with $\Delta_\omega h=0$ and, for every sufficiently large dyadic~$T$,
+\begin{equation}\label{small}
+ |h(x)|\leq \exp(-cT^{1/8})\qquad (x\in\G\cap B_{aT}(Te_1))\,.
+\end{equation}
+The union of these intersections has positive lower density in~$\Z^d$.
+\end{theorem}
+
+Here and below, dyadic numbers are integer powers of two. The assertion is about small values. It leaves open the requirement of exact zeros in dimensions at least three.
+
+\subsection{The construction}
+Let $L$ be large and dyadic, $\alpha=1/8$ and $r(x)=(L^2+|x|^2)^{1/2}$. We construct a continuous function $\Phi=\Phi_L$ on~$\R^d$ with three properties. For constants $0<b_0<b_1$ and $0<a<1$ depending only on~$d$, it satisfies
+\begin{align}
+ \Phi(x)&\leq b_0 L^\alpha &&(|x|\leq L/4)\,,\nonumber\\
+ \Phi(x)&\geq b_1 L^\alpha &&(L-1\leq |x|\leq L+1)\,,\label{geometry}\\
+ \Phi(x)&\leq -T^\alpha &&(x\in B_{aT}(Te_1),\ T\geq 16L\text{ dyadic})\, .\nonumber
+\end{align}
+The main estimate controls a compactly supported function by its Laplacian with the factor $e^\Phi$ on both sides. In the dual estimate the factor is $e^{-\Phi}$. Thus sources near the sphere of radius~$L$ cost very little, whereas large values on the distant balls cost a great deal.
+
+\begin{proposition}\label{car}
+There exist weights satisfying~\eqref{geometry}, constants $C(d,p),\gamma(d,p)>0$ and a random $L_*\geq 1$ with $\mathbb P(L_*>l)\leq C\exp(-l^\gamma/C)$ for $l\geq 1$ such that, for every dyadic $L\geq L_*$ and every finitely supported $v\colon\G\to\R$,
+\begin{equation}\label{carleman}
+ \|r^{-2+3\alpha/2}e^\Phi v\|_{\ell^2(\G)}
+ \leq C\|e^\Phi\Delta_\omega v\|_{\ell^2(\G)}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm} assuming Proposition~\ref{car}]
+Let $\chi=\ind_{B_L(0)\cap\G}$ and $f=\Delta_\omega\chi$. By~\eqref{carleman}, the functional
+\begin{equation*}
+ e^\Phi\Delta_\omega v\longmapsto\sum_{x\in\G} f(x)v(x)
+\end{equation*}
+is well defined and has norm at most $C\|r^{2-3\alpha/2}e^{-\Phi} f\|_2$. Representing it by a vector in the closure of its domain gives a function $u\colon\G\to\R$ with
+\begin{equation*}
+ \Delta_\omega u=f
+ \quad\text{and}\quad
+ \|e^{-\Phi}u\|_2\leq C\|r^{2-3\alpha/2}e^{-\Phi} f\|_2
+ \leq C L^{2+d/2} e^{-b_1L^\alpha}\,.
+\end{equation*}
+Indeed, the representing vector is $e^{-\Phi}u$, and testing against point masses gives the equation. The last inequality uses $|f|\leq 2d$ and the second bound in~\eqref{geometry}.
+
+Choose $L$ so large that $B_{L/4}(0)$ meets~$\G$ and $CL^{2+d/2}e^{-(b_1-b_0)L^\alpha}<1/2$.
+Then $h=\chi-u$ is harmonic and exceeds $1/2$ on this intersection. On each distant ball, the third bound in~\eqref{geometry} gives~\eqref{small} with $c=1$. Almost surely the ball $B_{aT}(Te_1)$ contains at least $c(d,p,a)T^d$ vertices of~$\G$ for all large dyadic~$T$, by the density estimate in Section~\ref{sec:prob}. For every sufficiently large $N$, choose $T$ dyadic in $[N/4,N/2]$. Since $a<1$, the whole ball lies in $B_N(0)$. This proves the lower density bound and nonconstancy.
+\end{proof}
+
+\subsection{Scales of the proof}
+On $r\simeq R$ let $\tau=R^\alpha$ and $s=R/\tau$. The weight varies by a bounded factor at distance~$s$. The continuum Carleman estimate has coefficient $R^{-2}\tau^{3/2}=s^{-2}\tau^{-1/2}$. We transfer it to the cluster by smoothing at scale~$s$, with errors of order at most $s^{-2}\tau^{-1}$. The gap between the two powers of~$\tau$ allows us to use only polynomial accuracy in homogenization, even though the ratio between the largest and smallest weights is exponential in~$\tau$.
+
+We use counting measure on the cluster and Lebesgue measure in the continuum. All norms are unnormalized. Constants $C,c>0$ may change between occurrences and depend only on $d,p$ unless indicated otherwise.
+
+\section{Continuum weights}\label{sec:cont}
+
+We first prove the local estimate for the ordinary Laplacian~$\Delta$ on~$\R^d$. A lower bound for the trace of the Hessian on every two-plane permits logarithmic singularities in the weight. We will regularize each singularity and use two slightly displaced weights to avoid critical points.
+
+\begin{lemma}\label{continuum}
+Let $U\subset\R^d$ be open and let $\psi\colon U\to\R$ be of class~$C^4$. Let $m,M>0$. Suppose that $|\nabla\psi|\geq m$, that the derivatives of $\psi$ of orders one through four have norm at most~$M$, and that
+\begin{equation*}
+ D^2\psi(\nu,\nu)+D^2\psi(\xi,\xi)\geq 2m
+\end{equation*}
+for every orthonormal pair $\nu,\xi$ in~$\R^d$. There exists $C(d,m,M)$ such that for $\tau\geq C$ and $w\in C^\infty_c(U)$,
+\begin{equation*}
+ \tau^{3/2}\|e^{\tau\psi}w\|_2\leq C\|e^{\tau\psi}\Delta w\|_2\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $g=e^{\tau\psi}w$, $z=\nabla\psi$, $H=D^2\psi$ and $\nu=z/|z|$. The symmetric and skew-symmetric parts of $e^{\tau\psi}\Delta e^{-\tau\psi}$ are
+\begin{equation*}
+ S=\Delta+\tau^2|z|^2
+ \quad\text{and}\quad
+ A=-2\tau z\cdot\nabla-\tau\Delta\psi\,.
+\end{equation*}
+Integration by parts gives
+\begin{align*}
+ \|(S+A)g\|_2^2={}&\|Sg\|_2^2+\|Ag\|_2^2-\tau\int (\Delta^2\psi)g^2\\
+ &+4\tau\int\big(H(\nabla g,\nabla g)+\tau^2 H(z,z)g^2\big)\,.
+\end{align*}
+Let $q=H(\nu,\nu)-m$. The last integral, without its factor $4\tau$, equals
+\begin{equation*}
+ \int\big((H+qI)(\nabla g,\nabla g)+\tau^2m|z|^2g^2
+       +qgSg-\tfrac12(\Delta q)g^2\big)\,.
+\end{equation*}
+On $\nu^\perp$ the form $H+qI$ is bounded below by $mI$, so on all vectors $v$ it is bounded below by $-C|v\cdot\nu|^2$. Also $\|q\|_{C^2}\leq C$ and
+\begin{equation*}
+ \tau\|\nu\cdot\nabla g\|_2^2\leq C\tau^{-1}\|Ag\|_2^2+C\tau\|g\|_2^2\,.
+\end{equation*}
+Bounding $4\tau|\int qgSg|$ by $\frac12\|Sg\|_2^2+C\tau^2\|g\|_2^2$ leaves at least $(4m^3\tau^3-C\tau^2)\|g\|_2^2$ for all large~$\tau$.
+\end{proof}
+
+\subsection{The two weights}
+Choose a smooth radial nonincreasing cutoff $\eta\colon\R^d\to[0,1]$, equal to one on $B_{1/16}(0)$ and supported in $B_{1/8}(0)$. For $0<\epsilon<1/32$ let
+\begin{equation*}
+ F(y)=\tfrac12\eta(y)\log(\epsilon^2+|y|^2)\,,
+ \qquad
+ \phi(x)=r(x)^\alpha+\mu\sum_{T\geq 16L} T^\alpha F((x-Te_1)/T)\,.
+\end{equation*}
+The sum is over dyadic~$T$, and the summands have disjoint supports. For an orthogonal projection $P$ of rank two,
+\begin{equation*}
+ \operatorname{tr}(P D^2 r^\alpha)=\alpha r^{\alpha-2}
+ \big(2-(2-\alpha)|Px|^2/r^2\big)\geq \alpha^2 r^{\alpha-2}\,.
+\end{equation*}
+For $|y|\leq 1/16$ the corresponding trace for~$F$ is $2(\epsilon^2+|y|^2-|Py|^2)/(\epsilon^2+|y|^2)^2\geq0$. Elsewhere its Hessian is bounded independently of~$\epsilon$. Since $T$ and $r$ are comparable on each support, first fix $\mu(d)>0$ small enough that
+\begin{equation}\label{two}
+ \operatorname{tr}(P D^2\phi)\geq \tfrac12\alpha^2 r^{\alpha-2}\,.
+\end{equation}
+Next fix $\epsilon(d)>0$ so small that $\mu\log(\sqrt{2}\epsilon)<-5$. This gives $\phi\leq -3T^\alpha$ when $|x-Te_1|\leq \epsilon T$. With this choice,
+\begin{equation}\label{boundphi}
+ |D^j\phi|\leq C(d)r^{\alpha-j}\qquad(0\leq j\leq 4)\,.
+\end{equation}
+
+Write $x_\perp=x-x_1e_1$. The function~$F$ is radial nondecreasing. At fixed $x_1$, the function~$\phi$ is strictly increasing in $|x_\perp|$ and
+\begin{equation}\label{transverse}
+ |\nabla\phi(x)|\geq \alpha r^{\alpha-2}|x_\perp|\,.
+\end{equation}
+For $i\in\{0,1\}$ let $Y_i(x)=x+i\delta r(x)e_2$ and $\phi_i=\phi\circ Y_i$. Choose $0<\delta(d)<\epsilon/10$ sufficiently small. Since $|DY_i-I|\leq\delta$, $|D^2Y_i|\leq C\delta/r$ and $|r(Y_i)-r|\leq\delta r$, the chain rule and~\eqref{boundphi} preserve~\eqref{two} for both $\phi_i$ with a smaller positive constant. The bounds~\eqref{boundphi} also hold for~$\phi_i$. Define
+\begin{equation*}
+ \Phi=\max(\phi_0,\phi_1)\,.
+\end{equation*}
+Both arguments $Y_i(x)$ lie in $B_{\epsilon T}(Te_1)$ if $|x-Te_1|\leq \epsilon T/2$. For $|x|\leq L/4$ the arguments have norm below $L/2$, and for $L-1\leq |x|\leq L+1$ we have $\Phi\geq\phi_0=r^\alpha$. This proves~\eqref{geometry} for $L\geq 4$ with $a=\epsilon/2$, $b_0=(5/4)^{\alpha/2}$ and $b_1=(25/16)^{\alpha/2}$.
+
+At each point the larger weight comes from the larger transverse distance. In particular,
+\begin{equation}\label{which}
+ \phi_i(x)=\Phi(x)\quad\Longrightarrow\quad |(Y_i(x))_\perp|\geq\delta r(x)/2\,.
+\end{equation}
+Thus it suffices to use each smooth weight away from its critical points. We never differentiate the maximum.
+
+\subsection{Localization to an annulus}
+For dyadic $R\geq L$ let
+\begin{equation*}
+ A_j=\{x\in\R^d:2^{-j}R\leq r(x)\leq 2^{j+1}R\}
+ \qquad(0\leq j\leq 4)\,.
+\end{equation*}
+These sets depend on $L,R$. Let $\tau=R^{1/8}$, $s=R/\tau=\tau^7$ and $W=e^\Phi$. For smooth $U\colon\R^d\to\R$ we have, for $L$ sufficiently large,
+\begin{equation}\label{continuumlocal}
+ s^{-2}\tau^{-1/2}\|WU\|_{L^2(A_1)}
+ \leq C\big(\|W\Delta U\|_{L^2(A_2)}
+ +R^{-1}\|W\nabla U\|_{L^2(A_2)}+R^{-2}\|WU\|_{L^2(A_2)}\big)\,.
+\end{equation}
+Indeed, for each~$i$ use a smooth cutoff equal to one on $A_1\cap\{|(Y_i)_\perp|\geq\delta r/2\}$, supported in the interior of $A_2$ where $|(Y_i)_\perp|>\delta r/4$. Cutoffs in $r/R$ and $|(Y_i)_\perp|^2/r^2$ give derivative bounds $C R^{-j}$ for $j=1,2$. In the variables $y=x/R$ the weight $\psi(y)=\tau^{-1}\phi_i(Ry)$ satisfies the hypotheses of Lemma~\ref{continuum} there, uniformly in $L,R$, by~\eqref{two}--\eqref{transverse} and the bounds on~$Y_i$. Apply that lemma to the product of $U$ and the cutoff in rescaled variables. Adding the estimates gives~\eqref{continuumlocal} by~\eqref{which} and $\tau^{3/2}/R^2=s^{-2}\tau^{-1/2}$.
+
+\section{From the cluster to the continuum}\label{sec:prob}
+
+Here we prove Proposition~\ref{car}. We need an approximation which transfers the Laplacian as well as function values. Average the continuum heat kernel against the discrete data from time $s^2$ to $2s^2$. Its Laplacian involves only the endpoint kernels. In this way a bound on the transition probabilities suffices.
+
+\subsection{The two probabilistic inputs}
+Let $P_t=\exp(t\Delta_\omega)$ on $\ell^2(\G)$ and let $p_t(x,y)$ be its kernel. Write $\theta=\mathbb P(0\in\G)$ and let $g_t$ be the continuum heat kernel for $\partial_t-\kappa\Delta$, with $\kappa=\bar\sigma^2/2>0$ in the normalization of~\citet*{dg}. Here the walk jumps at rate one along each incident open bond.
+
+Except on an event of probability at most $C\exp(-R^\gamma/C)$, both of the following properties hold for a given large dyadic~$R$.
+\begin{enumerate}
+\item For $x,y\in \G\cap B_{100R}(0)$ and $s^2\leq t\leq 2s^2$,
+\begin{equation}\label{ll}
+ |p_t(x,y)-\theta^{-1}g_t(x-y)|
+ \leq Cs^{-d-1/2}\exp(-|x-y|^2/(Cs^2))\,.
+\end{equation}
+\item Let $b$ be the power of three in $[R^{1/2},3R^{1/2})$. Every cube of the standard triadic partition of side~$b$ meeting $B_{100R}(0)$ contains at least $\theta b^d/2$ vertices of~$\G$.
+\end{enumerate}
+For the first assertion use~\cite[Theorem~1]{dg} with exponent $1/4$ and a union bound on the random threshold times over the starting vertices. We have $s^2=R^{7/4}\geq 200R$ for all large~$R$. The second assertion follows by a union bound from~\cite[Proposition~A.1]{dg}. We take continuum cubes centered at points of $b\Z^d$ with the half-open convention, so their lattice points are the triadic cubes of that result. Summing the exceptions over dyadic $R$ gives a common random lower threshold with the tail in Proposition~\ref{car}. The second property also yields the ball count used in Theorem~\ref{thm} by packing whole cubes at $R=T$.
+
+\subsection{Local smoothing}
+Fix scales on which both properties hold. For a set $E\subset\R^d$ write $\ell^2(E)$ for $\ell^2(E\cap\G)$. Let $v$ be finitely supported on~$\G$, $v_R=\ind_{A_4}v$, and define
+\begin{align*}
+ U(x)&=\frac{1}{s^2}\int_{s^2}^{2s^2} G_t v_R(x)\,dt\,,
+ &G_t v_R(x)&=\theta^{-1}\sum_{y\in\G}g_t(x-y)v_R(y)\,.
+\end{align*}
+Abbreviate $V=\|Wv\|_{\ell^2(A_4)}$ and $F_0=\|W\Delta_\omega v\|_{\ell^2(A_4)}$. We will show that
+\begin{align}
+ \|Wv\|_{\ell^2(A_0)}
+ &\leq C\|WU\|_{L^2(A_1)}+Cs^2 F_0+C\tau^{-1}V\,,\label{back}\\
+ \|W\Delta U\|_{L^2(A_2)}
+ &\leq C F_0+Cs^{-2}\tau^{-1}V\,,\label{forth}\\
+ \|WU\|_{L^2(A_2)}+s\|W\nabla U\|_{L^2(A_2)}
+ &\leq CV\,.\label{der}
+\end{align}
+The first estimate compares values, the second compares Laplacians, and the third controls the cost of localization.
+
+For $x,y\in A_4$ the derivative bounds~\eqref{boundphi} give
+\begin{equation}\label{ratio}
+ W(x)/W(y)\leq \exp(C|x-y|/s)\,.
+\end{equation}
+Indeed, for $|x-y|<R/32$ the segment stays where $r\geq R/32$ and for larger distances use $|\Phi|\leq C\tau$ on $A_4$. The ratio in~\eqref{ratio} is absorbed by the Gaussian in~\eqref{ll}, with changed constants. The row and column sums of $s^{-d}\exp(-|x-y|^2/(Cs^2))$ are bounded by~$C$ for either counting or Lebesgue measure. Thus Schur's test gives
+\begin{equation}\label{heaterr}
+ \|W(G_t-P_t)v_R\|_{\ell^2(A_3)}\leq Cs^{-1/2}V
+ \qquad(s^2\leq t\leq 2s^2)\,.
+\end{equation}
+For $0\leq j\leq 3$ the Gaussian derivative bounds also give
+\begin{equation}\label{sampling}
+ \left\| W(x)\sup_{|z-x|\leq 2\sqrt d b}|D^jU(z)|\right\|_{L^2_x(A_3)}
+ \leq Cs^{-j} V\,.
+\end{equation}
+Here $b=o(s)$, so the kernel with the supremum still has a Gaussian bound centered at $x$, with the additional factor~$s^{-j}$. This proves~\eqref{der}.
+
+\subsection{The heat flow of the cutoff}
+For $0\leq t\leq 2s^2$ we have
+\begin{equation}\label{flow}
+ \|WP_t\Delta_\omega v_R\|_{\ell^2(A_3)}
+ \leq C F_0+C\exp(-c\tau^2)V\,.
+\end{equation}
+To see this, let $q$ be a bounded function on~$\G$ with differences at most $\lambda\leq 1$ on open edges. Then
+\begin{equation}\label{davies}
+ \|e^qP_te^{-q}\|_{2\to 2}\leq \exp(Ct\lambda^2)\,.
+\end{equation}
+Indeed, for $w=e^qP_te^{-q}w_0$ each unoriented edge contributes
+$-(w(x)-w(y))^2+2(\cosh(q(x)-q(y))-1)w(x)w(y)$
+to $\tfrac12\partial_t\|w\|_2^2$. Sum over edges and use the degree bound. By~\eqref{ratio}, $\Phi$ on $A_4$ extends to a bounded $C/s$-Lipschitz function on all of~$\G$, by Lipschitz extension and truncation. To split the source without using values of $v$ outside $A_4$, let
+\begin{equation*}
+ E=\{x\in A_4:\operatorname{dist}(x,\R^d\setminus A_4)>1\}\,.
+\end{equation*}
+Applying~\eqref{davies} with the extension bounds the contribution of $\ind_E\Delta_\omega v$ to~\eqref{flow} by $CF_0$. The remaining source $\Delta_\omega v_R-\ind_E\Delta_\omega v$ has norm at most $C e^{C\tau}V$, by the bounded degree, and is supported at Euclidean distance at least $c_0R$ from~$A_3$ for a constant $c_0>0$. For this source use~\eqref{davies} with $q(x)=-\lambda\min(\operatorname{dist}(x,A_3),c_0R)$ and $\lambda=c_1 R/s^2$ for a sufficiently small $c_1>0$. Its weighted contribution on $A_3$ is bounded by
+\begin{equation*}
+ C\exp(C\tau+2Cs^2\lambda^2-c_0R\lambda)V\leq C\exp(-c\tau^2)V\,.
+\end{equation*}
+This proves~\eqref{flow}.
+
+\subsection{Comparison on the two sets of points}
+Integrating~\eqref{flow} in time, using $P_tv_R-v_R=\int_0^tP_u\Delta_\omega v_R\,du$ and then~\eqref{heaterr}, gives
+\begin{equation}\label{values}
+ \|W(U-v)\|_{\ell^2(A_3)}\leq Cs^2 F_0+C\tau^{-1}V\,.
+\end{equation}
+We used $s=\tau^7$. For the continuum Laplacian the identity
+\begin{equation*}
+ \kappa\Delta U=s^{-2}(G_{2s^2}-G_{s^2})v_R
+\end{equation*}
+and the same estimates on the interval $[s^2,2s^2]$ give
+\begin{equation}\label{samples}
+ \|W\Delta U\|_{\ell^2(A_3)}\leq C F_0+Cs^{-2}\tau^{-1}V\,.
+\end{equation}
+
+Compare the value of $U$ at each vertex in $A_0$ to its values in the unit cube centered there. These cubes have disjoint interiors and lie in~$A_1$. By~\eqref{ratio} and~\eqref{sampling} with $j=1$,
+\begin{equation*}
+ \|WU\|_{\ell^2(A_0)}\leq C\|WU\|_{L^2(A_1)}+Cs^{-1}V\,.
+\end{equation*}
+Together with~\eqref{values} this proves~\eqref{back}. In the other direction let $Q$ be a triadic cube of side~$b$ meeting~$A_2$. Then $Q\subset A_3$. For $x\in Q$, comparison with every cluster vertex in~$Q$ and the lower density bound give
+\begin{equation*}
+ W(x)|\Delta U(x)|
+ \leq C b^{-d/2}\|W\Delta U\|_{\ell^2(Q)}
+ +Cb W(x)\sup_{|z-x|\leq 2\sqrt d b}|D^3U(z)|\,.
+\end{equation*}
+Taking the $L^2$ norm over these cubes and applying~\eqref{sampling} with $j=3$ costs $Cb s^{-3}V$ in addition to the first term estimated by~\eqref{samples}. Since $b/s\leq 3\tau^{-3}$, this proves~\eqref{forth}.
+
+\subsection{Summing the estimates}
+\begin{proof}[Proof of Proposition~\ref{car}]
+Multiply~\eqref{back} by $s^{-2}\tau^{-1/2}$. Apply~\eqref{continuumlocal} to $U$ and use~\eqref{forth}--\eqref{der}. Since $(Rs)^{-1}=s^{-2}\tau^{-1}$, we obtain
+\begin{equation*}
+ R^{-2+3\alpha/2}\|Wv\|_{\ell^2(A_0)}
+ \leq C\|W\Delta_\omega v\|_{\ell^2(A_4)}
+ +C\tau^{-1/2}R^{-2+3\alpha/2}\|Wv\|_{\ell^2(A_4)}\,.
+\end{equation*}
+Square and sum over dyadic $R\geq L$. The sets $A_0$ cover space, the sets $A_4$ have bounded overlap and $r$ is comparable to $R$ on $A_4$. The last term after squaring and summing is at most $CL^{-1/8}\|r^{-2+3\alpha/2}Wv\|_2^2$. Increase the random lower threshold by a deterministic constant to absorb it.
+\end{proof}
+
+\section*{Provenance of this text}
+
+\textbf{How the mathematics was produced.} In December 2026 a GPT-6.3 Astra agent (OpenAI), run at the direction of A.~Bou-Rabee on the question, found the argument and wrote this text. The choice of separated sets on which the function is controlled follows earlier work with AI models on the planar cluster.
+
+\textbf{This text.} For this release the label on each page, the notice on page 1, this section and the document data were added, and a closing note on the origin of the argument was replaced by this section. No statement and no proof changed.
+
+\textbf{What has been checked.} The run that produced the text also checked it with AI. Later Claude Opus~5.6 (Anthropic) read the text once, taking the two theorems of Dario and Gu as given, and rated all ten steps of the argument correct. The file \texttt{small-values-check.md} next to this text reproduces that report. Theorem~\ref{thm} also has a Lean statement and proof in the same repository. The Lean code does not check the text, and it does not cover the other claims made here.
+
+\textbf{What Bou-Rabee did.} Bou-Rabee ran and directed the AI agents and released this text, has not verified the proofs and is not the author of this text.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-small-values,
+  author       = {{AI-generated text, unverified}},
+  title        = {Harmonic functions with small values on a
+                  positive fraction of the percolation cluster},
+  howpublished =
+    {\url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 13 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+
+\begin{thebibliography}{2}
+\bibitem[Bou-Rabee et~al.(2025)Bou-Rabee, Cooperman, and Dario]{bcd}
+A.~Bou-Rabee, W.~Cooperman, and P.~Dario.
+\newblock Rigidity of harmonic functions on the supercritical percolation cluster.
+\newblock \emph{Trans. Amer. Math. Soc.} 378 (2025), 3823--3896.
+\newblock \href{https://doi.org/10.1090/tran/9264}{doi:10.1090/tran/9264}.
+
+\bibitem[Dario and Gu(2021)]{dg}
+P.~Dario and C.~Gu.
+\newblock Quantitative homogenization of the parabolic and elliptic Green's functions on percolation clusters.
+\newblock \emph{Ann. Probab.} 49 (2021), 556--636.
+\newblock \href{https://doi.org/10.1214/20-AOP1456}{doi:10.1214/20-AOP1456}.
+\newblock Locators refer to \href{https://arxiv.org/abs/1909.10439v4}{arXiv:1909.10439v4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+Problem 1.7 on the supercritical percolation cluster, in every dimension
+Copyright 2026 Ahmed Bou-Rabee
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The definitions marked (L) in RigidityAllD/Statements.lean, and those in RigidityAllDAudit/Vocabulary.lean that
+come from there, are copied from Sandpile-Percolation-Ball
+(https://github.com/nitromannitol/Sandpile-Percolation-Ball) at commit
+063c8c425cbda2ab2111b9f65f1a48d15362c72f and the libraries in its vendor/ directory (Apache License 2.0).
+Change: they are unfolded, so that they need Mathlib only.
+
+No other Lean code in this folder is copied. scripts/prefetch_toolchain.py follows the script of the same name
+in Sandpile-Percolation-Ball.
+
+The modules that Lake fetches with Sandpile-Percolation-Ball, and that this library uses, come from the
+following sources. They are not part of this folder.
+
+  Sandpile-Percolation-Ball, commit 063c8c425cbda2ab2111b9f65f1a48d15362c72f, Apache License 2.0.
+      LICENSE
+  Lattice-Probability, commits 7512f4fbbc3e3d3ecf3e1af8a450ca7f4f082069 and
+  a6fae9f9df6a47c15e338b928807feb20d9da4b0, Apache License 2.0.
+      vendor/lattice-probability/LICENSE
+      vendor/lattice-probability/NOTICE
+  Percolation-Cluster-Homogenization, commit 51e38b875e2fdebe3a4ec08b84595ff060be59ea, Apache License 2.0.
+      vendor/percolation-cluster-homogenization/LICENSE
+  Percolation-Rigidity, commit bd2cb8821ce8e6b94c7efba1405c3bbc90e1822b, Apache License 2.0.
+      vendor/percolation-rigidity/LICENSE
+  anthropics/formal-math, commit 795efb86f191735c5481675763537cfb4ff37e55, Copyright 2026 Anthropic, PBC,
+  Apache License 2.0.
+      vendor/percolation-cluster-homogenization/PercolationClusterHomogenization/Vendor/FormalMathPercolation/LICENSE
+      vendor/percolation-cluster-homogenization/PercolationClusterHomogenization/Vendor/FormalMathPercolation/NOTICE
+  openai/math, commit 4eaee87548250b2682affda7d05d947c05554bae, Apache License 2.0.
+      vendor/percolation-cluster-homogenization/PercolationClusterHomogenization/Vendor/CriticalPercolation/LICENSE
+  Lattice-High-Contrast-Homogenization, commit f47a932a9f7a07e1692bfe4aae564d02e8ca0944, Copyright 2026 Ahmed Bou-Rabee
+  and Yuval Peres, Apache License 2.0.
+      vendor/percolation-cluster-homogenization/PercolationClusterHomogenization/Vendor/LHCH/LICENSE
+  rotor-23, commit 703754d6dd0c4ae190d08b89f4507bd14b847d4e, Copyright 2026 Ahmed Bou-Rabee and Yuval Peres,
+  Apache License 2.0. Its files are listed in vendor/lattice-probability/NOTICE or name it in their headers.
+  lean-formalizations of Leonardo Bonanno (https://github.com/leobon12/lean-formalizations),
+  commit 31e748330ee154d5f41537c4b01f71b8a5510c2d; no licence is stated upstream, and none is claimed here.
+  Divisible-Sandpile-Percolation, Copyright 2026 Ahmed Bou-Rabee and Yuval Peres, Apache License 2.0.
+  Unique-Continuation-Planar, Apache License 2.0.
+  Exploding-Sandpiles, Apache License 2.0.
+      For the last three, the headers of the files name no commit.
+
+The commits named for rotor-23 and Lattice-High-Contrast-Homogenization are those that the copied files record;
+they are not in the public repositories of the same names.
+
+The paths above are paths in Sandpile-Percolation-Ball at commit 063c8c425cbda2ab2111b9f65f1a48d15362c72f.

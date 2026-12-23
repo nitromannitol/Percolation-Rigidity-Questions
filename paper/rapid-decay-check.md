@@ -14,7 +14,7 @@ The reports read earlier sources than the file in this folder.
 How they differ:
 
 - Between part 1 and part 2 the text was revised for the points of part 1.
-- After part 2 three paragraphs were changed for its two points: step 2 of the outline, the opening of Section 3 and step 1 of the proof of Proposition 4.1. A later reading by an AI model of the three changed paragraphs found the change in step 1 of the proof of Proposition 4.1 correct and found the other two, both summaries of the proof, short of one clause; no proof, numbered statement or constant was affected. Both summaries were then replaced by the sentences which that reading proposed. The new wording was not read again.
+- After part 2 three paragraphs were changed for its two points: step 2 of the outline, the opening of Section 3 and step 1 of the proof of Proposition 4.1. A second AI reader read the changed places on 23 December. It found the change in step 1 of the proof of Proposition 4.1 correct, found the other two, both summaries of the proof, short of one clause, and proposed the words which they now have. No proof, numbered statement or constant was affected. It did not read the rest of the text.
 - For this release the comment lines, the label on each page, the notice, the section on provenance and the document data were added, the reference list was written into the source, and one sentence on who takes responsibility was removed.
 
 Line numbers and section numbers in the reports refer to the source that each report read. Links to files which are not in this repository are written as plain words.

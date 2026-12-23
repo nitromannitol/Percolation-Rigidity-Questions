@@ -8,11 +8,11 @@ The report read an earlier source than the file in this folder.
 |---|---|
 | read by the report | `d1afd539caf2639e7c25353e459d89c7463c7d1c1c243881d457a791f64062f5` |
 | after the changes made for the report | `506fac6389cc78f12e26d6da14a7a214afb364ea6f14c910edb320bdd44ead07` |
-| `zero-sets.tex` in this folder | `8747c4e8b137af5743193d8f2de4809813aaba435057bae3c33d3b3a5924122a` |
+| `zero-sets.tex` in this folder | `68fef8822ee16572355ad312e127cb6ec46fa33aadc70d480e8e0de4229856df` |
 
 How they differ:
 
-- After the report seven lines were changed for its minor issues. A later reading by an AI model of these seven lines found them correct; it did not read the rest of the text. Two suggestions below, for lines 36 and 229, were not applied; that reading found both lines true as they stand.
+- After the report seven lines were changed for its minor issues. A second AI reader read the changed places on 23 December. It found these seven lines correct and proposed one addition, the word "self-avoiding" in the definition of well-connected squares, which is now made. It did not read the rest of the text. The suggestions below for lines 36 and 229 are not among the changes; it found both lines true as they stand.
 - For this release the comment lines, the label on each page, the notice, the section on provenance and the document data were added, the reference list was written into the source, and one sentence on who takes responsibility was removed.
 
 Line numbers and section numbers in the report refer to the source that it read. Links to files which are not in this repository are written as plain words.

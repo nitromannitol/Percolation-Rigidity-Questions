@@ -1,0 +1,8 @@
+{
+  "challenge_module": "RigidityZeroSetsAudit.Challenge",
+  "solution_module": "RigidityZeroSetsAudit.Solution",
+  "theorem_names": ["RigidityZeroSetsAudit.planarProblem17"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,32 @@
+Percolation-Rigidity-Questions
+
+Some material in this repository is taken from another library:
+
+  Lattice-Probability
+  https://github.com/nitromannitol/Lattice-Probability
+  Copyright 2026 Ahmed Bou-Rabee
+  Apache License, Version 2.0 (see LICENSE)
+
+Ported file
+
+  RapidDecay/RectangleErgodic.lean
+      ported from commit 22677ece398a7f064de9d76424a64e118ff97f79, from
+      LatticeProb/Prob/AkcogluKrengelAE/RectangleErgodicAllHolds.lean
+      and two lemmas of
+      LatticeProb/Prob/AkcogluKrengelAE/AnchoredBoxErgodicHolds.lean
+
+  The header of the file says what was changed.
+
+Copied definitions
+
+  RapidDecayAudit/Vocabulary/Percolation.lean
+  RigidityZeroSetsAudit/Vocabulary/Percolation.lean
+      definitions copied from commit 7512f4fbbc3e3d3ecf3e1af8a450ca7f4f082069,
+      from files under LatticeProb/
+
+  They are placed in the namespace of each library, the file of origin is named
+  above each group of definitions, and the short proofs inside definitions are
+  written anew.
+
+The libraries on which this project depends are not copied into it. Their
+versions are recorded in lake-manifest.json.

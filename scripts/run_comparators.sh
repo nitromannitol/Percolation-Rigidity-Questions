@@ -1,8 +1,10 @@
 #!/bin/bash
-# Run leanprover/comparator (Lean kernel replay and nanoda) on the pair of RapidDecayAudit/.
-# Build it first: `lake build RapidDecay RapidDecayAudit`.
+# Run leanprover/comparator (Lean kernel replay and nanoda) on the pairs of the two audit folders, one after the other.
+# Build them first: `lake build RapidDecay RapidDecayAudit RigidityZeroSets RigidityZeroSetsAudit`.
 # The tools are found through COMPARATOR_BIN, COMPARATOR_LANDRUN, COMPARATOR_LEAN4EXPORT and COMPARATOR_NANODA.
-# Exit 0 only if the comparator prints `Your solution is okay!` and nanoda accepts the solution.
+# Exit 0 only if for every pair the comparator prints `Your solution is okay!` and nanoda accepts the solution.
+# One line of result for each pair; a missing pair is a failure.
+LIBRARIES="RapidDecay RigidityZeroSets"
 set -u
 cd "$(dirname "$0")/.."
 : "${COMPARATOR_BIN:=$HOME/tools/comparator/.lake/build/bin/comparator}"
@@ -15,11 +17,16 @@ for t in "$COMPARATOR_BIN" "$COMPARATOR_LANDRUN" "$COMPARATOR_LEAN4EXPORT" "$COM
   [ -x "$t" ] || { echo "missing executable: $t"; exit 2; }
 done
 mkdir -p "$COMPARATOR_LOGS"
-log="$COMPARATOR_LOGS/RapidDecayAudit.log"; t0=$(date +%s)
-lake env "$COMPARATOR_BIN" RapidDecayAudit/comparator.json < /dev/null > "$log" 2>&1; rc=$?
-dt=$(( $(date +%s) - t0 ))
-if [ $rc = 0 ] && grep -Fxq 'Your solution is okay!' "$log" && grep -q 'nanoda kernel accepts the solution' "$log"; then
-  echo "RapidDecayAudit: OK (${dt} s)"
-else
-  echo "RapidDecayAudit: FAILED rc=$rc (${dt} s), log $log"; tail -5 "$log"; exit 1
-fi
+failed=0
+for lib in $LIBRARIES; do
+  a="${lib}Audit"; log="$COMPARATOR_LOGS/$a.log"; t0=$(date +%s)
+  if [ ! -f "$a/comparator.json" ]; then echo "$a: MISSING"; failed=1; continue; fi
+  lake env "$COMPARATOR_BIN" "$a/comparator.json" < /dev/null > "$log" 2>&1; rc=$?
+  dt=$(( $(date +%s) - t0 ))
+  if [ $rc = 0 ] && grep -Fxq 'Your solution is okay!' "$log" && grep -q 'nanoda kernel accepts the solution' "$log"; then
+    echo "$a: OK (${dt} s)"
+  else
+    echo "$a: FAILED rc=$rc (${dt} s), log $log"; tail -5 "$log"; failed=1
+  fi
+done
+exit $failed

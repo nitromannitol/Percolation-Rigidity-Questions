@@ -1,8 +1,9 @@
 name: Comparator audit
 
-# Runs leanprover/comparator on the pair of RapidDecayAudit/. It checks that Solution proves theorems whose types, with
-# all definitions below them, are those of Challenge, which imports only Mathlib; that only the permitted axioms are used;
-# and that the Lean kernel (replay) and the independent nanoda kernel accept the proofs. Started by hand.
+# Runs leanprover/comparator on the pairs of RapidDecayAudit/ and RigidityZeroSetsAudit/, one
+# after the other in one job, which fails unless both pass. For each pair it checks that Solution proves theorems
+# whose types, with all definitions below them, are those of Challenge, which imports only Mathlib; that only the permitted
+# axioms are used; and that the Lean kernel (replay) and the independent nanoda kernel accept the proofs. Started by hand.
 on:
   workflow_dispatch:
 
@@ -21,7 +22,7 @@ env:
 
 jobs:
   build:
-    name: Build the library and the audit pair
+    name: Build the libraries and the audit pairs
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
@@ -58,12 +59,13 @@ jobs:
             .lake/packages/percolation-rigidity/.lake/build
             .lake/packages/percolation-cluster-homogenization/.lake/build
             .lake/packages/lattice-probability/.lake/build
-          key: lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+            .lake/packages/stationary-harmonic/.lake/build
+          key: one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
-            lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
-      - name: Build the library and the audit pair
-        run: lake build RapidDecay RapidDecayAudit
+      - name: Build the libraries and the audit pairs
+        run: lake build RapidDecay RapidDecayAudit RigidityZeroSets RigidityZeroSetsAudit
 
       - name: Save the build for the comparator jobs
         uses: actions/cache/save@v6.1.0
@@ -73,7 +75,8 @@ jobs:
             .lake/packages/percolation-rigidity/.lake/build
             .lake/packages/percolation-cluster-homogenization/.lake/build
             .lake/packages/lattice-probability/.lake/build
-          key: comparator-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
+            .lake/packages/stationary-harmonic/.lake/build
+          key: one-v1-comparator-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
 
   tools:
     name: Build the verification tools
@@ -186,7 +189,8 @@ jobs:
             .lake/packages/percolation-rigidity/.lake/build
             .lake/packages/percolation-cluster-homogenization/.lake/build
             .lake/packages/lattice-probability/.lake/build
-          key: comparator-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
+            .lake/packages/stationary-harmonic/.lake/build
+          key: one-v1-comparator-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
           fail-on-cache-miss: true
 
       - name: Restore verification tools

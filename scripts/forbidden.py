@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Fail (exit 1) if Lean code under the given directory uses a forbidden token outside comments and strings."""
+"""Fail (exit 1) if Lean code under the given directories uses a forbidden token outside comments and strings.
+Without argument the two libraries are checked."""
 import pathlib, re, sys
+LIBRARIES = ["RapidDecay", "RigidityZeroSets"]
 BAD = [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"^\s*(private\s+|protected\s+|noncomputable\s+)*axiom\b",
        r"\bunsafe\b", r"\bimplemented_by\b", r"@\[extern", r"\bdecide\s*:=\s*true\b"]
 def strip(src):
@@ -18,11 +20,13 @@ def strip(src):
         out.append(src[i]); i += 1
     return "".join(out)
 hits, files = [], 0
-for f in sorted(pathlib.Path(sys.argv[1]).rglob("*.lean")):
-    files += 1
-    code = strip(f.read_text())
-    for k, line in enumerate(code.splitlines(), 1):
-        for pat in BAD:
-            if re.search(pat, line): hits.append(f"{f}:{k}: {line.strip()[:100]}")
-if files == 0: print("forbidden: NOTHING CHECKED"); sys.exit(2)
+for d in sys.argv[1:] or LIBRARIES:
+    found = sorted(pathlib.Path(d).rglob("*.lean"))
+    if not found: print(f"forbidden: {d}: NOTHING CHECKED"); sys.exit(2)
+    for f in found:
+        files += 1
+        code = strip(f.read_text())
+        for k, line in enumerate(code.splitlines(), 1):
+            for pat in BAD:
+                if re.search(pat, line): hits.append(f"{f}:{k}: {line.strip()[:100]}")
 print("\n".join(hits) if hits else f"forbidden: OK ({files} files)"); sys.exit(1 if hits else 0)

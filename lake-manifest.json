@@ -8,7 +8,7 @@
    "subDir": null,
    "scope": "",
    "rev": "8ca9642993d5c973521dd67bd441cf3bbee00f1f",
-   "name": "\u00abpercolation-cluster-homogenization\u00bb",
+   "name": "«percolation-cluster-homogenization»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "8ca9642993d5c973521dd67bd441cf3bbee00f1f",
    "inherited": false,
@@ -20,7 +20,7 @@
    "subDir": null,
    "scope": "",
    "rev": "bd2cb8821ce8e6b94c7efba1405c3bbc90e1822b",
-   "name": "\u00abpercolation-rigidity\u00bb",
+   "name": "«percolation-rigidity»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "bd2cb8821ce8e6b94c7efba1405c3bbc90e1822b",
    "inherited": false,
@@ -32,9 +32,21 @@
    "subDir": null,
    "scope": "",
    "rev": "7512f4fbbc3e3d3ecf3e1af8a450ca7f4f082069",
-   "name": "\u00ablattice-probability\u00bb",
+   "name": "«lattice-probability»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "7512f4fbbc3e3d3ecf3e1af8a450ca7f4f082069",
+   "inherited": false,
+   "configFile": "lakefile.lean"
+  },
+  {
+   "url": "https://github.com/nitromannitol/stationary-harmonic-lean.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "c270326da5623d4fd6b21f8691adde3d8334025e",
+   "name": "«stationary-harmonic»",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "c270326da5623d4fd6b21f8691adde3d8334025e",
    "inherited": false,
    "configFile": "lakefile.lean"
   },
@@ -147,7 +159,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "RapidDecay",
+ "name": "PercolationRigidityQuestions",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

@@ -3,13 +3,16 @@ name: CI
 permissions:
   contents: read
 
-# GitHub-hosted runner. Mathlib comes from its public cache; the three libraries required here have no olean cache
+# GitHub-hosted runner. Mathlib comes from its public cache; the four libraries required here have no olean cache
 # there, so the modules used here are built once and their build directories are cached.
 on:
   push:
     branches: [main]
     paths-ignore:
       - '**/*.md'
+      - 'all-dimensions/**'
+      - '.github/workflows/all-dimensions.yml'
+      - '.github/workflows/all-dimensions-comparator.yml'
   workflow_dispatch:
 
 concurrency:
@@ -54,19 +57,20 @@ jobs:
             .lake/packages/percolation-rigidity/.lake/build
             .lake/packages/percolation-cluster-homogenization/.lake/build
             .lake/packages/lattice-probability/.lake/build
-          key: lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+            .lake/packages/stationary-harmonic/.lake/build
+          key: one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
-            lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
       - name: Forbidden tokens
-        run: python3 -I scripts/forbidden.py RapidDecay
+        run: python3 -I scripts/forbidden.py RapidDecay RigidityZeroSets
 
       - name: Build, with no warning in this repository
         shell: bash
         run: |
           set -o pipefail
           lake build 2>&1 | tee production-build.log
-          if grep -E '^(warning|error): RapidDecay' production-build.log; then
+          if grep -E '^(warning|error): (RapidDecay|RigidityZeroSets)' production-build.log; then
             echo "The build must have no warnings and no errors."
             exit 1
           fi
@@ -94,4 +98,5 @@ jobs:
             .lake/packages/percolation-rigidity/.lake/build
             .lake/packages/percolation-cluster-homogenization/.lake/build
             .lake/packages/lattice-probability/.lake/build
-          key: lake-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+            .lake/packages/stationary-harmonic/.lake/build
+          key: one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}

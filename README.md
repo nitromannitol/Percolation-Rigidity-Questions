@@ -1,43 +1,60 @@
-# Problems 1.5 and 1.6 on the supercritical percolation cluster
+# Problems 1.5 to 1.7 on the supercritical percolation cluster
 
 [![CI](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml)
 
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee.
 
-**The setting.** Open each edge of the lattice `ℤ^d` independently with probability `p`, where `d ≥ 3` and `p_c(d) < p < 1`.
-Almost surely there is exactly one infinite cluster `C∞`. For `u : C∞ → ℝ` the Laplacian is `Δu(x) = Σ_y (u(y) − u(x))`,
-the sum over the neighbours `y` of `x` along open edges. A function `u` is *harmonic* at `x` if `Δu(x) = 0`. Below `|x|` is
-the Euclidean norm, and `o(·)` and `O(·)` refer to `|x| → ∞` in `C∞`.
+Ahmed Bou-Rabee, William Cooperman and Paul Dario [BCD] proved rigidity theorems for harmonic functions on the infinite
+cluster of supercritical percolation, and posed Problems 1.4 to 1.7 about what remains. This repository answers Problems
+1.5 and 1.6, and Problem 1.7 in dimension two.
+The work on Problem 1.4 is not finished, and nothing here claims an answer to it.
 
-**The questions.** Ahmed Bou-Rabee, William Cooperman and Paul Dario [BCD] proved rigidity theorems for harmonic functions
-on `C∞`. Their Problems 1.5 and 1.6 ask for two such statements in dimensions `d > 2`. **As printed, both are false.
-Corrected forms of both are true**, and both facts are proved here.
+## Setting
+
+Open each edge of the lattice `ℤᵈ`, `d ≥ 2`, independently with probability `p`. The critical value `p_c(d)` is the infimum of
+the `p` for which the origin lies in an infinite cluster with positive probability, and `p_c(d) < 1`. Throughout, `p_c(d) < p < 1`,
+and then almost surely there is exactly one infinite cluster `C∞`. For `u : C∞ → ℝ` the Laplacian is
+`Δu(x) = Σ_y (u(y) − u(x))`, the sum over the neighbours `y` of `x` along open edges, and `u` is *harmonic* at `x` if
+`Δu(x) = 0`. "Almost surely" refers to the percolation configuration. `|x|` is the Euclidean norm, and `o(·)` and `O(·)` refer
+to `|x| → ∞` in `C∞`.
+
+## The answers
+
+| Problem | What it asks to show | As printed | What is proved |
+|---|---|---|---|
+| 1.5 | a rapid-decay rigidity theorem of dimension two holds for `d > 2` | false | it is true with the rate `o(\|x\|^(1−d))`, and this rate is sharp |
+| 1.6 | a solution whose gradient vanishes on many edges has finite support | false | it is true if the forced edges are not counted |
+| 1.7 | a harmonic function bounded on a set of positive density is constant | false in `d = 2` | a counterexample in `d = 2` with the two values `0` and `1` on large sets |
 
 ## Problem 1.5: rapidly decaying solutions
 
 [BCD] proved the following for `d = 2` (their Theorem 1.3). Almost surely, let `f` be integer valued with finite support and
 let `−Δu = f`. If `u = o(1/|x|)`, then `u` has finite support. Problem 1.5 reads: *Prove Theorem 1.3 in dimensions `d > 2`.*
 
-**Theorem (the printed form is false).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely there are `f : ℤ^d → ℤ` with finite
+**As printed this is false.**
+
+**Theorem (the printed form is false).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely there are `f : ℤᵈ → ℤ` with finite
 support and `u : C∞ → ℝ` with `−Δu = f` on `C∞` and `u = o(1/|x|)`, such that `u` has infinite support.
 
-The mechanism: put charges `+1` and `−1` at the two ends of a suitable edge. The solution which tends to zero is
-`O(|x|^(1−d))`, and its support is infinite.
+The reason: put charges `+1` and `−1` at the two ends of a suitable edge. The solution which tends to zero is `O(|x|^(1−d))`,
+and its support is infinite.
 
-**Theorem (corrected form).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely, for every `f : ℤ^d → ℤ` with finite support and
+**Theorem (corrected form).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely, for every `f : ℤᵈ → ℤ` with finite support and
 every `u : C∞ → ℝ` with `−Δu = f` on `C∞` and `u = o(|x|^(1−d))`, `u` has finite support.
 
 For `d = 2` this rate is the rate `o(1/|x|)` of [BCD].
 
-**Theorem (the rate is sharp).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely there are `f : ℤ^d → ℤ` with finite support
+**Theorem (the rate is sharp).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely there are `f : ℤᵈ → ℤ` with finite support
 and `u : C∞ → ℝ` with `−Δu = f` on `C∞` and `u = O(|x|^(1−d))`, such that `u` has infinite support.
 
 ## Problem 1.6: large sets of zero gradient
 
-Problem 1.6 reads: *Consider the cluster in dimensions `d > 2` and let `u : C∞ → ℝ` be a function which is harmonic outside of
-a finite set and which decays to zero at infinity, `lim_{|x|→∞} u(x) = 0`. Show that if the set of edges `e` such that
+The question reads: *Consider the cluster in dimensions `d > 2` and let `u : C∞ → ℝ` be a function which is harmonic outside
+of a finite set and which decays to zero at infinity, `lim_{|x|→∞} u(x) = 0`. Show that if the set of edges `e` such that
 `∇u(e) = 0` has positive density, then `u` must vanish outside of a finite set.*
+
+**As printed this is false.**
 
 **Definitions.** An *edge* is an open edge `e = (x, x + e_i)` of `C∞`, and `∇u(e)` is the difference of `u` across it. For a
 set `S` of edges let `N_S(R)` be the number of edges in `S` with `|x| < R`. The set `S` has *positive lower density* if
@@ -48,7 +65,7 @@ for sets of sites; for edges we ask for positive lower density in this sense.
 `Δu = 0` outside a finite set, `u → 0` at infinity, the edges with `∇u(e) = 0` have positive lower density, and `u` has
 infinite support.
 
-The mechanism: let `u` solve `−Δu = f` for `f` a single unit charge and tend to zero. The cluster has dead ends, sites with only
+The reason: let `u` solve `−Δu = f` for `f` a single unit charge and tend to zero. The cluster has dead ends, sites with only
 one open edge, with positive density. A function harmonic at a dead end has zero gradient on that edge.
 
 The remedy is to leave out the edges whose gradient vanishes for a local reason. Call an edge `e` **forced** if there is a
@@ -60,11 +77,11 @@ density, then `u` has finite support.
 
 For these edges upper density is all that is needed, which is weaker than the lower density in the problem.
 
-## Further results
+### Further results for Problems 1.5 and 1.6
 
-A **corrected plane** of slope `s ∈ ℝ^d` is a function `l` with `Δl = 0` on all of `C∞` and `l(x) = s·x + o(|x|)`. **Harmonic
-coordinates** are corrected planes `Φ_1, …, Φ_d` of the slopes `e_1, …, e_d`. For `f : C∞ → ℝ` with finite support, the
-**potential** of `f` is the solution of `−Δu = f` which tends to zero at infinity. Let `A_k` be the space of functions `q` with
+A corrected plane of slope `s ∈ ℝᵈ` is a function `l` with `Δl = 0` on all of `C∞` and `l(x) = s·x + o(|x|)`. *Harmonic
+coordinates* are corrected planes `Φ_1, …, Φ_d` of the slopes `e_1, …, e_d`. For `f : C∞ → ℝ` with finite support, the
+*potential* of `f` is the solution of `−Δu = f` which tends to zero at infinity. Let `A_k` be the space of functions `q` with
 `Δq = 0` on `C∞` whose root mean square over the ball of radius `R` is `o(R^(k+1))`.
 
 **Theorem (forced edges).** Let `d ≥ 3` and `p_c(d) < p < 1`. Almost surely, harmonic coordinates exist, and for any choice
@@ -78,11 +95,44 @@ finite support.
 `Σ f = 0`: the potential `u` of `f` exists, and if `u` has infinite support, then for every slope `s ≠ 0` and every corrected
 plane `l` of slope `s` (there is one), the edges with `∇u(e) ≠ 0` and `∇l(e) ≠ 0` have positive lower density.
 
+## Problem 1.7: harmonic functions bounded on a large set
+
+The question reads: *Let `h` be a harmonic function on `C∞`. Show that if the set of sites in the cluster where `h` is bounded
+has positive density, then `h` is a constant.* A set `A` of sites of the cluster has *positive density* if there is `c > 0`
+with `|A ∩ B_N| ≥ c |B_N|` for all large `N`, where `B_N` is the set of points of `ℤᵈ` within distance `N` of the origin.
+
+**In dimension two the statement that Problem 1.7 asks to prove is false as printed, for every `p` with `p_c(2) < p < 1`.**
+Only dimension two is treated here.
+
+On the full lattice, that is for `p = 1`, such counterexamples were known: Buhovsky, Logunov, Malinnikova and Sodin [BLMS]
+give them for a low density in `d = 2` and for any density in `d ≥ 3`.
+
+**Theorem.** Let `d = 2` and `p_c(2) < p < 1`. Almost surely there is a harmonic `h : C∞ → ℚ` which is not constant, such that
+both `{h = 0}` and `{h = 1}` have positive density.
+
+The reason is that the values of a harmonic function can be chosen freely on a sequence of separated squares, far out and
+large. Choosing `0` and `1` alternately gives both sets positive density.
+
+For `a > 0` let `I_j = {x ∈ ℤ² : |x − (2^j, 0)|_∞ ≤ ⌊a 2^j⌋}`, the square of radius `⌊a 2^j⌋` about `(2^j, 0)`, and let `j₀`
+be the least `j` with `⌊a 2^j⌋ ≥ 2`.
+
+**Theorem (the values that can be prescribed).** Let `p_c(2) < p < 1`. There is `a ∈ (0, 1/32)`, depending only on `p`, such
+that for almost every configuration there is `J ≥ j₀` with the following property. For every real sequence `(c_j)` there is a
+harmonic `h : C∞ → ℝ` such that
+
+* `h = 0` on `C∞ ∩ I_j` for every `j₀ ≤ j < J`,
+* `h = c_j` on `C∞ ∩ I_j` for every `j ≥ J`,
+* if `c_j` is rational for every `j ≥ J`, then `h` takes only rational values.
+
+**Theorem (a limit to the counterexample).** Let `p_c(2) < p < 1`. There is `c > 0`, depending only on `p`, such that almost
+surely, for every harmonic `h : C∞ → ℝ` which is not identically zero, `|{h ≠ 0} ∩ B_N| ≥ c |B_N|` for all large `N`.
+
 ## The theorems in Lean
 
-The statements are in [`RapidDecay/Statements.lean`](RapidDecay/Statements.lean). One theorem,
-`rapidDecayResult_holds : RapidDecayResult` in [`RapidDecay/Final.lean`](RapidDecay/Final.lean), proves all of them for every
-`d ≥ 3` and `p_c(d) < p < 1`.
+| Problem | Library | Closing theorem | Every definition it uses |
+|---|---|---|---|
+| 1.5, 1.6 | [`RapidDecay`](RapidDecay/Statements.lean) | `rapidDecayResult_holds` in [`RapidDecay/Final.lean`](RapidDecay/Final.lean) | [`statements/Problems-1.5-1.6.md`](statements/Problems-1.5-1.6.md) |
+| 1.7, `d = 2` | [`RigidityZeroSets`](RigidityZeroSets/Statements.lean) | `planarProblem17Result_holds` in [`RigidityZeroSets/Final.lean`](RigidityZeroSets/Final.lean) | [`statements/Problem-1.7-plane.md`](statements/Problem-1.7-plane.md) |
 
 | Result | Lean statement |
 |---|---|
@@ -93,59 +143,80 @@ The statements are in [`RapidDecay/Statements.lean`](RapidDecay/Statements.lean)
 | Problem 1.6, corrected form, and the description of forced edges | `LevelSets` |
 | A criterion for finite support | `OrthogonalFiniteSupport` |
 | Sensitivity | `Sensitivity` |
+| Problem 1.7, the two values in the plane | `TwoLevelSets`, `¬ PrintedProblemPlanar` |
+| The values that can be prescribed | `Interpolation` |
+| A limit to the counterexample | `NonzeroDensity` |
 
 To read the statements:
 
 - "Almost surely" is written as: there is exactly one infinite open cluster, and the claim holds on it.
-- `o` and `O` are written out with their quantifiers.
-- The two densities are written with a constant `c > 0` in place of `liminf` and `limsup`.
-- The comments in the Lean files number the four theorems 1.1 to 1.4. These are not the theorem numbers of [BCD].
-
-[`FINAL-STATEMENT.md`](FINAL-STATEMENT.md) lists every definition that the closing statement uses.
+- `o` and `O` are written out with their quantifiers, and densities with a constant `c > 0` in place of `liminf` and `limsup`.
+- In Lean a corrected plane is also asked to lie in the space of harmonic functions of growth at most linear.
+- "Bounded on a set of positive density" means that for some `M` the set `{|h| ≤ M}` has positive density. The density is
+  measured against all of `B_N`.
+- `¬ PrintedProblemPlanar` alone says that the property does not hold almost surely. `TwoLevelSets` says more: almost surely
+  there is a counterexample.
+- In Problem 1.7 the balls `B_N` are Euclidean, as in [BCD]. Lean takes closed balls where [BCD] takes open ones, which does
+  not change whether a set has positive lower density; this remark is not proved in Lean.
+- Theorem and lemma numbers in the comments of the Lean files are not the theorem numbers of [BCD].
 
 ## Not covered
 
-Problem 1.7 of [BCD] (unique continuation), including its planar case, and Problem 1.4 (integer valued harmonic functions of
-any growth) are not treated here.
+- **Bounded on a set of high density.** The sets in the counterexamples to Problem 1.7 are not claimed to have density near
+  one. Apart from the limit for zero sets in the plane, nothing is claimed about whether a harmonic function which is bounded
+  on a set of sufficiently high density must be constant.
+- **Problem 1.7 in dimensions `d ≥ 3`.** Nothing is claimed about it.
 
 ## Checking the proofs
 
-Nothing from the literature is assumed. The theorems of Armstrong and Dario [AD] and of Dario and Gu [DG] which are used are
-proved in Lean libraries that Lake fetches; [`CONTRIBUTING.md`](CONTRIBUTING.md) lists them. The proofs contain no `sorry`
-and use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Nothing from the literature is assumed. The theorems of Armstrong and Dario [AD] and
+of Dario and Gu [DG] which are used are proved in Lean libraries that Lake fetches at fixed commits;
+[`CONTRIBUTING.md`](CONTRIBUTING.md) lists them. The proofs contain no `sorry` and use only the axioms `propext`,
+`Classical.choice` and `Quot.sound`.
 
-[`RapidDecayAudit/`](RapidDecayAudit/) states the closing theorem again with nothing but Mathlib, for
-[leanprover/comparator](https://github.com/leanprover/comparator). To check what is claimed, it is enough to read the two
-files in `Vocabulary/` and `Challenge.lean` there.
+The folders [`RapidDecayAudit/`](RapidDecayAudit/) and
+[`RigidityZeroSetsAudit/`](RigidityZeroSetsAudit/) state the closing theorems again with nothing but Mathlib, for
+[leanprover/comparator](https://github.com/leanprover/comparator). To check what is claimed, it is enough to read the
+vocabulary and `Challenge.lean` there.
 
 ## Building
 
-Lean `v4.32.0`, Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`.
+Problems 1.5 and 1.6 and the plane case of 1.7 are one Lake project at the root: Lean `v4.32.0`, Mathlib
+`81a5d257c8e410db227a6665ed08f64fea08e997`.
 
 ```bash
 lake exe cache get                          # prebuilt Mathlib
-lake build                                  # the library, with the modules of the other libraries that it uses
-python3 -I scripts/forbidden.py RapidDecay  # no sorry, axiom, native_decide or unsafe
+lake build                                  # the libraries, with the modules of other libraries that they use
+python3 -I scripts/forbidden.py             # no sorry, axiom, native_decide or unsafe
 python3 -I scripts/check_axioms.py          # every theorem uses only the three standard axioms
 ```
 
 ## How this was made
 
-The proof follows a manuscript that was generated by AI models and is not posted. One argument, the expansion of the Green
-kernel at infinity, is not in that manuscript. The Lean code of this library was written with AI assistance, using models
-from Anthropic (Claude). `RapidDecay/RectangleErgodic.lean` is ported from Lattice-Probability at commit `22677ece`, whose
-README names its own models. No person has yet compared the Lean statements with the printed problems.
+**Problems 1.5 and 1.6.** The proof follows a manuscript that was generated by AI models and is not posted. One argument, the
+expansion of the Green kernel at infinity, is not in that manuscript.
+
+**Problem 1.7 in dimension two.** The proof follows a manuscript that was generated by AI models and is not posted.
+
+The Lean code was written with AI assistance, using models from Anthropic (Claude).
+`RapidDecay/RectangleErgodic.lean` is ported from Lattice-Probability at commit `22677ece`, whose README names its own models.
+No person has yet compared the Lean statements with the printed problems.
 
 ## References
 
 - [BCD] Ahmed Bou-Rabee, William Cooperman and Paul Dario, *Rigidity of harmonic functions on the supercritical
   percolation cluster*, Transactions of the American Mathematical Society 378(6) (2025), 3823–3896,
   [arXiv:2303.04736](https://arxiv.org/abs/2303.04736), [doi:10.1090/tran/9264](https://doi.org/10.1090/tran/9264).
+- [BLMS] Lev Buhovsky, Alexander Logunov, Eugenia Malinnikova and Mikhail Sodin, *A discrete harmonic function bounded on a
+  large portion of ℤ² is constant*, Duke Mathematical Journal 171(6) (2022), 1349–1378,
+  [arXiv:1712.07902](https://arxiv.org/abs/1712.07902),
+  [doi:10.1215/00127094-2021-0037](https://doi.org/10.1215/00127094-2021-0037).
 - [AD] Scott Armstrong and Paul Dario, *Elliptic regularity and quantitative homogenization on percolation clusters*,
   Communications on Pure and Applied Mathematics 71(9) (2018), 1717–1849,
   [arXiv:1609.09431](https://arxiv.org/abs/1609.09431), [doi:10.1002/cpa.21726](https://doi.org/10.1002/cpa.21726).
 - [DG] Paul Dario and Chenlin Gu, *Quantitative homogenization of the parabolic and elliptic Green's functions on
-  percolation clusters*, Annals of Probability 49(2) (2021), 556–636.
+  percolation clusters*, Annals of Probability 49(2) (2021), 556–636,
+  [arXiv:1909.10439](https://arxiv.org/abs/1909.10439), [doi:10.1214/20-AOP1456](https://doi.org/10.1214/20-AOP1456).
 
 ## License
 

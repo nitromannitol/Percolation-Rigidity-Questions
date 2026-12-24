@@ -22,6 +22,12 @@ require «stationary-harmonic» from git
 abbrev strict : Array LeanOption := #[
   ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩ ]
 
+/-- Problem 1.4. -/
+@[default_target]
+lean_lib «IntegerRigidity» where
+  globs := #[.andSubmodules `IntegerRigidity]
+  leanOptions := strict
+
 /-- Problems 1.5 and 1.6. -/
 @[default_target]
 lean_lib «RapidDecay» where
@@ -35,6 +41,10 @@ lean_lib «RigidityZeroSets» where
   leanOptions := strict
 
 /- The comparator pairs, one for each library. Not default targets: each challenge ends in an intentional `sorry`. -/
+
+lean_lib «IntegerRigidityAudit» where
+  globs := #[.submodules `IntegerRigidityAudit]
+  leanOptions := strict
 
 lean_lib «RapidDecayAudit» where
   globs := #[.submodules `RapidDecayAudit]

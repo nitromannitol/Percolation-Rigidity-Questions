@@ -1,4 +1,4 @@
-# Problems 1.5 to 1.7 on the supercritical percolation cluster
+# Problems 1.4 to 1.7 on the supercritical percolation cluster
 
 [![CI](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Rigidity-Questions/actions/workflows/comparator.yml)
@@ -8,9 +8,7 @@
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee.
 
 Ahmed Bou-Rabee, William Cooperman and Paul Dario [BCD] proved rigidity theorems for harmonic functions on the infinite
-cluster of supercritical percolation, and posed Problems 1.4 to 1.7 about what remains. This repository answers Problems
-1.5, 1.6 and 1.7.
-The work on Problem 1.4 is not finished, and nothing here claims an answer to it.
+cluster of supercritical percolation, and posed Problems 1.4 to 1.7 about what remains. This repository answers all four.
 
 ## Setting
 
@@ -25,9 +23,41 @@ to `|x| → ∞` in `C∞`.
 
 | Problem | What it asks to show | As printed | What is proved |
 |---|---|---|---|
+| 1.4 | an integer-valued harmonic function of any growth is constant | true | it holds for every `d ≥ 2`, and the torsion groups at a fixed radius diverge |
 | 1.5 | a rapid-decay rigidity theorem of dimension two holds for `d > 2` | false | it is true with the rate `o(\|x\|^(1−d))`, and this rate is sharp |
 | 1.6 | a solution whose gradient vanishes on many edges has finite support | false | it is true if the forced edges are not counted |
 | 1.7 | a harmonic function bounded on a set of positive density is constant | false in every `d ≥ 2` | counterexamples for every `d ≥ 2`; in `d = 2` one with the two values `0` and `1` on large sets |
+
+## Problem 1.4: integer-valued harmonic functions of any growth
+
+[BCD] proved that an integer-valued harmonic function on `C∞` of at most linear growth is constant (their Theorem 1.2).
+Problem 1.4 reads: *Show that there are no non-constant integer-valued harmonic functions on the cluster (of any growth).*
+
+**This is true.**
+
+> **AI-generated text, unverified.** [*Integer-Valued Harmonic Functions on Supercritical Percolation Clusters Are
+> Constant*](paper/integer-rigidity.pdf). Produced with AI agents run by A. Bou-Rabee. Version of 24 December 2026
+> ([check by an AI model](paper/integer-rigidity-check.md)).
+
+AI models wrote the text, and no person has verified its proofs. Of this text the main theorem is in Lean.
+
+**Definitions.** `Q_R = {x ∈ ℤᵈ : |x|_∞ ≤ R}`, and its interior is `{x : |x|_∞ < R}`. For `1 ≤ r < R` let `V_r(R)` be the
+set of restrictions to `Q_r ∩ C∞` of the functions `Q_R ∩ C∞ → ℤ` which are harmonic at every site of the cluster in the
+interior of `Q_R`. Let `T(Q_r, Q_R)` be the torsion subgroup of the group `ℤ^(Q_r ∩ C∞) / V_r(R)`. *Harmonic coordinates*
+`Φ_1, …, Φ_d` are harmonic functions on `C∞` with `Φ_i(x) = x_i + o(|x|)`.
+
+**Theorem.** Let `d ≥ 2` and `p_c(d) < p < 1`. Almost surely:
+
+1. every `u : C∞ → ℤ` with `Δu = 0` on `C∞` is constant;
+2. harmonic coordinates exist, and for any choice of them and every large `r` the cube `Q_r` contains an open edge of `C∞`
+   along which some `Φ_i` is not constant;
+3. for any choice of them and every `r ≥ 1` such that `Q_r` contains such an edge, `|T(Q_r, Q_R)| → ∞` as `R → ∞`.
+
+The reason: at every large scale `K` there are many translates of a cube in which a very large number `M_K` divides the
+difference of every integer harmonic function across a marked edge. This comes from small networks, built from continued
+fractions with partial quotients at most 5, which act on the rest of the cluster like a single path but force chosen primes
+to divide that difference. Cramer's rule in a finite cube carries the divisibility to any fixed edge of the cluster, losing
+only a factor which is far smaller than `M_K`.
 
 ## Problem 1.5: rapidly decaying solutions
 
@@ -159,12 +189,14 @@ surely, for every harmonic `h : C∞ → ℝ` which is not identically zero, `|{
 
 | Problem | Library | Closing theorem | Every definition it uses |
 |---|---|---|---|
+| 1.4 | [`IntegerRigidity`](IntegerRigidity/Statements.lean) | `integerRigidity` in [`IntegerRigidity/Theorem.lean`](IntegerRigidity/Theorem.lean) | [`statements/Problem-1.4.md`](statements/Problem-1.4.md) |
 | 1.5, 1.6 | [`RapidDecay`](RapidDecay/Statements.lean) | `rapidDecayResult_holds` in [`RapidDecay/Final.lean`](RapidDecay/Final.lean) | [`statements/Problems-1.5-1.6.md`](statements/Problems-1.5-1.6.md) |
 | 1.7, `d = 2` | [`RigidityZeroSets`](RigidityZeroSets/Statements.lean) | `planarProblem17Result_holds` in [`RigidityZeroSets/Final.lean`](RigidityZeroSets/Final.lean) | [`statements/Problem-1.7-plane.md`](statements/Problem-1.7-plane.md) |
 | 1.7, all `d` | [`RigidityAllD`](all-dimensions/RigidityAllD/Statements.lean) | `problem17Disproof_holds` in [`all-dimensions/RigidityAllD/Discharge.lean`](all-dimensions/RigidityAllD/Discharge.lean) | [`Vocabulary.lean`](all-dimensions/RigidityAllDAudit/Vocabulary.lean) |
 
 | Result | Lean statement |
 |---|---|
+| Problem 1.4, with the divergence of the torsion groups | `IntegerRigidityTheorem` |
 | Problem 1.5 as printed is false | `PrintedFastDecayProblemFalse` |
 | Problem 1.5, corrected form | `FastDecayFiniteSupport` |
 | The rate cannot be weakened | `RateIsSharp` |
@@ -181,6 +213,7 @@ surely, for every harmonic `h : C∞ → ℝ` which is not identically zero, `|{
 To read the statements:
 
 - "Almost surely" is written as: there is exactly one infinite open cluster, and the claim holds on it.
+- In Problem 1.4, `|T(Q_r, Q_R)|` is the number of torsion elements of `ℤ^(Q_r ∩ C∞) / V_r(R)`.
 - `o` and `O` are written out with their quantifiers, and densities with a constant `c > 0` in place of `liminf` and `limsup`.
 - In Lean a corrected plane is also asked to lie in the space of harmonic functions of growth at most linear.
 - "Bounded on a set of positive density" means that for some `M` the set `{|h| ≤ M}` has positive density. The density is
@@ -214,6 +247,7 @@ Proposition A.1, and the existence and uniqueness of the infinite cluster are pr
 `063c8c425cbda2ab2111b9f65f1a48d15362c72f`.
 
 The folders [`RapidDecayAudit/`](RapidDecayAudit/),
+[`IntegerRigidityAudit/`](IntegerRigidityAudit/),
 [`RigidityZeroSetsAudit/`](RigidityZeroSetsAudit/) and [`all-dimensions/RigidityAllDAudit/`](all-dimensions/RigidityAllDAudit/)
 state the closing theorems again with nothing but Mathlib, for
 [leanprover/comparator](https://github.com/leanprover/comparator). To check what is claimed, it is enough to read the
@@ -221,7 +255,7 @@ vocabulary and `Challenge.lean` there.
 
 ## Building
 
-Problems 1.5 and 1.6 and the plane case of 1.7 are one Lake project at the root: Lean `v4.32.0`, Mathlib
+Problems 1.4 to 1.6 and the plane case of 1.7 are one Lake project at the root: Lean `v4.32.0`, Mathlib
 `81a5d257c8e410db227a6665ed08f64fea08e997`.
 
 ```bash
@@ -243,6 +277,10 @@ python3 -I scripts/check_axioms.py
 ```
 
 ## How this was made
+
+**Problem 1.4.** The proof follows the text [*Integer-valued harmonic functions on supercritical percolation clusters are
+constant*](paper/integer-rigidity.pdf), which was generated by AI models and which no person has verified
+([check by an AI model](paper/integer-rigidity-check.md)).
 
 **Problems 1.5 and 1.6.** The proof follows the text [*Rapidly decaying potentials on the supercritical percolation cluster have
 finite support*](paper/rapid-decay.pdf), which was generated by AI models and which no person has verified

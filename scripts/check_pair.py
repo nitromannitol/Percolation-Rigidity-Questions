@@ -3,7 +3,7 @@
 the same order, comparator.json names these modules and exactly these theorems, and the challenge depends on nothing but
 Mathlib. One line for each pair; a missing pair is a failure."""
 import json, pathlib, re, sys
-LIBRARIES = ["RapidDecay", "RigidityZeroSets"]
+LIBRARIES = ["IntegerRigidity", "RapidDecay", "RigidityZeroSets"]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def check(lib):

@@ -15,10 +15,11 @@ The proofs rest on four Lean libraries, which Lake fetches from GitHub.
 
 | Problem | Library here | Lean libraries |
 |---|---|---|
+| 1.4 | `IntegerRigidity` | the first three |
 | 1.5 and 1.6 | `RapidDecay` | the first three |
 | 1.7 in the plane | `RigidityZeroSets` | all four |
 
-For Problems 1.5 and 1.6 the first three libraries prove the theorems from the literature that are used, among them
+For Problems 1.4, 1.5 and 1.6 the first three libraries prove the theorems from the literature that are used, among them
 those of [AD] on large-scale regularity on the cluster and those of [DG] on the Green function and the corrector.
 
 For Problem 1.7 in the plane the first three libraries prove the facts about percolation that are used: squares are well

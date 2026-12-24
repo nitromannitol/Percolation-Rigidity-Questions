@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fail (exit 1) if Lean code under the given directories uses a forbidden token outside comments and strings.
-Without argument the two libraries are checked."""
+Without argument the three libraries are checked."""
 import pathlib, re, sys
-LIBRARIES = ["RapidDecay", "RigidityZeroSets"]
+LIBRARIES = ["IntegerRigidity", "RapidDecay", "RigidityZeroSets"]
 BAD = [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"^\s*(private\s+|protected\s+|noncomputable\s+)*axiom\b",
        r"\bunsafe\b", r"\bimplemented_by\b", r"@\[extern", r"\bdecide\s*:=\s*true\b"]
 def strip(src):

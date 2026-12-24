@@ -19,6 +19,7 @@ Ported file
 
 Copied definitions
 
+  IntegerRigidityAudit/Vocabulary/Percolation.lean
   RapidDecayAudit/Vocabulary/Percolation.lean
   RigidityZeroSetsAudit/Vocabulary/Percolation.lean
       definitions copied from commit 7512f4fbbc3e3d3ecf3e1af8a450ca7f4f082069,

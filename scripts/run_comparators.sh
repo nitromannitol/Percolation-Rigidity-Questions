@@ -1,10 +1,11 @@
 #!/bin/bash
-# Run leanprover/comparator (Lean kernel replay and nanoda) on the pairs of the two audit folders, one after the other.
-# Build them first: `lake build RapidDecay RapidDecayAudit RigidityZeroSets RigidityZeroSetsAudit`.
+# Run leanprover/comparator (Lean kernel replay and nanoda) on the pairs of the three audit folders, one after the other.
+# Build them first: `lake build IntegerRigidity IntegerRigidityAudit RapidDecay RapidDecayAudit RigidityZeroSets
+# RigidityZeroSetsAudit`.
 # The tools are found through COMPARATOR_BIN, COMPARATOR_LANDRUN, COMPARATOR_LEAN4EXPORT and COMPARATOR_NANODA.
 # Exit 0 only if for every pair the comparator prints `Your solution is okay!` and nanoda accepts the solution.
 # One line of result for each pair; a missing pair is a failure.
-LIBRARIES="RapidDecay RigidityZeroSets"
+LIBRARIES="IntegerRigidity RapidDecay RigidityZeroSets"
 set -u
 cd "$(dirname "$0")/.."
 : "${COMPARATOR_BIN:=$HOME/tools/comparator/.lake/build/bin/comparator}"

@@ -1,7 +1,7 @@
 name: Comparator audit
 
-# Runs leanprover/comparator on the pairs of RapidDecayAudit/ and RigidityZeroSetsAudit/, one
-# after the other in one job, which fails unless both pass. For each pair it checks that Solution proves theorems
+# Runs leanprover/comparator on the pairs of IntegerRigidityAudit/, RapidDecayAudit/ and RigidityZeroSetsAudit/, one
+# after the other in one job, which fails unless all three pass. For each pair it checks that Solution proves theorems
 # whose types, with all definitions below them, are those of Challenge, which imports only Mathlib; that only the permitted
 # axioms are used; and that the Lean kernel (replay) and the independent nanoda kernel accept the proofs. Started by hand.
 on:
@@ -65,7 +65,7 @@ jobs:
             one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
       - name: Build the libraries and the audit pairs
-        run: lake build RapidDecay RapidDecayAudit RigidityZeroSets RigidityZeroSetsAudit
+        run: lake build IntegerRigidity IntegerRigidityAudit RapidDecay RapidDecayAudit RigidityZeroSets RigidityZeroSetsAudit
 
       - name: Save the build for the comparator jobs
         uses: actions/cache/save@v6.1.0

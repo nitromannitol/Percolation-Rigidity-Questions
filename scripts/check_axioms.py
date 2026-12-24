@@ -4,7 +4,7 @@ Classical.choice and Quot.sound. Theorems inside a namespace, private ones excep
 Without argument all libraries are checked, each in a Lean file of its own. `LIBRARY` checks one;
 `--write FILE LIBRARY` writes the Lean file and stops; `--read FILE LIBRARY` checks a saved output of Lean."""
 import pathlib, re, subprocess, sys
-LIBRARIES = ["RapidDecay", "RigidityZeroSets"]
+LIBRARIES = ["IntegerRigidity", "RapidDecay", "RigidityZeroSets"]
 # theorems of a required library that a proof uses; they get their own lines
 EXTRA = {"RigidityZeroSets": ["StationaryHarmonic.Planarity.planar_bipartite_bound"]}
 D = pathlib.Path(__file__).resolve().parent.parent

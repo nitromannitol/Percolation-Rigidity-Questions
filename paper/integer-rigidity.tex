@@ -1,0 +1,583 @@
+% produced-by: AI agents (Ahmed Bou-Rabee); model not recorded
+% summary: Almost surely every integer-valued harmonic function on the supercritical percolation cluster is constant, and the torsion groups at fixed radius diverge.
+% cites-repo: none
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,mathrsfs,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{eso-pic}
+\usepackage[colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\allowdisplaybreaks
+\emergencystretch=5em
+\pdftrailerid{}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={Integer-Valued Harmonic Functions on Supercritical Percolation Clusters Are Constant},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\title[Integer-valued harmonic functions on percolation clusters]{Integer-valued harmonic functions on\\ supercritical percolation clusters are constant}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We consider supercritical i.i.d.~Bernoulli(\(p\)) bond percolation on \(\mathbb{Z}^d\) for \(d \geq 2\) and \(p \in (p_c(d), 1)\), with unique infinite open cluster \(\mathcal{C}_\infty\). We show that almost surely every integer-valued harmonic function on \(\mathcal{C}_\infty\) is constant, with no growth assumption at infinity. We also show that almost surely, on every finite cube \(Q_r\) containing an open edge where the corrected plane is nonconstant, the index of the lattice of integer harmonic functions extending from \(Q_r\) to \(Q_R\) in its saturation diverges as \(R \to \infty\). The proof pairs a surface-versus-volume disparity with quantitative stochastic homogenization: closing only the boundary edges of a cube \(Q_K\) costs \(\exp(-C K^{d - 1})\), while packing Wheatstone bridges built from continued-fraction ladders inside its volume \(K^d\) forces a double-exponential modulus \(M_K \geq \exp(\exp(c K^d))\) on integer harmonic functions via exchanges of configurations in disjoint translates of \(Q_K\), controlled by an exponential martingale in finite volume, and an elementary divisibility theorem for the denominators of continued fractions with partial quotients at most \(5\). A quantitative bound of order \(\exp(c K^d / (2 d))\) on the smallest radius at which the edge differences at these translates determine a given edge difference of real harmonic functions, derived from a dimension bound for linear subspaces and the homogenization theorem for the gradient of the Green's function of Bou-Rabee, Cooperman, and Dario (2025), then bounds the integer denominator given by Cramer's rule and Hadamard's inequality far below \(M_K\) and forces every integer harmonic edge difference to vanish.
+\end{abstract}
+\maketitle
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Integer-Valued Harmonic Functions on Supercritical Percolation Clusters Are Constant.} Produced with AI agents run by A.~Bou-Rabee. Version of 24 December 2026. \url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section{Introduction}
+
+Let \(d \geq 2\) and let \(p \in (p_c(d), 1)\), where \(p_c(d)\) is the critical probability of Bernoulli bond percolation on the nearest-neighbor lattice \(\mathbb{Z}^d\). Under the product measure \(\mathbb{P}_p\) on \(\{0, 1\}^{E(\mathbb{Z}^d)}\), there is almost surely a unique infinite cluster \(\mathcal{C}_\infty(\omega)\) of open edges. A function \(h : \mathcal{C}_\infty(\omega) \to \mathbb{R}\) is \textbf{harmonic} on \(\mathcal{C}_\infty(\omega)\) if \((L_\omega h)(x) = 0\) for every \(x \in \mathcal{C}_\infty(\omega)\), where
+\[(L_\omega h)(x) := \sum_{y \sim_\omega x} \bigl(h(x) - h(y)\bigr) \, ,\]
+and \(y \sim_\omega x\) denotes that the edge \(\{x, y\}\) is open in \(\omega\). Let \(\operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\) denote the abelian group of integer-valued harmonic functions on \(\mathcal{C}_\infty(\omega)\), with no restriction on their growth at infinity.
+
+On the full lattice \(\mathbb{Z}^d\), integer harmonic polynomials and exponentially growing integer harmonic functions form an uncountable group of global solutions. By contrast, Bou-Rabee, Cooperman, and Dario (2025) proved that on \(\mathcal{C}_\infty(\omega)\) in all dimensions \(d \geq 2\), there are almost surely no nonconstant integer-valued harmonic functions of linear growth. It remained open whether nonconstant integer-valued harmonic functions of arbitrary growth can exist on \(\mathcal{C}_\infty(\omega)\).
+
+Our main theorem settles this question negatively in every dimension \(d \geq 2\) and throughout the supercritical regime \(p \in (p_c(d), 1)\), and simultaneously establishes divergence, at fixed radius \(r\), of the torsion subgroup \(T(Q_r, Q_R(\omega))\). For integers \(1 \leq r < R\), let \(\operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) be the group of integer functions on \(Q_R \cap \mathcal{C}_\infty(\omega)\) that are harmonic at every interior vertex \(x \in Q_R^\circ \cap \mathcal{C}_\infty(\omega)\), let \(V_r(R) := \{h|_{Q_r \cap \mathcal{C}_\infty(\omega)} : h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\}\) be the lattice of its restrictions to \(Q_r\), and let \(\operatorname{sat}(V_r(R)) := (\mathbb{Q} V_r(R)) \cap \mathbb{Z}^{Q_r \cap \mathcal{C}_\infty(\omega)}\) be its saturation; the \textbf{torsion subgroup} of \(\mathbb{Z}^{Q_r \cap \mathcal{C}_\infty(\omega)} / V_r(R)\) is the finite abelian quotient \(T(Q_r, Q_R(\omega)) := \operatorname{sat}(V_r(R)) / V_r(R)\). Let \(\Phi^\omega = (\Phi_1^\omega, \dots, \Phi_d^\omega)\) be the corrected plane on \(\mathcal{C}_\infty(\omega)\) constructed in Armstrong and Dario (2018) and Dario and Gu (2021).
+
+\textbf{Theorem 1.1} (Rigidity of Integer Harmonic Functions Without Growth Assumptions, and Divergence of the Torsion Subgroups). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\). Then \(\mathbb{P}_p\)-almost surely the following statements hold.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{(Rigidity without growth assumptions.) Every integer-valued harmonic function \(h \in \operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\) is constant.}
+\item
+  \emph{(Divergence of the torsion subgroups at fixed radius.) For every integer \(r \geq 1\), on the event that \(Q_r\) contains an open edge \(e \in E(\mathcal{C}_\infty(\omega))\) with \(D_e \Phi^\omega \neq 0\), one has \(\lim_{R \to \infty} |T(Q_r, Q_R(\omega))| = \infty\).}
+\end{enumerate}
+
+The hypothesis \(D_e \Phi^\omega \neq 0\) in part 2 cannot be omitted: if \(Q_r \cap \mathcal{C}_\infty(\omega)\) lies inside a single dangling end joined to the rest of \(\mathcal{C}_\infty(\omega)\) through one cut-vertex, then every harmonic function on \(Q_R(\omega)\) for large \(R\) is constant on \(Q_r \cap \mathcal{C}_\infty(\omega)\), so \(T(Q_r, Q_R(\omega))\) is trivial. For every fixed edge \(e_0\), the event \(\{e_0 \in E(\mathcal{C}_\infty(\omega)) \text{ and } D_{e_0} \Phi^\omega \neq 0\}\) has strictly positive probability, and almost surely there exists \(r(\omega) < \infty\) such that \(Q_r\) carries such an edge for every \(r \geq r(\omega)\).
+
+\subsection*{Proof strategy and mechanism}
+
+Every proof of rigidity of integer harmonic functions without growth assumptions on \(\mathcal{C}_\infty(\omega)\) must distinguish supercritical percolation simultaneously from \(\mathbb{Z}^d\), from slabs with all horizontal edges open, from periodic bond configurations, from real-valued harmonic functions, and from hyperbolic trees. Direct mod-\(q\) and \(q\)-adic transfer or multiscale approaches encounter compactly supported harmonic functions mod \(q\) and weak-disorder delocalization in \(d \geq 3\). We bypass mod-\(q\) and \(q\)-adic rigidity altogether by converting the arithmetic question into a quantitative linear-algebra problem for real-valued harmonic functions, paid for by Euclidean isoperimetry (\(K^{d - 1} \ll K^d\)).
+
+The argument has four steps, arranged in dependency order:
+
+\begin{itemize}
+\item Proposition 3.1 (Section 3): divisibility by $M_K$ on the set $\mathcal{S}_K$ $\longrightarrow$ Section 2: Cramer's rule, Hadamard's inequality, and proof of Theorem 1.1
+\item Proposition 4.1 (Section 4): lower bound on the density of the set $\mathcal{S}_K$ $\longrightarrow$ Proposition 5.1 (Section 5): quantitative bound on the radius $L_*$
+\item Proposition 5.1 $\longrightarrow$ Section 2
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In Section 2, we state the three component propositions and prove Theorem 1.1 from them directly. If the centered radius \(L_*(e_0, K, \omega)\) defined in Section 2 obeys \(L_*(e_0, K, \omega) \leq 2 L_K := 2 \lfloor \exp(c_* K^d / (2 d)) \rfloor\), then Cramer's rule and Hadamard's inequality yield an exact finite-volume integer span identity on \(Q_{2 L_K}(x_0)\) whose positive integer denominator satisfies \(D \leq (2 d + 1)^{(4 L_K + 1)^d} \leq \exp(C_0 \exp(c_* K^d / 2))\). Pairing this identity with the forced modulus \(M_K \geq \exp(\exp(c_* K^d))\) on the set \(\mathcal{S}_K(\omega)\) forces \(M_K / \gcd(M_K, D) \mid D_{e_0} h\), driving every nonzero integer harmonic edge difference above \(\exp(\frac{1}{2} \exp(c_* K^d)) \to \infty\).
+\item
+  In Section 3, we prove Proposition 3.1. Given a large cube \(Q_K\) and two boundary vertices \(A_K \in \partial_{\mathrm{face}} Q_K\) and \(C_K \in \partial_{\mathrm{mid}} Q_K\), we close only the boundary layer \(\partial_{\mathrm{in}} Q_K\) around a simple path \(P_0\) of length \(R_0 = O_d(K)\) connecting \(A_K\) and \(C_K\), leaving all interior edges away from \(P_0\) unconstrained; this event \(E_1(Q_K)\) has probability at least \(\exp(-C_1 K^{d - 1})\). Inside the full \(K^d\) volume of \(Q_K\), we construct a family of Wheatstone bridges \(W_n\) built from continued-fraction \(2\)-rail ladders with digits in \(\{1, 2, 3, 4, 5\}\), folded along boustrophedon paths through four rectangular \(d\)-dimensional boxes of cubes of side \(120\) and joined by an explicit planar embedding in a central box. Every \(W_n\) has exact effective resistance \(R_0\) (matching \(P_0\) identically on \(\partial Q_K\)) and forces \(n \mid 480 I\) on integer harmonic functions. An elementary pigeonhole argument for continuants (Theorem 3.A) shows that every prime \(q\) with \(\max(1000, 12 d K + 480) < q \leq Y_K\), where \(Y_K := 2^{\lfloor (k - 2) / 2 \rfloor}\) and \(k := \lfloor c_5 K^d / (4 \log 6) \rfloor\), divides the denominator \(n \leq X_K = \exp(c_5 K^d)\) of a continued fraction with partial quotients at most \(5\). The set \(\mathcal{P}_K\) of these primes has a product \(M_K\) satisfying \(\log M_K \geq \exp(c_* K^d)\) with \(c_* = c_5 \log 2 / (16 \log 6)\), and an adapted exponential-martingale Chernoff bound transfers \(M_K \mid D_{z + e_*} h\) to every translate \(z \in \mathcal{S}_K(\omega)\).
+\item
+  In Section 4, we prove Proposition 4.1. To use the real dipole expansion on \(\mathcal{S}_K(\omega)\), we need a deterministic boundary pair \((A_K, C_K)\) for which \(|D_{e_*} \Phi_1^\omega| \geq c_0 K^{-d}\) with probability at least \(\exp(-C_2 K^{d - 1})\). A finite summation-by-parts energy comparison between \(\omega\) and the graph \(\omega_{\mathrm{out}} := \omega \setminus E_{\mathrm{int}}(Q_K)\) without the interior edges of \(Q_K\) proves that the oscillation of the corrected plane \(\Phi_1^{\mathrm{out}}\) of \(\omega_{\mathrm{out}}\) on \(\partial_{\mathrm{face}} Q_K\) is at least \(c_{\mathrm{osc}} \sqrt{K}\) with high probability. An annulus covering by well-connected subcubes (Pisztora (1996), Penrose and Pisztora (1996), Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.3)), pigeonholing over boundary pairs, and inserting the independent path \(P_0\) via the exact Sherman--Morrison formula give the required density bound.
+\item
+  In Section 5, we prove Proposition 5.1, establishing \(\limsup_{K \to \infty} \mathbb{P}_p(L_*(e_0, K, \omega) > 2 L_K \text{ and } e_0 \in E(\mathcal{C}_\infty(\omega))) \leq \varepsilon / 2\) for every \(\varepsilon > 0\). We approximate \(\Phi^\omega\) by local Dirichlet solutions on cubes of radius \(R_1(K) = \lfloor \exp(4 C_2 K^{d - 1}) \rfloor\) using the discrete Caccioppoli inequality and the sublinear corrector bound of Armstrong and Dario (2018) and Dario and Gu (2021). Chernoff concentration on a disjoint grid populates every cone in the annulus \(Q_{2 r_0} \setminus Q_{r_0}\) at scale \(r_0(K) = \lfloor \exp(30 C_5 K^{d - 1}) \rfloor\). Deriving the asymptotics of the dipole potential directly in all \(d \geq 2\) from the homogenization theorem for the gradient of the Green's function of Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.6) and applying Caccioppoli's inequality locates a point \(z \in \mathcal{S}_K(\omega) \cap (Q_{2 r_0} \setminus Q_{r_0})\) with \(|D_{z + e_*} w_j| \geq R_{\mathrm{dip}}(K)^{-1} = \exp(-O(K^{d - 1}))\). Toggling a single edge \(e \in E(Q_{N_{\mathrm{sub}}})\) whose removal leaves \(\mathcal{C}_\infty(\omega)\) connected, chosen by the maximum principle, and applying the \(24 k t\) dimension bound of Lemma 5.4 to \(u_x + w_{x, e_j}\) on \(Q_{L_K}\) bounds the bad probability by \(o_K(1) + C_d r_0^d ((2 K + 1)^d + R_{\mathrm{dip}}^3) / L_K \to 0\), because \(R_1\), \(r_0\), and \(R_{\mathrm{dip}}\) are exponential in \(K^{d - 1}\) whereas \(L_K\) is exponential in \(K^d\).
+\end{enumerate}
+
+\subsection*{Notation and conventions}
+
+For a positive integer \(R\) and \(x \in \mathbb{Z}^d\), set \(Q_R := [-R, R]^d \cap \mathbb{Z}^d\), \(Q_R(x) := x + Q_R\), \(Q_R^\circ(x) := x + [-(R - 1), R - 1]^d \cap \mathbb{Z}^d\), and \(\partial Q_R(x) := Q_R(x) \setminus Q_R^\circ(x)\) (omitting \(x\) when \(x = 0\)). For a ring \(\mathbb{A} \in \{\mathbb{Z}, \mathbb{R}\}\), write \(\operatorname{Harm}(Q_R(x; \omega); \mathbb{A})\) for the module of functions \(u : Q_R(x) \cap \mathcal{C}_\infty(\omega) \to \mathbb{A}\) satisfying \((L_\omega u)(y) = 0\) at every interior vertex \(y \in Q_R^\circ(x) \cap \mathcal{C}_\infty(\omega)\), and write \(\operatorname{Harm}(Q_R(\omega); \mathbb{A})\) when \(x = 0\). The \textbf{face boundary} of \(Q_K\) is \(\partial_{\mathrm{face}} Q_K := \{x \in \partial Q_K : \exists y \in Q_K^\circ \text{ with } |x - y|_1 = 1\}\), and for \(K \geq 20\) the \textbf{middle-face boundary} \(\partial_{\mathrm{mid}} Q_K\) is the subset of \(x \in \partial_{\mathrm{face}} Q_K\) whose \(d - 1\) coordinates with \(|x_i| < K\) all satisfy \(|x_i| \leq K - 10\). Write \(E(Q_K)\) for the set of nearest-neighbor lattice edges with both endpoints in \(Q_K\), \(E_{\mathrm{int}}(Q_K) := E(Q_K) \setminus E(\partial Q_K)\) for edges having at least one endpoint in \(Q_K^\circ\), and \(\partial_{\mathrm{in}} Q_K := \{\{x, y\} \in E(\mathbb{Z}^d) : x \in \partial_{\mathrm{face}} Q_K \text{ and } y \in Q_K^\circ\}\).
+
+For an oriented nearest-neighbor edge \(e = (u, v)\) and a function \(f\) defined at \(u\) and \(v\), set \(D_e f := f(v) - f(u)\) and \(b_e := \delta_v - \delta_u\), where \(\delta_x\) is the unit point mass at \(x\). Fix the default positive orientation \((x, x + e_j)\) (\(1 \leq j \leq d\)) on each lattice edge. For a cube \(Q_R(x)\) and configuration \(\omega\), let \(C_{\mathrm{bdry}}(Q_R(x; \omega))\) denote the union of all connected components of \((Q_R(x), \omega|_{E(Q_R(x))})\) intersecting \(\partial Q_R(x)\). Throughout, constants \(c\) and \(C\) depend only on \((d, p)\) unless additional arguments are written explicitly.
+
+\section{Reduction to Divisibility by $M_K$ and a Bound on the Radius $L_*$}
+
+In this section we collect the three main estimates proved in Sections 3 through 5 and deduce Theorem 1.1 directly from them.
+
+Fix \(d \geq 2\) and \(p \in (p_c(d), 1)\). For each sufficiently large integer \(K\), Section 4 selects a deterministic pair of distinct boundary vertices \(A_K \in \partial_{\mathrm{face}} Q_K\) and \(C_K \in \partial_{\mathrm{mid}} Q_K\), and Section 3 constructs a simple lattice path \(P_0 \subset E_{\mathrm{int}}(Q_K)\) of length \(R_0 \in [480, 12 d K + 480]\) connecting \(A_K\) to \(C_K\) whose interior vertices lie in \(Q_K^\circ\). Fix one oriented edge \(e_* \in E(P_0)\) directed from \(A_K\) toward \(C_K\). Define the event \(E_1(Q_K) \subseteq \{0, 1\}^{E_{\mathrm{int}}(Q_K)}\) to consist of all configurations \(\eta\) on \(E_{\mathrm{int}}(Q_K)\) such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  every edge of \(\partial_{\mathrm{in}} Q_K\) is closed in \(\eta\), except the first and last edges of \(P_0\);
+\item
+  every edge of \(P_0\) is open in \(\eta\);
+\item
+  every edge of \(E_{\mathrm{int}}(Q_K) \setminus P_0\) incident to an interior vertex of \(P_0\) is closed in \(\eta\).
+\end{enumerate}
+
+All remaining edges of \(E_{\mathrm{int}}(Q_K)\) are unconstrained in \(E_1(Q_K)\). Define the \(\mathbb{Z}^d\)-covariant set
+\[\mathcal{S}_K(\omega) := \bigl\{z \in \mathbb{Z}^d : \omega|_{E_{\mathrm{int}}(z + Q_K)} \in E_1(z + Q_K) \text{ and } z + e_* \in E(\mathcal{C}_\infty(\omega))\bigr\} \, .\]
+For each nearest-neighbor edge \(e_0 = \{x_0, x_0 + e_j\} \in E(\mathbb{Z}^d)\) (\(x_0 \in \mathbb{Z}^d\) and \(1 \leq j \leq d\)), define the radius \(L_*(e_0, K, \omega) \in \mathbb{Z}_{\geq 1} \cup \{\infty\}\) as the smallest integer \(L \geq 2 K + 2\) such that every real harmonic function \(u \in \operatorname{Harm}(Q_L(x_0; \omega); \mathbb{R})\) obeying \(D_{z + e_*} u = 0\) for every \(z \in \mathcal{S}_K(\omega)\) with \(z + Q_K \subseteq Q_{L - 1}(x_0)\) satisfies \(D_{e_0} u = 0\).
+
+The three sections that follow establish these results.
+
+\begin{itemize}
+\tightlist
+\item
+  Proposition 3.1 (Divisibility of edge differences by \(M_K\), Section 3): there exist \(c_*(d) > 0\), \(K_0(d) < \infty\) and \(K_0'(d) < \infty\) such that for every \(K \geq \max(K_0(d), K_0'(d))\), there exists a positive integer \(M_K \geq \exp(\exp(c_* K^d))\) for which \(\mathbb{P}_p\)-almost surely, simultaneously for every \(z \in \mathcal{S}_K(\omega)\), there exists a finite radius \(R_*(z, K, \omega) < \infty\) such that every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) with \(R \geq |z|_\infty + R_*(z, K, \omega)\) (and every global \(h \in \operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\)) satisfies \(M_K \mid D_{z + e_*} h\).
+\item
+  Proposition 4.1 (Lower bound on the density of \(\mathcal{S}_K(\omega)\), Section 4): there exist \(C_2(d, p) < \infty\), \(c_0(d, p) > 0\), and \(K_1(d, p) < \infty\) such that for every \(K \geq K_1(d, p)\), with the deterministic boundary pair \((A_K, C_K)\) constructed there,
+  \[\mathbb{P}_p\bigl(0 \in \mathcal{S}_K(\omega) \text{ and } |D_{e_*} \Phi_1^\omega| \geq c_0 K^{-d}\bigr) \geq \exp\bigl(-C_2 K^{d - 1}\bigr) \, .\]
+\item
+  Proposition 5.1 (Quantitative bound on the radius \(L_*\), Section 5): setting \(L_K := \lfloor \exp(c_* K^d / (2 d)) \rfloor\), for every lattice edge \(e_0 = \{x_0, x_0 + e_j\} \in E(\mathbb{Z}^d)\) and every \(\varepsilon > 0\) one has
+  \[\limsup_{K \to \infty} \mathbb{P}_p\bigl(L_*(e_0, K, \omega) > 2 L_K \text{ and } e_0 \in E(\mathcal{C}_\infty(\omega))\bigr) \leq \frac{\varepsilon}{2} \, .\]
+\end{itemize}
+
+\emph{Proof of Theorem 1.1 assuming Propositions 3.1, 4.1, and 5.1.}
+Fix a lattice edge \(e_0 = \{x_0, x_0 + e_j\} \in E(\mathbb{Z}^d)\). By Proposition 5.1, choose an increasing sequence of integers \(K_m \geq \max(K_0(d), K_0'(d), K_1(d, p))\) tending to \(\infty\) such that for every \(m \geq 1\),
+\[\mathbb{P}_p\bigl(L_*(e_0, K_m, \omega) > 2 L_{K_m} \text{ and } e_0 \in E(\mathcal{C}_\infty(\omega))\bigr) \leq 2^{-m} \, .\]
+Let \(\Omega_{\mathrm{div}}(K)\) be the full-measure Borel event of Proposition 3.1 at scale \(K\), and define the Borel event
+\[\mathcal{E}(e_0) := \Bigl(\bigl\{e_0 \notin E(\mathcal{C}_\infty(\omega))\bigr\} \cup \bigcup_{m_0 = 1}^\infty \bigcap_{m = m_0}^\infty \bigl\{L_*(e_0, K_m, \omega) \leq 2 L_{K_m}\bigr\}\Bigr) \cap \bigcap_{m = 1}^\infty \Omega_{\mathrm{div}}(K_m) \, .\]
+By the Borel--Cantelli lemma, \(\mathbb{P}_p(\mathcal{E}(e_0)) = 1\).
+
+Now fix \(\omega \in \mathcal{E}(e_0)\) with \(e_0 \in E(\mathcal{C}_\infty(\omega))\), and fix \(m \geq m_0(\omega)\) so that \(L_*(e_0, K_m, \omega) \leq 2 L_{K_m}\). Write \(K := K_m\) and \(L := L_{K_m}\). Set \(V := Q_{2 L}(x_0) \cap \mathcal{C}_\infty(\omega)\) (so \(|V| \leq (4 L + 1)^d\)) and \(\mathcal{S}_* := \{z \in \mathcal{S}_K(\omega) : z + Q_K \subseteq Q_{2 L - 1}(x_0)\}\). For every interior vertex \(y \in Q_{2 L}^\circ(x_0) \cap \mathcal{C}_\infty(\omega)\), all \(\mathcal{C}_\infty(\omega)\)-neighbors of \(y\) lie in \(V\), so the integer vector \(v_y := L_\omega(\delta_y)|_V \in \mathbb{Z}^V\) satisfies \(\langle v_y, u \rangle_V = (L_\omega u)(y)\) for every \(u \in \mathbb{R}^V\). Likewise, every \(z \in \mathcal{S}_*\) has \(z + e_* \subset V\) and \(\langle b_{z + e_*}, u \rangle_V = D_{z + e_*} u\).
+
+Since \(L_*(e_0, K, \omega) \leq 2 L\), every \(u \in \mathbb{R}^V\) orthogonal to \(\{v_y : y \in Q_{2 L}^\circ(x_0) \cap \mathcal{C}_\infty(\omega)\} \cup \{b_{z + e_*} : z \in \mathcal{S}_*\}\) is orthogonal to \(b_{e_0} \in \mathbb{Z}^V\). Hence \(b_{e_0}\) lies in the \(\mathbb{Q}\)-span of these integer vectors. Choose a minimal linearly independent subset \(c_1, \dots, c_r\) (\(1 \leq r \leq |V|\)) of \(\{v_y\} \cup \{b_{z + e_*}\}\) whose \(\mathbb{Q}\)-span contains \(b_{e_0}\), and choose \(r\) linearly independent rows of the \(|V| \times r\) matrix \([c_1 \cdots c_r]\) to form an invertible \(r \times r\) integer submatrix \(B\). Setting \(D := |\det B| \in \mathbb{Z}_{\geq 1}\), Cramer's rule gives integers \(\lambda_y \in \mathbb{Z}\) for \(y \in Q_{2 L}^\circ(x_0) \cap \mathcal{C}_\infty(\omega)\) and \(c_z \in \mathbb{Z}\) for \(z \in \mathcal{S}_*\) satisfying the exact identity on \(V\):
+\[\sum_{y \in Q_{2 L}^\circ(x_0) \cap \mathcal{C}_\infty(\omega)} \lambda_y \, L_\omega(\delta_y) + \sum_{z \in \mathcal{S}_*} c_z \, b_{z + e_*} = D \, b_{e_0} \, .\]
+Each column \(v_y\) has Euclidean norm at most \(\sqrt{(2 d)^2 + 2 d} \leq 2 d + 1\), and each column \(b_{z + e_*}\) has Euclidean norm \(\sqrt{2} \leq 2 d + 1\). By Hadamard's inequality,
+\[1 \leq D = |\det B| \leq (2 d + 1)^r \leq (2 d + 1)^{(4 L + 1)^d} \leq \exp\Bigl(C_0(d) \exp\Bigl(\frac{c_*}{2} K^d\Bigr)\Bigr) \, ,\]
+where \(C_0(d) := 5^d \log(2 d + 1)\).
+
+Set \(R_{\mathrm{fin}}(e_0, K, \omega) := \max\bigl(2 L + |x_0|_\infty, \, \max_{z \in \mathcal{S}_*} (|z|_\infty + R_*(z, K, \omega))\bigr) < \infty\) (with \(\max \emptyset := 0\)). Because \(Q_{2 L}(x_0) \subseteq Q_R\) whenever \(R \geq 2 L + |x_0|_\infty\), for every \(R \geq R_{\mathrm{fin}}(e_0, K, \omega)\) and every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) (and in particular every global \(h \in \operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\)), pairing the exact identity on \(V\) with \(h|_V\) cancels every term \(\lambda_y (L_\omega h)(y) = 0\) and gives
+\[D \, D_{e_0} h = \sum_{z \in \mathcal{S}_*} c_z \, D_{z + e_*} h \in M_K \mathbb{Z} \, ,\]
+by Proposition 3.1. Consequently, setting \(q_m(\omega) := M_{K_m} / \gcd(M_{K_m}, D) \in \mathbb{Z}_{\geq 1}\), we obtain \(q_m(\omega) \mid D_{e_0} h\), together with the deterministic lower bound
+\[q_m(\omega) \geq \frac{M_{K_m}}{D} \geq \exp\Bigl(\exp(c_* K_m^d) - C_0(d) \exp\Bigl(\frac{c_*}{2} K_m^d\Bigr)\Bigr) \xrightarrow{m \to \infty} \infty \, .\]
+
+Now work on the full-measure countable intersection \(\bigcap_{e_0 \in E(\mathbb{Z}^d)} \mathcal{E}(e_0)\). For part 1, if \(h \in \operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\) and \(e_0 \in E(\mathcal{C}_\infty(\omega))\), then \(q_m(\omega) \mid D_{e_0} h\) for all \(m \geq m_0(\omega)\) with \(q_m(\omega) \to \infty\), forcing \(D_{e_0} h = 0\). Since \(\mathcal{C}_\infty(\omega)\) is connected, \(h\) is constant.
+
+For part 2, fix an integer \(r \geq 1\) and suppose \(Q_r\) contains an open edge \(e_0 = \{x_0, x_0 + e_j\} \in E(\mathcal{C}_\infty(\omega))\) with \(D_{e_0} \Phi^\omega \neq 0\). For every \(R > r\), because \(\operatorname{Harm}(Q_R(\omega); \mathbb{R})\) is the kernel of a finite integer matrix, we have \(\operatorname{Harm}(Q_R(\omega); \mathbb{R}) = \mathbb{R} \otimes_{\mathbb{Z}} \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\), so the restriction space \(\{u|_{Q_r \cap \mathcal{C}_\infty(\omega)} : u \in \operatorname{Harm}(Q_R(\omega); \mathbb{R})\}\) equals \(\mathbb{R} V_r(R)\). Since \(\Phi^\omega|_{Q_R \cap \mathcal{C}_\infty(\omega)}\) witnesses \(D_{e_0} \not\equiv 0\) on \(\mathbb{R} V_r(R)\), the integer functional \(D_{e_0}\) is not identically zero on \(\operatorname{sat}(V_r(R)) = (\mathbb{Q} V_r(R)) \cap \mathbb{Z}^{Q_r \cap \mathcal{C}_\infty(\omega)}\). Because the decreasing chain of finite-dimensional subspaces \(\mathbb{Q} V_r(R)\) stabilizes for all \(R \geq R_{\mathrm{stab}}(\omega)\), the minimal positive value \(g_0 := \min\{|D_{e_0} v| : v \in \operatorname{sat}(V_r(R)) \text{ and } D_{e_0} v \neq 0\} \in \mathbb{Z}_{\geq 1}\) is independent of \(R \geq R_{\mathrm{stab}}(\omega)\). For every \(m \geq m_0(\omega)\) and every \(R \geq \max(R_{\mathrm{stab}}(\omega), R_{\mathrm{fin}}(e_0, K_m, \omega))\), every \(v \in V_r(R)\) obeys \(q_m(\omega) \mid D_{e_0} v\), so \(D_{e_0}\) induces a surjection from \(T(Q_r, Q_R(\omega)) = \operatorname{sat}(V_r(R)) / V_r(R)\) onto \(g_0 \mathbb{Z} / \operatorname{lcm}(g_0, q_m(\omega)) \mathbb{Z}\), giving \(|T(Q_r, Q_R(\omega))| \geq q_m(\omega) / g_0 \to \infty\) as \(m \to \infty\). \(\square\)
+
+\section{Wheatstone Bridges and Divisibility by $M_K$}
+
+In this section we prove Proposition 3.1. We first build continued-fraction \(2\)-rail ladders and wire four of them into a Wheatstone bridge \(W_n \subset E_{\mathrm{int}}(Q_K)\) whose effective resistance equals \(R_0\) independently of \(n\) while its internal node potential forces \(n \mid 480 I\). We then prove an elementary divisibility theorem for these continued fractions (Theorem 3.A), obtain from it a double-exponential product of primes \(M_K\), and apply an adapted exponential-martingale Chernoff bound to transfer \(M_K \mid D_{z + e_*} h\) to \(\mathcal{S}_K(\omega)\).
+
+\subsection*{Wheatstone bridges built from continued-fraction ladders}
+
+Let \(R_5 := 480\), which is even and divisible by \(2 \operatorname{lcm}(1, 2, 3, 4, 5) = 120\), and set the side length of the cubes tiling the boxes in the proof of Lemma 3.1 to \(s_0 := 120\). Let \(\mathcal{D}_5 \subseteq \mathbb{Z}_{\geq 1}\) be the set of positive integers \(n\) admitting an integer \(1 \leq m_0 < n\) with \(\gcd(m_0, n) = 1\) such that the regular continued fraction \(m_0 / n = [0; \alpha_1, \dots, \alpha_m]\) satisfies \(1 \leq \alpha_j \leq 5\) for all \(1 \leq j \leq m\).
+
+\textbf{Lemma 3.1} (Folded Wheatstone Bridges Inside \(Q_K\)). \emph{Let \(d \geq 2\). There exist constants \(c_5(d) > 0\) and \(K_0(d) < \infty\) such that for every integer \(K \geq K_0(d)\) and every pair of distinct boundary vertices \(A_K \in \partial_{\mathrm{face}} Q_K\) and \(C_K \in \partial_{\mathrm{mid}} Q_K\), there exist a length \(R_0 \in [480, 12 d K + 480]\), a simple lattice path \(P_0 \subset E_{\mathrm{int}}(Q_K)\) of length \(R_0\) connecting \(A_K\) to \(C_K\) whose interior vertices lie in \(Q_K^\circ\), and for every integer \(n \in \mathcal{D}_5 \cap [1000, \exp(c_5 K^d)]\) a bond configuration \(W_n \in \{0, 1\}^{E_{\mathrm{int}}(Q_K)}\) such that:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{(Exact equal conductance.) Every open edge of \(W_n\) lies inside a single connected subgraph connecting \(A_K\) to \(C_K\) whose effective resistance equals \(R_0\) identically; in particular, for every \(\eta \in E_1(Q_K)\) the cube \(Q_K\) has the same Dirichlet-to-Neumann map on \(\partial Q_K\) in configuration \(W_n\) as in configuration \(\eta\), namely that of a single edge of conductance \(1 / R_0\) between \(A_K\) and \(C_K\).}
+\item
+  \emph{(Forced divisibility.) On every box \(Q_R \supset z + Q_K\) with \(\omega|_{E_{\mathrm{int}}(z + Q_K)} = W_n\) and \(z + A_K, z + C_K \in \mathcal{C}_\infty(\omega)\), every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) satisfies \(n \mid 480 I\), where \(I = (h(z + C_K) - h(z + A_K)) / R_0 \in \mathbb{Z}\) is the integer edge difference on the first edge of \(W_n\) leaving \(z + A_K\).}
+\end{enumerate}
+
+\emph{Proof.}
+\emph{Step 1. Algebraic resistance and potential identity.} Let \(n \in \mathcal{D}_5 \cap [1000, \exp(c_5 K^d)]\), and let \(1 \leq m_0 < n\) satisfy \(\gcd(m_0, n) = 1\) and \(m_0 / n = [0; \alpha_1, \dots, \alpha_m]\) with \(\alpha_j \in \{1, 2, 3, 4, 5\}\). Since every denominator of a length-\(4\) continued fraction with partial quotients at most \(5\) is at most \(701 < 1000\), we have \(m \geq 5\). Set \(n_0 := n - m_0\), so \(n_0 / m_0 = n / m_0 - 1 = [\alpha_1 - 1; \alpha_2, \dots, \alpha_m]\). If \(\alpha_1 \geq 2\), then set \((m_1, m_2) := (n_0, m_0)\) and \((\beta_0, \dots, \beta_r) := (\alpha_1 - 1, \alpha_2, \dots, \alpha_m)\); if \(\alpha_1 = 1\), then set \((m_1, m_2) := (m_0, n_0)\) and \((\beta_0, \dots, \beta_r) := (\alpha_2, \dots, \alpha_m)\). In both cases \(m_1 + m_2 = n\), \(\gcd(m_1, m_2) = 1\), every digit \(\beta_j\) lies in \(\{1, 2, 3, 4, 5\}\), \(m_1 / m_2 = [\beta_0; \beta_1, \dots, \beta_r]\), and \(r \geq 3\). Because \(n = m_1 + m_2 \geq F_{r + 3} \geq \varphi^{r + 1}\) where \(\varphi = (1 + \sqrt{5}) / 2\), we have \(3 \leq r \leq (\log n) / (\log \varphi) - 1\).
+
+Define two series-parallel \(2\)-rail ladder graphs \(H_1\) and \(H_2\) recursively from \(j = r\) down to \(j = 0\) as follows. For \(H_1\), index \(j\) is a series step when \(j\) is even (extending the two rails by lengths summing to \(R_5 \beta_j \in \{480, 960, 1440, 1920, 2400\}\)) and a parallel step when \(j\) is odd (inserting a rung of even length \(R_5 / \beta_j \in \{96, 120, 160, 240, 480\}\) across the two rails); at the base \(j = r\), start with a single closed path of length \(R_5 \beta_r\) if \(r\) is even and \(R_5 / \beta_r\) if \(r\) is odd. For \(H_2\), reverse the parity: index \(j\) is a parallel step when \(j\) is even and a series step when \(j\) is odd. Let \(\tau_j := [\beta_j; \beta_{j + 1}, \dots, \beta_r]\). Induction from \(j = r\) down to \(j = 0\) shows that the effective resistance of \(H_1\) after step \(j\) equals \(R_5 \tau_j\) for even \(j\) and \(R_5 / \tau_j\) for odd \(j\), while for \(H_2\) it equals \(R_5 / \tau_j\) for even \(j\) and \(R_5 \tau_j\) for odd \(j\). Hence at \(j = 0\),
+\[r_1 := R_{\mathrm{eff}}(H_1) = R_5 \frac{m_1}{m_2} \qquad \text{and} \qquad r_2 := R_{\mathrm{eff}}(H_2) = R_5 \frac{m_2}{m_1} \, ,\]
+which satisfy \(r_1 r_2 = R_5^2\).
+
+Connect four terminals \(A''\), \(C''\), \(M_1\), and \(M_2\) in a Wheatstone bridge: place copies of \(H_1\) on \(\{A'', M_1\}\) and \(\{M_2, C''\}\), copies of \(H_2\) on \(\{A'', M_2\}\) and \(\{M_1, C''\}\), and a simple path of length \(R_5 = 480\) between \(M_1\) and \(M_2\). Let \(\phi\) be the unique real harmonic function on this bridge with \(\phi(A'') = 0\) and \(\phi(C'') = 1\). By symmetry \(\phi(M_2) = 1 - \phi(M_1)\), and Kirchhoff's equation at \(M_1\) reads
+\[\frac{\phi(M_1)}{r_1} + \frac{\phi(M_1) - 1}{r_2} + \frac{2 \phi(M_1) - 1}{R_5} = 0 \, .\]
+Multiplying by \(r_1 r_2 R_5\) and substituting \(r_1 r_2 = R_5^2\) yields \((r_1 + R_5)(r_2 + R_5) \phi(M_1) = r_1(r_2 + R_5)\), so
+\[\phi(M_1) = \frac{r_1}{r_1 + R_5} = \frac{m_1}{m_1 + m_2} = \frac{m_1}{n} \, .\]
+The total current leaving \(A''\) is
+\[I_{\mathrm{tot}} = \frac{\phi(M_1)}{r_1} + \frac{1 - \phi(M_1)}{r_2} = \frac{1}{r_1 + R_5} + \frac{R_5}{r_2(r_1 + R_5)} = \frac{r_2 + R_5}{r_2(r_1 + R_5)} = \frac{1}{R_5} \, ,\]
+using \(r_1 r_2 = R_5^2\) again. Thus the Wheatstone bridge between \(A''\) and \(C''\) has effective resistance \(R_5 = 480\). Attaching two simple paths \(\gamma_A\) (length \(s_1\) from \(A_K\) to \(A''\)) and \(\gamma_C\) (length \(s_2\) from \(C''\) to \(C_K\)) yields total effective resistance \(R_0 := s_1 + 480 + s_2\). For every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) on a box containing \(z + Q_K\) with \(\omega|_{E_{\mathrm{int}}(z + Q_K)} = W_n\) and \(z + A_K, z + C_K \in \mathcal{C}_\infty(\omega)\), the integer edge difference \(I \in \mathbb{Z}\) along the first edge of \(\gamma_A\) leaving \(z + A_K\) satisfies \(h(z + C'') - h(z + A'') = 480 I\) and \(h(z + C_K) - h(z + A_K) = R_0 I\), whence
+\[h(z + M_1) - h(z + A'') = \frac{m_1}{n} \bigl(h(z + C'') - h(z + A'')\bigr) = \frac{480 m_1}{n} I \in \mathbb{Z} \, .\]
+Because \(\gcd(m_1, n) = 1\), this forces \(n \mid 480 I\), proving part 2.
+
+\emph{Step 2. Planar embedding in a central box, boxes tiled by cubes of side \(120\), and routing of \(\gamma_A\) and \(\gamma_C\) in \(Q_K\).} Set \(K_0(d) := 2000\) and \(c_5(d) := \frac{1}{4} \cdot 200^{-d}\). Reserve the outer routing collar \(Q_{K - 1} \setminus Q_{K - 10}\), the central box \(H_{\mathrm{ctr}} := [-120, 120]^2 \times [-60, 60]^{d - 2}\), and four axis-aligned rectangular boxes tiled by cubes of side \(s_0 = 120\):
+
+\begin{itemize}
+\tightlist
+\item
+  \(B_{\mathrm{NW}} := [-(K - 10), 0] \times [120, K - 10] \times [-60, K - 10]^{d - 2}\) for the \(\{A'', M_1\}\) copy of \(H_1\);
+\item
+  \(B_{\mathrm{SE}} := [0, K - 10] \times [-(K - 10), -120] \times [-60, K - 10]^{d - 2}\) for the \(\{M_2, C''\}\) copy of \(H_1\);
+\item
+  \(B_{\mathrm{SW}} := [-(K - 10), 0] \times [-(K - 10), -120] \times [-60, K - 10]^{d - 2}\) for the \(\{A'', M_2\}\) copy of \(H_2\);
+\item
+  \(B_{\mathrm{NE}} := [0, K - 10] \times [120, K - 10] \times [-60, K - 10]^{d - 2}\) for the \(\{M_1, C''\}\) copy of \(H_2\).
+\end{itemize}
+
+Each box contains at least \(\lfloor (K - 130) / 120 \rfloor^d \geq (K / 150)^d > 200^{-d} K^d\) cubes of side \(120\) for \(K \geq 2000\), and its corner cube adjacent to \(H_{\mathrm{ctr}}\) lies in the slice \(x_3, \dots, x_d \in [-60, 60]\) with entry face on \(|x_2| = 120\).
+
+Lengths are adjusted by combs. A vertical comb from \((x, y_0)\) to \((x, y_1)\) inside a rectangle \([x, x + w] \times [y_0, y_1]\) (or \([x - w, x] \times [y_0, y_1]\)) is a simple lattice path that moves monotonically in the second coordinate along the side through \(x\) and, at chosen heights, makes loops into the rectangle: \(w\) steps away from that side, one step in the second coordinate, and \(w\) steps back, consecutive loops being separated by at least one row. Each loop of width \(w\) adds \(2 w\) to the length. Adding such loops to a segment of a path inside a given rectangle is what we mean by comb detours, and a rung of a ladder realized by a comb is called a comb rung.
+
+We first give the explicit planar embedding inside the \(2\)D slice \(H_{\mathrm{ctr}} \cap \{x_3 = \dots = x_d = 0\} = [-120, 120]^2\). Place the four terminals in counter-clockwise cyclic order at
+\[A'' := (-40, 0) \, , \qquad M_2 := (0, -40) \, , \qquad C'' := (40, 0) \, , \qquad M_1 := (0, 40) \, ,\]
+all having even coordinate sum. All seven paths of this embedding lie in \([-120, 120]^2\) and meet only at the four terminals (each having degree \(4\)):
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Path of length \(R_5 = 480\) from \(M_2\) to \(M_1\):} a vertical comb of length \(240\) from \((0, -40)\) to \((0, 0)\) inside \([0, 10] \times [-40, 0]\) (height \(40\) gives \(13\) loops of width \(10\), maximal length \(40 + 260 = 300 > 240\)), concatenated with its \(180^\circ\) rotation \((x_1, x_2) \mapsto (-x_1, -x_2)\) from \((0, 0)\) to \((0, 40)\) inside \([-10, 0] \times [0, 40]\).
+\item
+  \emph{South-west \(H_2\) parallel rung (\(j = 0\), even length \(480 / \beta_0 \in \{96, 120, 160, 240, 480\}\), \(A''\) to \(M_2\)):} route \((-40, 0) \to (-36, 0)\), a vertical comb of length \((480 / \beta_0) - 40 \in [56, 440]\) from \((-36, 0)\) to \((-36, -40)\) inside \([-36, -12] \times [-40, 0]\) (maximal length \(40 + 12 \cdot 48 = 616 > 440\)), and \((-36, -40) \to (0, -40)\) (base length \(4 + 40 + 36 = 80 < 96\); disjoint from the \(M_2\)--\(M_1\) path in \([0, 10] \times [-40, 0]\)).
+\item
+  \emph{South-west \(H_2\) series rails (\(j = 1\), total length \(480 \beta_1 - 4 \in [476, 2396]\), \((A'', M_2)\) to entry ports \((-72, -120)\) and \((-48, -120)\) of \(B_{\mathrm{SW}}\)):} outer rail \((-40, 0) \to (-40, -42) \to (-72, -42) \to (-72, -120)\) with comb detours in \([-116, -72] \times [-119, -43]\) (base \(152\), maximal extra length \(25 \cdot 88 = 2200\)); inner rail \((0, -40) \to (0, -46) \to (-48, -46) \to (-48, -120)\) with comb detours in \([-48, -6] \times [-119, -47]\) (base \(128\), maximal extra length \(23 \cdot 84 = 1932\)). The base sum is \(280 < 476\) and total maximal extra length \(4132\) exceeds \(2396 - 280 = 2116\); both rails remain below \(y = -40\) and strictly disjoint from each other since \(-46 < -42\).
+\item
+  \emph{North-east \(H_2\) rung and series rails (\((C'', M_1)\) to entry ports \((72, 120)\) and \((48, 120)\) of \(B_{\mathrm{NE}}\)):} the \(180^\circ\) rotation of the south-west \(H_2\) rung and series rails (rung inside \([12, 36] \times [0, 40]\), disjoint from the \(M_2\)--\(M_1\) path in \([-10, 0] \times [0, 40]\)).
+\item
+  \emph{North-west \(H_1\) series rails (\(j = 0\), total length \(480 \beta_0 - 4 \in [476, 2396]\), \((A'', M_1)\) to entry ports \((-72, 120)\) and \((-48, 120)\) of \(B_{\mathrm{NW}}\)):} outer rail \((-40, 0) \to (-40, 36) \to (-72, 36) \to (-72, 120)\) with comb detours in \([-116, -72] \times [37, 119]\) (base \(152\), maximal extra length \(27 \cdot 88 = 2376\)); inner rail \((0, 40) \to (-48, 40) \to (-48, 120)\) with comb detours in \([-48, -12] \times [41, 119]\) (base \(128\), maximal extra length \(25 \cdot 72 = 1800\)). Base sum is \(280 < 476\), total maximal extra length is \(4176 > 2116\), the rails avoid each other since \(36 < 40\), and the inner rail avoids the \(M_2\)--\(M_1\) path since \(x_1 \leq -12\) for \(x_2 \geq 41\).
+\item
+  \emph{South-east \(H_1\) series rails (\((C'', M_2)\) to entry ports \((72, -120)\) and \((48, -120)\) of \(B_{\mathrm{SE}}\)):} the \(180^\circ\) rotation of the north-west \(H_1\) series rails.
+\end{itemize}
+
+Notice that the west port \((-41, 0)\) of \(A''\) and the east port \((41, 0)\) of \(C''\) remain free on the outer face of this planar embedding, and the entire horizontal corridor \(\{x_2 = \dots = x_d = 0 \text{ and } |x_1| \geq 40\}\) is disjoint from all seven paths and all four boxes.
+
+Inside each box \(B_{\mathrm{NW}}, B_{\mathrm{SE}}, B_{\mathrm{SW}}, B_{\mathrm{NE}}\), traverse a standard \(d\)-dimensional boustrophedon Hamiltonian path of cubes of side \(120\) starting at the corner cube meeting \(H_{\mathrm{ctr}}\). Every such cube \([0, 120]^d\) encodes one parallel step (\(\beta_{\mathrm{par}} \in \{1, \dots, 5\}\), rung length \(480 / \beta_{\mathrm{par}} \in \{96, 120, 160, 240, 480\}\)) followed by one series step (\(\beta_{\mathrm{ser}} \in \{1, \dots, 5\}\), total rail length \(480 \beta_{\mathrm{ser}} \in \{480, \dots, 2400\}\)). On every entry or exit face of such a cube, the two rail ports lie at symmetric coordinates \(48\) and \(72\) along one separation axis and at coordinate \(60\) along all remaining \(d - 2\) axes (all vertices have even coordinate sum), and all internal vertices stay inside \([2, 118]\) along every non-port face so the four boxes never intersect along \(x_1 = 0\):
+
+\begin{itemize}
+\tightlist
+\item
+  the two rails step inward by \(2\) units from the entry face to \(x = 2\) (these \(4\) edges are counted in the preceding series budget);
+\item
+  at \(x = 2\), a planar comb rung of exact even length \(480 / \beta_{\mathrm{par}} \leq 480\) connects \((2, 48)\) to \((2, 72)\) inside \([2, 42] \times [48, 72]\) (\(7\) loops of width at most \(34\), maximal length \(500 > 480\));
+\item
+  from \((2, 48)\) and \((2, 72)\) to the exit face, the two rails require total length \(480 \beta_{\mathrm{ser}} - 4\). In all three transitions along the boustrophedon path --- straight move (\(+e_i \to +e_i\)), orthogonal \(90^\circ\) turn (\(+e_i \to \pm e_j\) preserving the separation axis \(e_k\)), and in-plane \(90^\circ\) turn (\(+e_i \to \pm e_k\) rotating the separation axis to \(e_i\), with outer path \(70 + 72 = 142\) and inner path \(46 + 48 = 94\)) --- the straight Manhattan sum is identically \(236\), leaving an even surplus \(480 \beta_{\mathrm{ser}} - 240 \in [240, 2160]\). Comb detours of height at most \(44\) in \(y \in [2, 47]\) and \(y \in [73, 118]\) (disjoint from the rung box \(y \in [48, 72]\)) supply maximal extra length exceeding \(2800 > 2160\) while keeping every internal vertex degree at most \(3\);
+\item
+  at the final step \(j = r\), if step \(r\) is a parallel step, then terminate immediately after the comb rung of length \(480 / \beta_r\) at \(x = 2\); if step \(r\) is a series step, then close the two rails inside the final cube via \((2, 48) \to (2, 2) \to (46, 2) \to (46, 118) \to (2, 118) \to (2, 72)\) (base length \(296 < 480\)) with comb detours in \([46, 116] \times [2, 118]\) (maximal length exceeding \(3500 > 2400\)) to match \(480 \beta_r\). The closure has length \(480 \beta_r\), not \(480 \beta_r - 4\), because the edges by which the two rails enter the final cube are counted in step \(r - 2\).
+\end{itemize}
+
+Because \(X_K := \exp(c_5 K^d)\) satisfies \(r \leq (\log X_K) / (\log \varphi) - 1 \leq 2.1 c_5 K^d < 200^{-d} K^d\), each ladder fits in at most \((r + 1) / 2 < 200^{-d} K^d\) cubes of side \(120\) inside its box.
+
+Finally, we construct the vertex-disjoint exterior paths \(\gamma_A\) and \(\gamma_C\) inside the outer collar \(Q_{K - 1} \setminus Q_{K - 9}\) and horizontal corridor \(\{x_2 = \dots = x_d = 0 \text{ and } |x_1| \geq 40\}\) for any distinct \(A_K \in \partial_{\mathrm{face}} Q_K\) and \(C_K \in \partial_{\mathrm{mid}} Q_K\). The same routing applies when \(A_K\) and \(C_K\) lie on opposite faces of \(Q_K\). If \(A_K = (K, 0, \dots, 0)\), then reflect the embedding in \(H_{\mathrm{ctr}}\) and the boxes across \(x_1 = 0\) so the target terminal for \(A_K\) is \((40, 0, \dots, 0)\) and for \(C_K\) is \((-40, 0, \dots, 0)\); otherwise keep targets \(A'' = (-40, 0, \dots, 0)\) and \(C'' = (40, 0, \dots, 0)\). Write \(\sigma_A = -1, \sigma_C = +1\) (reversed in the reflected case). Let \(i_A\) and \(i_C\) be the unique extremal coordinates of \(A_K\) and \(C_K\) (with \(|(A_K)_{i_A}| = |(C_K)_{i_C}| = K\)). Route \(\gamma_A\) by stepping \(1\) unit inward along \(i_A\) to \(\partial Q_{K - 1}\), clamping every other coordinate \(j \neq i_A\) with \(|(A_K)_j| > K - 7\) to \(\operatorname{sgn}((A_K)_j)(K - 7)\) one coordinate at a time inside \(\partial Q_{K - 1}\), and then stepping \(6\) units straight inward along \(i_A\) to a point \(A_K^* \in \partial Q_{K - 7}\); this inward segment \(\gamma_A^{\mathrm{in}}\) intersects \(\partial Q_{K - 5}\) in a single vertex \(p_A \neq (\sigma_C(K - 5), 0, \dots, 0)\) and satisfies \(A_K^* \neq q_C := (\sigma_C(K - 7), 0, \dots, 0)\). Route \(\gamma_C^{\mathrm{in}}\) straight inward by \(5\) steps along \(i_C\) from \(C_K\) to \(C_K^* \in \partial Q_{K - 5}\). Because every non-extremal coordinate of \(C_K \in \partial_{\mathrm{mid}} Q_K\) has magnitude at most \(K - 10 < K - 7\), the segments \(\gamma_A^{\mathrm{in}}\) and \(\gamma_C^{\mathrm{in}}\) are strictly vertex-disjoint: if \(i_A \neq i_C\), then every vertex of \(\gamma_A^{\mathrm{in}} \setminus \{A_K\}\) has \(|x_{i_A}| \geq K - 7 > K - 10 \geq |(C_K)_{i_A}|\); if \(i_A = i_C\) on the same face, then \(A_K\) and \(C_K\) differ in some coordinate \(j \neq i_A\), which either stays constant at \((A_K)_j \neq (C_K)_j\) along \(\gamma_A^{\mathrm{in}}\) or remains in \([K - 7, K - 1]\) in magnitude while \(|(C_K)_j| \leq K - 10\). Next connect \(A_K^*\) to \((\sigma_A(K - 7), 0, \dots, 0)\) by a shortest path in the connected graph \(\partial Q_{K - 7} \setminus \{q_C\}\) and step straight along the \(x_1\)-axis to \((\sigma_A \cdot 40, 0, \dots, 0)\); connect \(C_K^*\) to \((\sigma_C(K - 5), 0, \dots, 0)\) by a shortest path in \(\partial Q_{K - 5} \setminus \{p_A\}\) and step straight along the \(x_1\)-axis (crossing \(\partial Q_{K - 7}\) only at \(q_C\)) to \((\sigma_C \cdot 40, 0, \dots, 0)\). The paths \(\gamma_A\) and \(\gamma_C\) are strictly vertex-disjoint simple paths in every dimension \(d \geq 2\) with lengths \(s_1, s_2 \leq 6 d K\) independent of \(n\), giving \(R_0 := s_1 + 480 + s_2 \in [480, 12 d K + 480]\). Setting \(P_0 := \gamma_A \cup \gamma_{\mathrm{ctr}} \cup \gamma_C\) for a fixed simple path \(\gamma_{\mathrm{ctr}}\) of length \(480\) connecting \(A''\) to \(C''\) inside \([-40, 40]^2 \times \{0\}^{d - 2}\) yields a simple path of exact length \(R_0\). Closing all remaining edges of \(E_{\mathrm{int}}(Q_K) \setminus E(W_n)\) completes \(W_n\) and proves part 1. \(\square\)
+
+\subsection*{Double-exponential modulus and transfer of divisibility by an exponential martingale in finite volume}
+
+We next extract a double-exponential product of primes from \(\mathcal{D}_5 \cap [1, X_K]\) and transfer divisibility to \(\mathcal{S}_K(\omega)\).
+
+\textbf{Theorem 3.A} (Elementary divisibility). Let \(k\ge 3\) be an integer and let \(2\le N\le 2^{\lfloor(k-2)/2\rfloor}\) be any integer. There is an integer \(n\), divisible by \(N\), with \(n\le 6^{2k}\), which is the reduced denominator of a rational number in \((0,1)\) with a finite continued fraction all of whose partial quotients belong to \(\{1,2,3,4,5\}\).
+
+The useful point is that we need a \emph{multiple} of each modulus, not a prescribed denominator. Pigeonholing two bounded-quotient fractions modulo the modulus produces a nonzero cross-determinant. The following identity makes the cross-determinant itself a bounded-quotient denominator.
+
+In Theorem 3.A, Lemma 3.B and their proofs, \(K(\cdot)\) denotes the continuant of a list of integers; it is unrelated to the side length \(K\). For a finite list \(w=(w_1,\ldots,w_t)\) of positive integers let \(K(w)\) be its continuant, with \(K(\varnothing)=1\). Write \(w^{-}\) for deletion of the last entry and \(w_+\) for deletion of the first. For nonempty lists,
+
+\[[0;w]=\frac{K(w_+)}{K(w)},\qquad K(\operatorname{rev}w)=K(w).\]
+
+These identities follow by multiplying
+
+\[T(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix}.\]
+
+The determinant of a product is \(\pm1\), so the displayed fraction is in lowest terms. The upper-left entry of a product of these matrices is the continuant. We will also use a zero entry temporarily: for nonempty lists \(U,V\),
+
+\[K(U,0,V)=K(U)K(V_+)+K(U^-)K(V).\]
+
+Indeed the upper-left entry of \(T(U)T(0)T(V)\) is the right-hand side. Finally
+
+\[T(a)T(0)T(b)=T(a+b).\]
+
+Thus the single zero in a concatenation can be removed by merging its two adjacent entries.
+
+\textbf{Lemma 3.B} (Cross-determinant). Suppose \(a,b\) are different lists of the same length \(k\), all entries in \(\{1,2\}\), both ending in \(2\). Write their reduced fractions as \([0;a]=P/Q\), \([0;b]=R/S\). Then \(|PS-QR|\) is a continuant of a nonempty list of length at most \(2k\) with entries in \(\{1,2,3,4,5\}\).
+
+\emph{Proof.} Delete their maximal common prefix. The absolute cross-determinant is unchanged: prepending an entry \(c\) acts on each reduced numerator-denominator column by the same integral matrix
+
+\[\begin{pmatrix}0&1\\1&c\end{pmatrix}\]
+
+of determinant \(-1\). Since both lists end in \(2\) and have equal length, the residual lists have equal length \(j\ge2\). Interchanging the lists if needed, their first entries are \(1\) and \(2\), so they have the form \((1,A)\), \((2,B)\) with \(A,B\) nonempty lists ending in \(2\).
+
+Put
+
+\[p=K(A),\quad p'=K(A_+),\qquad r=K(B),\quad r'=K(B_+).\]
+
+The two reduced fractions are \(p/(p+p')\) and \(r/(2r+r')\). In particular
+
+\[D=p(2r+r')-r(p+p')=(p-p')r+pr'>0,\]
+
+because \(0<p'<p\) and \(0<r'<r\).
+
+Let \(C\) be a list representing \(1-[0;A]\). Write \(A=(c,A')\). If \(c=2\), take \(C=(1,1,A')\); this follows from \(1-1/(2+x)=1/(1+1/(1+x))\). If \(c=1\), write \(A=(1,e,A'')\), which is possible since \(A\) ends in \(2\). Take \(C=(e+1,A'')\), using \(1-1/(1+1/(e+x))=1/(e+1+x)\). In both cases \(C\) is nonempty, has length at most \(|A|+1\), and its entries are in \(\{1,2,3\}\). Since \(1-[0;A]=(p-p')/p\) is reduced, \(K(C)=p\) and \(K(C_+)=p-p'\).
+
+Set \(U=\operatorname{rev}C\). Then \(K(U)=p\), \(K(U^-)=p-p'\), and
+
+\[K(U,0,B)=pr'+(p-p')r=D.\]
+
+Remove the zero by adding the final entry of \(U\) to the first of \(B\). The merged entry is at most \(3+2=5\), and all other entries are at most \(3\) or \(2\). The resulting list is nonempty and has length \(|U|+|B|-1\le (j-1)+1+(j-1)-1=2j-2\le2k\). This proves the lemma. \(\square\)
+
+Now take all \(2^{k-1}\) lists of length \(k\) in \(\{1,2\}\) ending in \(2\). They give distinct rationals: the usual Euclidean algorithm retrieves each entry uniquely since every nonfinal tail is strictly between zero and one, and the last entry is \(2\). Reduce their numerator-denominator pairs modulo \(N\). There are at most \(N^2\le2^{k-2}<2^{k-1}\) pairs. Two distinct fractions therefore have the same residual pair, hence their nonzero integer cross-determinant is divisible by \(N\). The lemma makes its absolute value a continuant \(n\) of positive digits at most \(5\) and length at most \(2k\). The usual recurrence \(q_i=a_iq_{i-1}+q_{i-2}\le 6q_{i-1}\) (with \(q_0=1,q_{-1}=0\)) shows \(n\le6^{2k}\). Since \(n\ge N\ge2\), the resulting fraction is strictly between zero and one, and is reduced by the determinant identity. This proves the theorem. \(\square\)
+
+The result applies to arbitrary composite moduli as well.
+
+\textbf{Lemma 3.2} (Double-Exponential Prime Product from Bounded Partial Quotients). \emph{Let \(c_5(d) > 0\) be as in Lemma 3.1 and \(X_K := \exp(c_5(d) K^d)\), and put
+\[k=\left\lfloor\frac{c_5(d)K^d}{4\log6}\right\rfloor,\qquad Y_K=2^{\lfloor(k-2)/2\rfloor}.\]
+Let \(B_K := \max(1000, 12 d K + 480)\), let \(\mathcal{P}_K\) be the set of all primes \(q\) with \(B_K < q \leq Y_K\), let \(M_K := \prod_{q \in \mathcal{P}_K} q\) and \(c_*(d) := c_5(d) \log 2 / (16 \log 6)\). Then there exists \(K_0'(d) < \infty\) such that for every \(K \geq K_0'(d)\), every \(q \in \mathcal{P}_K\) satisfies \(q > 12 d K + 480\) and divides some \(n \in \mathcal{D}_5 \cap [1000, X_K]\), and}
+\[\log M_K \geq \tfrac14 Y_K \geq \exp\bigl(c_* K^d\bigr) \, .\]
+
+\emph{Proof.}
+For sufficiently large \(K\), the definitions above make sense with \(k \geq 3\). For each such prime Theorem 3.A gives \(n\in\mathcal D_5\) with \(q\mid n\) and
+
+\[1000<n,\qquad n\le6^{2k}\le\exp(c_5(d)K^d/2)\le X_K.\]
+
+Consequently the bridge in Lemma 3.1 is available and \(q>R_0\), exactly as required in Proposition 3.1.
+
+Here is a proof of the requisite lower bound on their product without any prime distribution theorem. For integer \(Y\ge4\) let \(j=\lfloor Y/2\rfloor\), and \(L_Y=\operatorname{lcm}(1,\ldots,Y)\). Each prime valuation of \(\binom{2j}{j}\) is
+
+\[\sum_{a\ge1}\left(\left\lfloor\frac{2j}{q^a}\right\rfloor-2\left\lfloor\frac{j}{q^a}\right\rfloor\right).\]
+
+Each term is either zero or one, and is zero whenever \(q^a>2j\). Thus \(\binom{2j}{j}\mid L_Y\), as the exponent of \(q\) in \(L_Y\) is \(\lfloor\log_q Y\rfloor\). The central coefficient is the largest in the binomial expansion, so
+
+\[\log L_Y\ge 2j\log2-\log(2j+1).\]
+
+Only primes \(q\le\sqrt Y\) contribute any exponent beyond the first in \(L_Y\), and each such excess contributes at most \(\log Y\). It follows that
+
+\[\sum_{q\le Y:\ q\text{ prime}}\log q\ge(Y-1)\log2-\log(Y+1)-\sqrt Y\log Y.\]
+
+Removing primes at most \(B_K\) costs at most \(B_K\log B_K\). Since
+
+\[\log Y_K=\frac{c_5(d)\log2}{8\log6}K^d+O(1),\]
+
+there is \(K_0'(d)\) such that for every \(K\ge K_0'(d)\), the product
+
+\[M_K:=\prod_{q\in\mathcal P_K}q\]
+
+obeys
+
+\[\log M_K\ge \tfrac14 Y_K\ge \exp(c_*K^d),\qquad c_*:=\frac{c_5(d)\log 2}{16\log6}>0.\]
+
+This gives \(M_K\ge\exp(\exp(c_*K^d))\). \(\square\)
+
+\textbf{Proposition 3.1} (Divisibility of Edge Differences by \(M_K\) on \(\mathcal{S}_K(\omega)\)). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\). For every \(K \geq \max(K_0(d), K_0'(d))\), let \(M_K \geq \exp(\exp(c_* K^d))\) be the integer from Lemma 3.2. Then \(\mathbb{P}_p\)-almost surely, simultaneously for every \(z \in \mathcal{S}_K(\omega)\), there exists a finite radius \(R_*(z, K, \omega) < \infty\) such that every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) with \(R \geq |z|_\infty + R_*(z, K, \omega)\) (and every global \(h \in \operatorname{Harm}(\mathcal{C}_\infty(\omega); \mathbb{Z})\)) satisfies \(M_K \mid D_{z + e_*} h\).}
+
+\emph{Proof.}
+Fix \(K \geq \max(K_0(d), K_0'(d))\), fix one bond configuration \(\eta \in E_1(Q_K)\), fix one prime \(q \in \mathcal{P}_K\), and choose an integer \(n \in \mathcal{D}_5 \cap [1000, X_K]\) with \(q \mid n\) (automatic since \(n \geq q > 1000\)) and its bridge configuration \(W_n\) from Lemma 3.1. Because \(q > R_0 \geq 480\) is prime, Lemma 3.1 part 2 implies that on every box \(Q_R \supset z + Q_K\) with \(\omega|_{E_{\mathrm{int}}(z + Q_K)} = W_n\) and \(z + A_K, z + C_K \in \mathcal{C}_\infty(\omega)\), every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) obeys \(q \mid (h(z + C_K) - h(z + A_K))\).
+
+Let \(\Gamma_K := (2 K + 1) \mathbb{Z}^d\), so the cubes \(z + Q_K\) for \(z \in \Gamma_K\) are pairwise vertex-disjoint and their interior edge sets \(E_{\mathrm{int}}(z + Q_K)\) are pairwise disjoint. Set \(\mathcal{I}(\omega) := \{z \in \Gamma_K : \omega|_{E_{\mathrm{int}}(z + Q_K)} \in \{\eta, W_n\}\}\) and \(\theta := \mathbb{P}_p(W_n) / (\mathbb{P}_p(\eta) + \mathbb{P}_p(W_n)) \in (0, 1)\), and define the Borel \(\Gamma_K\)-stationary set
+\[\begin{aligned}
+&\mathcal{U}(\omega) := \bigcap_{m = K + 1}^\infty \Big\{z \in \mathcal{I}(\omega) : z + A_K, \, z + C_K \in \mathcal{C}_\infty(\omega) \\
+&\qquad \text{ and } \exists h \in \operatorname{Harm}\big(Q_m(z; \omega); \mathbb{Z}\big) \text{ with } q \nmid \big(h(z + C_K) - h(z + A_K)\big)\Big\} \, .
+\end{aligned}\]
+Notice that if \(z \in \mathcal{U}(\omega)\) and \(z + A_K, z + C_K \in \mathcal{C}_\infty(\omega)\), then \(\omega|_{E_{\mathrm{int}}(z + Q_K)} = \eta\), because \(W_n\) already forces \(q \mid (h(z + C_K) - h(z + A_K))\) on \(Q_{K + 1}(z; \omega)\).
+
+Fix \(R > 4 K + 4\) and set \(\mathcal{I}_R := \mathcal{I}(\omega) \cap Q_{R - 2 K - 2}\). Fix a deterministic subset \(J \subseteq \Gamma_K \cap Q_{R - 2 K - 2}\) and let \(\mathcal{F}_J := \sigma(\omega|_{E(\mathbb{Z}^d) \setminus \bigcup_{z \in J} E_{\mathrm{int}}(z + Q_K)})\). Because \(\{\mathcal{I}_R = J\}\) splits as an \(\mathcal{F}_J\)-measurable condition on \((\Gamma_K \cap Q_{R - 2 K - 2}) \setminus J\) intersected with the independent event \(\{\omega|_{E_{\mathrm{int}}(z + Q_K)} \in \{\eta, W_n\} \text{ for all } z \in J\}\), conditional on \(\{\mathcal{I}_R = J\}\) and \(\mathcal{F}_J\) the indicators \(\xi_z := \mathbf{1}_{\{\omega|_{E_{\mathrm{int}}(z + Q_K)} = W_n\}}\) for \(z \in J\) are i.i.d.~Bernoulli(\(\theta\)).
+
+Removing \(E_{\mathrm{int}}(z + Q_K)\) for each \(z \in J\) and adding a parallel edge \(\{z + A_K, z + C_K\}\) of positive rational conductance \(R_0^{-1}\) (which adds to \(\omega(\{z + A_K, z + C_K\})\) if \(A_K\) and \(C_K\) are adjacent on \(\partial Q_K\)) produces an \(\mathcal{F}_J\)-measurable weighted graph \(G_{\mathrm{red}}(Q_R)\) on \(V_{\mathrm{out}}(Q_R) := Q_R \setminus \bigcup_{z \in J} (z + Q_K^\circ)\). Restrict to the union \(C_{\mathrm{bdry}}^{\mathrm{red}}\) of connected components of \(G_{\mathrm{red}}(Q_R)\) meeting \(\partial Q_R\). Because every component of \(C_{\mathrm{bdry}}^{\mathrm{red}}\) meets \(\partial Q_R\) and all conductances of \(G_{\mathrm{red}}(Q_R)\) are strictly positive, the Laplacian \(L^{\mathrm{red}}\) of \(G_{\mathrm{red}}(Q_R)\), restricted to interior vertices, is strictly positive definite and hence invertible over \(\mathbb{Q}\). Consequently, the restriction \(u \mapsto u|_{\partial Q_R}\) embeds \(\mathcal{H}_R^{\mathrm{red}} := \{u \in \mathbb{Z}^{C_{\mathrm{bdry}}^{\mathrm{red}}} : L^{\mathrm{red}} u = 0 \text{ on } C_{\mathrm{bdry}}^{\mathrm{red}} \setminus \partial Q_R\}\) injectively into \(\mathbb{Z}^{\partial Q_R}\), so \(\mathcal{H}_R^{\mathrm{red}}\) is free abelian of rank at most \(|\partial Q_R|\), and the finite \(\mathbb{F}_q\)-vector space \(V_0 := \mathcal{H}_R^{\mathrm{red}} / q \mathcal{H}_R^{\mathrm{red}}\) satisfies \(\dim_{\mathbb{F}_q} V_0 \leq |\partial Q_R|\).
+
+Because the configurations \(\eta\) and \(W_n\) give \(Q_K\) the same Dirichlet-to-Neumann map on \(\partial Q_K\) (Lemma 3.1 part 1), on \(\{\mathcal{I}_R = J\}\) every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) restricts on \(C_{\mathrm{bdry}}^{\mathrm{red}} \cap \mathcal{C}_\infty(\omega)\) (extended by \(0\) on components disjoint from \(\mathcal{C}_\infty(\omega)\)) to an element of \(\mathcal{H}_R^{\mathrm{red}}\) whose mod-\(q\) class lies in \(V(\xi) := \{u \in V_0 : u(z + C_K) = u(z + A_K) \text{ for all } z \in J^* \text{ with } \xi_z = 1\}\), where \(J^* := \{z \in J : z + A_K, z + C_K \in C_{\mathrm{bdry}}^{\mathrm{red}}\}\). Enumerate \(J^* = \{z_1, \dots, z_N\}\) deterministically from \(\mathcal{F}_J\), set \(\mathcal{G}_t := \mathcal{F}_J \vee \sigma(\xi_{z_1}, \dots, \xi_{z_t})\), define \(V_t := \{u \in V_{t - 1} : \xi_{z_t}(u(z_t + C_K) - u(z_t + A_K)) = 0\}\), and set \(A_t := \mathbf{1}_{\{\exists u \in V_{t - 1} : u(z_t + C_K) \neq u(z_t + A_K)\}}\). Then \(A_t\) is \(\mathcal{G}_{t - 1}\)-measurable, \(\xi_{z_t}\) is independent of \(\mathcal{G}_{t - 1}\) with mean \(\theta\), and each \(t\) with \(A_t \xi_{z_t} = 1\) lowers \(\dim_{\mathbb{F}_q} V_t\) by \(1\), whence \(\sum_{t = 1}^N A_t \xi_{z_t} \leq |\partial Q_R|\) deterministically. Setting \(\lambda := \log 2\), the positive process
+\[Z_t := \exp\Bigl(\sum_{s = 1}^t A_s \bigl(-\lambda \xi_{z_s} - \log(1 - \theta + \theta e^{-\lambda})\bigr)\Bigr)\]
+is a \(\mathcal{G}_t\)-martingale on \(\{\mathcal{I}_R = J\}\) with \(\mathbb{E}_p[Z_N \mid \mathcal{I}_R = J, \, \mathcal{F}_J] = 1\). Because \(-\log(1 - \theta / 2) \geq \theta / 2\) and \(\sum_{s = 1}^N A_s \xi_{z_s} \leq |\partial Q_R|\), on the event \(\{\sum_{t = 1}^N A_t \geq \lceil 2 |\partial Q_R| / \theta \rceil\}\) we have \(Z_N \geq \exp((1 - \log 2) |\partial Q_R|) \geq \exp(|\partial Q_R| / 4)\), so Markov's inequality yields
+\[\mathbb{P}_p\Bigl(\sum_{t = 1}^N A_t \geq \Bigl\lceil \frac{2 |\partial Q_R|}{\theta} \Bigr\rceil \mathrel{\Big|} \mathcal{I}_R = J, \, \mathcal{F}_J\Bigr) \leq \exp\Bigl(-\frac{|\partial Q_R|}{4}\Bigr) \, .\]
+Whenever \(A_t = 0\), every \(u \in V(\xi) \subseteq V_{t - 1}\) already obeys \(u(z_t + C_K) = u(z_t + A_K)\). On the other hand, every \(z \in \mathcal{U}(\omega) \cap Q_{R - 2 K - 2}\) with \(z + A_K, z + C_K \in \mathcal{C}_\infty(\omega)\) automatically satisfies \(z \in J^*\) (since \(\mathcal{C}_\infty(\omega)\) reaches \(\partial Q_R\)) and admits a witness \(h \in \operatorname{Harm}(Q_{2 R}(z; \omega); \mathbb{Z})\) restricting to \(\operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) with \(q \nmid (h(z + C_K) - h(z + A_K))\), forcing \(A_t = 1\). Averaging over \(\mathcal{F}_J\), summing over all subsets \(J \subseteq \Gamma_K \cap Q_{R - 2 K - 2}\), and using \(\Gamma_K\)-stationarity gives
+\[|\Gamma_K \cap Q_{R - 2 K - 2}| \, \mathbb{P}_p\bigl(0 \in \mathcal{U}(\omega) \text{ and } A_K, C_K \in \mathcal{C}_\infty(\omega)\bigr) \leq \frac{2 |\partial Q_R|}{\theta} + 1 + |Q_R| \exp\Bigl(-\frac{|\partial Q_R|}{4}\Bigr) \, .\]
+Dividing by \(|\Gamma_K \cap Q_{R - 2 K - 2}| = \Theta(R^d)\) and letting \(R \to \infty\) proves \(\mathbb{P}_p(0 \in \mathcal{U}(\omega) \text{ and } A_K, C_K \in \mathcal{C}_\infty(\omega)) = 0\). Taking the finite union over all \((2 K + 1)^d\) cosets of \(\Gamma_K\), all \(\eta \in E_1(Q_K)\), and all \(q \in \mathcal{P}_K\), and the countable union over \(z \in \mathbb{Z}^d\), yields for every \(z \in \mathcal{S}_K(\omega)\) a finite radius \(R_*(z, K, \omega) < \infty\) such that every \(h \in \operatorname{Harm}(Q_R(\omega); \mathbb{Z})\) (\(R \geq |z|_\infty + R_*(z, K, \omega)\)) satisfies \(q \mid (h(z + C_K) - h(z + A_K)) = R_0 D_{z + e_*} h\) for all \(q \in \mathcal{P}_K\). Because \(q > R_0\) is prime for every \(q \in \mathcal{P}_K\), this forces \(M_K \mid D_{z + e_*} h\). \(\square\)
+
+\section{Positive Density of the Set $\mathcal{S}_K(\omega)$}
+
+In this section we prove Proposition 4.1. Deleting the interior edges of \(Q_K\) makes the interior of \(Q_K\) insulating, which amplifies the oscillation of the corrected plane on \(\partial_{\mathrm{face}} Q_K\). A finite summation-by-parts identity establishes this amplification deterministically in terms of the Dirichlet energy inside \(Q_K\), after which an annulus well-connectedness argument, pigeonholing, and the Sherman--Morrison identity produce the required density bound.
+
+For a percolation configuration \(\omega\), set \(\omega_{\mathrm{out}} := \omega \setminus E_{\mathrm{int}}(Q_K)\) (closing every edge in \(E_{\mathrm{int}}(Q_K)\) and leaving all other edges untouched). By finite energy of \(\mathbb{P}_p\) (Bou-Rabee, Cooperman, and Dario (2025, Lemma 2.1)), almost surely \(\omega_{\mathrm{out}}\) has a unique infinite cluster \(G_1 := \mathcal{C}_\infty(\omega_{\mathrm{out}}) \subseteq G_0 := \mathcal{C}_\infty(\omega)\) with finite complement \(S := V(G_0) \setminus V(G_1)\), admits a unique (up to additive constant) corrected plane \(\Phi_1^{\mathrm{out}}\) with \(\Phi_1^{\mathrm{out}}(x) = x_1 + o(|x|)\), and satisfies the Green's function homogenization and mixed-derivative bounds of Bou-Rabee, Cooperman, and Dario (2025, Propositions 2.6 and 2.8).
+
+\textbf{Lemma 4.1} (Oscillation Lower Bound for \(\Phi_1^{\mathrm{out}}\)). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\). Then \(\mathbb{P}_p\)-almost surely, for every \(K \geq 2\),}
+\[2 d (2 K - 1)^{d - 1} \Bigl(\operatorname{osc}_{\partial_{\mathrm{face}} Q_K \cap V(G_1)} \Phi_1^{\mathrm{out}}\Bigr)^2 \geq \sum_{e \in E(Q_{K - 1} \cap G_0)} |D_e \Phi_1^\omega|^2 \, .\]
+
+\emph{Proof.}
+Every vertex of \(Q_K^\circ\) is isolated in \(\omega_{\mathrm{out}}\), so \(Q_K^\circ \cap V(G_1) = \emptyset\) and no edge of \(E_{\mathrm{int}}(Q_K)\) has both endpoints in \(V(G_1)\). Set \(E_{\mathrm{del}} := E(G_0) \setminus E(G_1)\), which consists of all open edges of \(G_0\) having at least one endpoint in \(S\). Every edge in \(E_{\mathrm{del}}\) connecting a vertex \(x \in V(G_1)\) to a vertex \(y \in S\) must belong to \(\partial_{\mathrm{in}} Q_K\) (otherwise \(\{x, y\} \in E(\omega_{\mathrm{out}})\), which would force \(y \in V(G_1)\)). For each \(x \in V(G_1)\), define \(f(x) := (L_{G_1}(\Phi_1^\omega|_{V(G_1)}))(x)\). Since \(L_{G_0} \Phi_1^\omega = 0\) on \(G_0\), we have
+\[f(x) = -\sum_{y \in S, \, y \sim_{G_0} x} \bigl(\Phi_1^\omega(x) - \Phi_1^\omega(y)\bigr) \, ,\]
+so \(\operatorname{supp}(f) \subseteq \partial_{\mathrm{face}} Q_K \cap V(G_1)\) is finite. Summing \((L_{G_0} \Phi_1^\omega)(y) = 0\) over the finite set \(S\) cancels all edges internal to \(S\) and gives \(\sum_{x \in V(G_1)} f(x) = \sum_{y \in S} (L_{G_0} \Phi_1^\omega)(y) = 0\).
+
+Fix one vertex \(x_0 \in \partial_{\mathrm{face}} Q_K \cap V(G_1)\) (if this set is empty, then \(E(Q_{K - 1} \cap G_0) = \emptyset\) and the inequality is trivial). Let \(G_{G_1, R}\) be the Dirichlet Green's function on \(Q_R \cap G_1\) and define the potential
+\[\psi(z) := \lim_{R \to \infty} \sum_{x \in \operatorname{supp}(f)} \bigl(-f(x)\bigr) \bigl(G_{G_1, R}(z, x) - G_{G_1, R}(z, x_0)\bigr) \, .\]
+Writing each difference \(G_{G_1, R}(x, z) - G_{G_1, R}(x_0, z)\) as a telescoping sum along a fixed finite path in \(G_1\) from \(x_0\) to \(x\) and passing \(R \to \infty\) expresses \(\psi(z)\) as a finite linear combination of single-edge gradients of \(G_{G_1}(\cdot, z)\) in all dimensions \(d \geq 2\) (using the recurrent potential kernel normalized at \(z\) in \(d = 2\)). By Bou-Rabee, Cooperman, and Dario (2025, Propositions 2.6 and 2.8) and the Borel--Cantelli lemma on the stretched-exponential minimal scale \(\mathcal{M}_{\nabla-\mathrm{Homog}, 1 / 8}(z)\), we have \(L_{G_1} \psi = -f\), \(|\psi(z)| = O(|z|^{1 - d})\), and \(|D_e \psi| = O(|z|^{-(d - 1 / 4)})\) as \(|z| \to \infty\) almost surely. Testing \(L_{G_1} \psi = -f\) against \(\zeta_R \psi\), where \(\zeta_R : \mathbb{Z}^d \to [0, 1]\) equals \(1\) on \(Q_R\) and \(0\) outside \(Q_{2 R}\) with \(|D_e \zeta_R| \leq 1 / R\), and letting \(R \to \infty\) (the annulus boundary term is \(O(R^{d - 1} R^{1 - d} R^{-(d - 1 / 4)}) \to 0\) for every \(d \geq 2\)) yields the energy identity
+\[\sum_{e \in E(G_1)} |D_e \psi|^2 = -\sum_{x \in V(G_1)} f(x) \, \psi(x) \, .\]
+Moreover, \(\Phi_1^\omega|_{V(G_1)} + \psi\) is harmonic on \(G_1\) and equals \(x_1 + o(|x|)\), so by uniqueness of corrected planes on \(G_1\), \(\psi = \Phi_1^{\mathrm{out}} - \Phi_1^\omega|_{V(G_1)} + c\) for a constant \(c \in \mathbb{R}\). Because \(\sum_{x \in V(G_1)} f(x) = 0\), the constant \(c\) drops out of \(-\sum f(x) \psi(x)\).
+
+Extend \(\Phi_1^{\mathrm{out}}\) to \(v : V(G_0) \to \mathbb{R}\) by setting \(v(x) := \Phi_1^{\mathrm{out}}(x)\) for \(x \in V(G_1)\) and \(v(x) := \Phi_1^{\mathrm{out}}(x_0)\) for \(x \in S\). Performing finite summation by parts on the finite edge set \(E_{\mathrm{del}}\) (using \((L_{G_0} \Phi_1^\omega)(y) = 0\) for all \(y \in S\)) gives
+\[\sum_{e \in E_{\mathrm{del}}} (D_e \Phi_1^\omega)(D_e v - D_e \Phi_1^\omega) = \sum_{x \in V(G_1)} \bigl(-f(x)\bigr) \bigl(\Phi_1^{\mathrm{out}}(x) - \Phi_1^\omega(x)\bigr) = \sum_{e \in E(G_1)} |D_e \psi|^2 \geq 0 \, .\]
+Hence \(\sum_{e \in E_{\mathrm{del}}} |D_e \Phi_1^\omega|^2 \leq \sum_{e \in E_{\mathrm{del}}} (D_e \Phi_1^\omega)(D_e v)\). Applying Cauchy--Schwarz and squaring yields
+\[\sum_{e \in E(Q_{K - 1} \cap G_0)} |D_e \Phi_1^\omega|^2 \leq \sum_{e \in E_{\mathrm{del}}} |D_e \Phi_1^\omega|^2 \leq \sum_{e \in E_{\mathrm{del}}} |D_e v|^2 \, .\]
+Since \(v\) is constant on \(S\), the only edges of \(E_{\mathrm{del}}\) on which \(D_e v \neq 0\) are the at most \(|\partial_{\mathrm{in}} Q_K| = 2 d (2 K - 1)^{d - 1}\) edges connecting \(\partial_{\mathrm{face}} Q_K \cap V(G_1)\) to \(S\), on each of which \(|D_e v| \leq \operatorname{osc}_{\partial_{\mathrm{face}} Q_K \cap V(G_1)} \Phi_1^{\mathrm{out}}\). This proves the lemma. \(\square\)
+
+\textbf{Proposition 4.1} (Deterministic Boundary Vertices and a Lower Bound on the Density of \(\mathcal{S}_K(\omega)\)). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\). There exist constants \(c_0(d, p) > 0\), \(C_2(d, p) < \infty\), and \(K_1(d, p) < \infty\) such that for every integer \(K \geq K_1(d, p)\), there exists a deterministic pair of distinct vertices \(A_K \in \partial_{\mathrm{face}} Q_K\) and \(C_K \in \partial_{\mathrm{mid}} Q_K\) for which the resulting set \(\mathcal{S}_K(\omega)\) from Lemma 3.1 satisfies}
+\[\delta_K^{\mathrm{good}} := \mathbb{P}_p\Bigl(0 \in \mathcal{S}_K(\omega) \text{ and } \bigl|D_{e_*} \Phi_1^\omega\bigr| \geq c_0 K^{-d}\Bigr) \geq \exp\bigl(-C_2 K^{d - 1}\bigr) \, .\]
+
+\emph{Proof.}
+By the spatial ergodic theorem applied to the bounded stationary field \(\min(1, |D_e \Phi_1^\omega|^2) \mathbf{1}_{e \in E(G_0)}\), \(|Q_{K - 1}|^{-1} \sum_{e \in E(Q_{K - 1} \cap G_0)} |D_e \Phi_1^\omega|^2\) has an almost sure lower limit \(\bar{a}_1(d, p) > 0\) as \(K \to \infty\) (strictly positive because \(\Phi_1^\omega\) is almost surely nonconstant). By Lemma 4.1, there exists \(c_{\mathrm{osc}}(d, p) > 0\) such that \(\operatorname{osc}_{\partial_{\mathrm{face}} Q_K \cap V(G_1)} \Phi_1^{\mathrm{out}} \geq c_{\mathrm{osc}} \sqrt{K}\) with probability \(1 - o_K(1)\) as \(K \to \infty\).
+
+Next, let \(s_K := \lfloor K / 4 \rfloor\), and invoke the well-connectedness estimate of Pisztora (1996, Theorem 3.2) and Penrose and Pisztora (1996, Theorem 5) as stated in Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.3): for all large \(K\), with probability at least \(1 - C \exp(-c K^s)\) the cube \(Q_{4 K}\) is well-connected, meaning that every subcube \(C\) of side length \(s_K\) intersecting \(Q_{4 K}\) is crossing and every open path of length at least \(s_K / 100\) inside \(C\) connects within \(C\) to its largest cluster \(\mathscr{C}_*(C)\). Cover the annulus \(Q_{3 K} \setminus Q_{2 K}\) by a finite family of overlapping \(s_K\)-cubes strictly contained in \(Q_{4 K} \setminus Q_K\) (each overlapping its neighbors in a slab of thickness at least \(s_K / 2\)), and adjoin a chain of overlapping \(s_K\)-cubes inside \([K, 3 K] \times [-\lfloor s_K / 2 \rfloor, \lfloor s_K / 2 \rfloor]^{d - 1} \subset Q_{4 K} \setminus Q_K^\circ\) ending at the cube \(C_{\mathrm{mid}} := [K, K + s_K] \times [-\lfloor s_K / 2 \rfloor, \lfloor s_K / 2 \rfloor]^{d - 1}\) flush against \(\{x_1 = K\}\). Because every cube in this cover avoids \(Q_K^\circ\), its edges are untouched in \(\omega_{\mathrm{out}}\). On the well-connectedness event, the overlap paths of length at least \(s_K / 2 > s_K / 100\) merge all clusters \(\mathscr{C}_*(C)\) in this cover into a single connected component \(\mathcal{K}_{\mathrm{ann}} \subset Q_{4 K} \setminus Q_K^\circ\) of \(\omega_{\mathrm{out}}\), and \(\mathscr{C}_*(C_{\mathrm{mid}}) \subseteq \mathcal{K}_{\mathrm{ann}}\) meets the face \(C_{\mathrm{mid}} \cap \{x_1 = K\} \subseteq \partial_{\mathrm{mid}} Q_K\). Moreover, every infinite simple open path \(\gamma_x\) in \(\omega_{\mathrm{out}}\) starting at a vertex \(x \in \partial_{\mathrm{face}} Q_K \cap V(G_1)\) must cross \(Q_{3 K} \setminus Q_{2 K}\) before first reaching \(\partial Q_{3 K}\), hence traverses some annulus cover cube \(C\) for length at least \(s_K / 2 > s_K / 100\) and hits \(\mathcal{K}_{\mathrm{ann}}\) inside \(Q_{3 K} \setminus Q_K^\circ \subset Q_{4 K} \setminus Q_K^\circ\).
+
+On the intersection of the oscillation event and the well-connectedness event (probability \(1 - o_K(1) \geq 1 / 2\) for all large \(K\)), the set \(\partial_{\mathrm{face}} Q_K \cap V(G_1)\) is nonempty, so connecting one of its vertices to \(\mathcal{K}_{\mathrm{ann}}\) forces \(\mathcal{K}_{\mathrm{ann}} \subseteq G_1\). Consequently, \(\partial_{\mathrm{mid}} Q_K \cap V(G_1) \supseteq \mathscr{C}_*(C_{\mathrm{mid}}) \cap \{x_1 = K\}\) is nonempty, and every pair \((A, C)\) in \(\partial_{\mathrm{face}} Q_K \cap V(G_1)\) is joined in \((Q_{4 K} \setminus Q_K^\circ, \omega_{\mathrm{out}})\) by a simple open path of length at most \(|Q_{4 K}| = (8 K + 1)^d\), giving \(R_{\mathrm{eff}}^{\omega_{\mathrm{out}}}(A, C) \leq (8 K + 1)^d\).
+
+Pick \(x_+, x_- \in \partial_{\mathrm{face}} Q_K \cap V(G_1)\) attaining \(\operatorname{osc}_{\partial_{\mathrm{face}} Q_K \cap V(G_1)} \Phi_1^{\mathrm{out}} \geq c_{\mathrm{osc}} \sqrt{K}\) and pick one vertex \(y \in \partial_{\mathrm{mid}} Q_K \cap V(G_1)\). By the triangle inequality, at least one of the pairs \((x_+, y)\) or \((x_-, y)\) in \(\partial_{\mathrm{face}} Q_K \times \partial_{\mathrm{mid}} Q_K\) satisfies \(|\Phi_1^{\mathrm{out}}(A) - \Phi_1^{\mathrm{out}}(C)| \geq \frac{c_{\mathrm{osc}}}{2} \sqrt{K}\) and \(R_{\mathrm{eff}}^{\omega_{\mathrm{out}}}(A, C) \leq (8 K + 1)^d\). By the pigeonhole principle over the at most \((2 d)^2 (2 K + 1)^{2 d - 2}\) pairs in \(\partial_{\mathrm{face}} Q_K \times \partial_{\mathrm{mid}} Q_K\), there exists a deterministic pair \((A_K, C_K) \in \partial_{\mathrm{face}} Q_K \times \partial_{\mathrm{mid}} Q_K\) (necessarily distinct since \(\frac{c_{\mathrm{osc}}}{2} \sqrt{K} > 0\)) such that the \(\omega_{\mathrm{out}}\)-measurable event
+\[\begin{aligned}
+&\mathcal{O}_{\mathrm{out}}(K) := \Big\{A_K, C_K \in V(G_1) \text{ and } \big|\Phi_1^{\mathrm{out}}(C_K) - \Phi_1^{\mathrm{out}}(A_K)\big| \geq \frac{c_{\mathrm{osc}}}{2} \sqrt{K} \\
+&\qquad \text{ and } R_{\mathrm{eff}}^{\omega_{\mathrm{out}}}(A_K, C_K) \leq (8 K + 1)^d\Big\}
+\end{aligned}\]
+satisfies \(\mathbb{P}_p(\mathcal{O}_{\mathrm{out}}(K)) \geq \frac{1}{8 d^2 (2 K + 1)^{2 d - 2}}\).
+
+Now form \(P_0\) (length \(R_0 \leq 12 d K + 480\)) and \(E_1(Q_K)\) from Lemma 3.1 for this pair \((A_K, C_K)\). On the event \(\mathcal{O}_{\mathrm{out}}(K) \cap \{\omega|_{E_{\mathrm{int}}(Q_K)} \in E_1(Q_K)\}\), the cluster \(\mathcal{C}_\infty(\omega)\) equals \(G_1 \cup P_0\) (since \(E_1(Q_K)\) disconnects \(Q_K^\circ \setminus P_0\) from \(\partial Q_K\)). Let \(w_{\mathrm{out}}(z) := \lim_{R \to \infty}(G_{G_1, R}(z, C_K) - G_{G_1, R}(z, A_K))\) be the dipole potential of \((A_K, C_K)\) in \(G_1\), solving \(L_{G_1} w_{\mathrm{out}} = \delta_{C_K} - \delta_{A_K}\) with \(w_{\mathrm{out}}(C_K) - w_{\mathrm{out}}(A_K) = R_{\mathrm{eff}}^{\omega_{\mathrm{out}}}(A_K, C_K)\) and \(\lim_{|z| \to \infty} w_{\mathrm{out}}(z) = 0\), and set
+\[I_0 := \frac{\Phi_1^{\mathrm{out}}(C_K) - \Phi_1^{\mathrm{out}}(A_K)}{R_0 + R_{\mathrm{eff}}^{\omega_{\mathrm{out}}}(A_K, C_K)} \, .\]
+Defining \(\widetilde{\Phi}_1 := \Phi_1^{\mathrm{out}} - I_0 w_{\mathrm{out}}\) on \(G_1\) and interpolating linearly with increment \(I_0\) per edge along \(P_0\) produces a harmonic function on \(\mathcal{C}_\infty(\omega) = G_1 \cup P_0\) satisfying \(\widetilde{\Phi}_1(x) = x_1 + o(|x|)\) (since \(\widetilde{\Phi}_1(C_K) - \widetilde{\Phi}_1(A_K) = I_0 R_0\), matching the path current \(I_0\) entering \(A_K\) and leaving \(C_K\)). By uniqueness of corrected planes on \(\mathcal{C}_\infty(\omega)\), we have \(D_{e_*} \Phi_1^\omega = I_0\), whence
+\[\bigl|D_{e_*} \Phi_1^\omega\bigr| = |I_0| \geq \frac{\frac{c_{\mathrm{osc}}}{2} \sqrt{K}}{(12 d K + 480) + (8 K + 1)^d} \geq c_0 K^{-d} \, .\]
+Finally, \(E_1(Q_K)\) constrains only the \(2 d (2 K - 1)^{d - 1}\) edges of \(\partial_{\mathrm{in}} Q_K\) and at most \((2 d + 1) R_0 = O_d(K)\) edges touching \(P_0\), so \(\mathbb{P}_p(E_1(Q_K)) \geq \exp(-C_1(d, p) K^{d - 1})\). Because \(\mathcal{O}_{\mathrm{out}}(K)\) is independent of \(\omega|_{E_{\mathrm{int}}(Q_K)}\), multiplying the two probabilities gives \(\delta_K^{\mathrm{good}} \geq \frac{1}{8 d^2 (2 K + 1)^{2 d - 2}} \exp(-C_1 K^{d - 1}) \geq \exp(-C_2 K^{d - 1})\) for all \(K \geq K_1(d, p)\). \(\square\)
+
+\section{A Quantitative Bound on the Radius $L_*$ via Homogenization of the Dipole Potential}
+
+In this section we prove Proposition 5.1. We establish four supporting lemmas: (1) local Dirichlet approximation of \(\Phi^\omega\) at scale \(R_1(K) = \lfloor \exp(4 C_2 K^{d - 1}) \rfloor\); (2) a quantitative \(L^2\) bound on the two-scale expansion of the gradient of the dipole potential \(w_j\) on the annulus \(A_{r_0} := Q_{2 r_0} \setminus Q_{r_0}\) derived directly in all \(d \geq 2\) from Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.6); (3) a lower bound on \(|D_{z + e_*} w_j|\) at some \(z \in \mathcal{S}_K(\omega)\), found by a covering with cones, at scale \(r_0(K) = \lfloor \exp(30 C_5 K^{d - 1}) \rfloor\); and (4) the deterministic \(24 k t\) dimension bound. Combining these with a single-bond toggle on \(Q_{N_{\mathrm{sub}}}\) proves Proposition 5.1.
+
+\subsection*{Local Dirichlet corrector approximation and two-scale expansion of the dipole gradient}
+
+We recall two quantitative homogenization inputs that hold in every dimension \(d \geq 2\) and for every \(p \in (p_c(d), 1)\). First, by Armstrong and Dario (2018, equation (1.22)) and Dario and Gu (2021, Proposition 2.12) (stated together as Theorem 2.5 in Bou-Rabee, Cooperman, and Dario (2025)), for every \(\alpha > 0\) there exist \(s(d, p, \alpha) > 0\), \(C(d, p, \alpha) < \infty\), and a random minimal scale \(\mathcal{M}_{\mathrm{corr}, \alpha}(0)\) with stretched-exponential tail \(\mathbb{P}_p(\mathcal{M}_{\mathrm{corr}, \alpha}(0) > r) \leq C \exp(-c r^s)\) such that for every \(r \geq \mathcal{M}_{\mathrm{corr}, \alpha}(0)\) and every \(q \in \mathbb{R}^d\),
+\[\operatorname{osc}_{\mathcal{C}_\infty(\omega) \cap B_r(0)} \chi_q + \|\nabla \chi_q\|_{L^\infty(\mathcal{C}_\infty(\omega) \cap B_r(0))} \leq C |q| r^\alpha \, .\]
+Second, fix a coordinate edge \(e_j = (0, e_j)\) (\(1 \leq j \leq d\)) and on \(\{0, e_j \in \mathcal{C}_\infty(\omega)\}\) define the \textbf{dipole potential}
+\[w_j(x) := \lim_{R \to \infty} \bigl(G_R(x, e_j) - G_R(x, 0)\bigr) \, ,\]
+where \(G_R(\cdot, y)\) is the symmetric Dirichlet Green's function on \(Q_R \cap \mathcal{C}_\infty(\omega)\) solving \(L_\omega G_R(\cdot, y) = \delta_y\) in \(Q_R^\circ \cap \mathcal{C}_\infty(\omega)\) with \(G_R(\cdot, y) = 0\) on \(\partial Q_R \cap \mathcal{C}_\infty(\omega)\). Passing \(L_\omega(G_R(\cdot, e_j) - G_R(\cdot, 0)) = b_{e_j}\) to the pointwise limit yields \(L_\omega w_j = b_{e_j}\) on \(\mathcal{C}_\infty(\omega)\), and Fatou's lemma applied to \(\sum_{e' \in E(Q_R \cap \mathcal{C}_\infty)} |D_{e'}(G_R(\cdot, e_j) - G_R(\cdot, 0))|^2 = G_R(e_j, e_j) - 2 G_R(e_j, 0) + G_R(0, 0) \leq R_{\mathrm{eff}}^\omega(0, e_j)\) gives \(\sum_{e' \in E(\mathcal{C}_\infty(\omega))} |D_{e'} w_j|^2 \leq R_{\mathrm{eff}}^\omega(0, e_j)\) for every \(d \geq 2\). The limit defining \(w_j\) exists up to an additive constant, which does not affect any difference \(D_{e'} w_j\), and only these differences are used below: by the uniform energy bound, subsequences of \(G_R(\cdot, e_j) - G_R(\cdot, 0)\) converge pointwise, and two subsequential limits differ by a harmonic function of finite energy, which is constant by the Liouville theorem for sublinear harmonic functions on \(\mathcal{C}_\infty(\omega)\) (Armstrong and Dario 2018).
+
+We derive the pointwise asymptotic expansion of \(w_j\) directly in all dimensions \(d \geq 2\) from Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.6). Fix a finite simple open path \(\pi = (v_0, v_1, \dots, v_\ell)\) in \(\mathcal{C}_\infty(\omega)\) from \(v_0 = 0\) to \(v_\ell = e_j\), with edges \(e_m := (v_m, v_{m + 1})\). By symmetry of \(G_R\) and subtraction of \(G_R(x, x)\) in \(d = 2\),
+\[w_j(x) = \lim_{R \to \infty} \sum_{m = 0}^{\ell - 1} \bigl(G_R(v_{m + 1}, x) - G_R(v_m, x)\bigr) = \sum_{m = 0}^{\ell - 1} D_{e_m} G_\omega(\cdot, x) \, ,\]
+where \(G_\omega(\cdot, x)\) is the elliptic Green's function of Bou-Rabee, Cooperman, and Dario (2025, equations (2.7) and (2.8)) in \(d \geq 3\) and \(d = 2\) respectively. By Bou-Rabee, Cooperman, and Dario (2025, Proposition 2.6) with \(\delta = 1 / 8\), the minimal scale \(\mathcal{M}_{\nabla-\mathrm{Homog}, 1 / 8}(x)\) has stretched-exponential tail uniformly in \(x \in \mathbb{Z}^d\), so by the Borel--Cantelli lemma \(\mathcal{M}_*(\omega) := \sup\{|x| : x \in \mathbb{Z}^d \text{ and } \mathcal{M}_{\nabla-\mathrm{Homog}, 1 / 8}(x) \geq |x| / 2\}\) is almost surely finite. Applying Proposition 2.6 to each edge \(e_m\) of \(\pi\), replacing \(\partial_i \bar{G}(v_m - x)\) by \(\partial_i \bar{G}(-x) = -\partial_i \bar{G}(x)\) via \(|\nabla^2 \bar{G}(z)| \leq C |z|^{-d}\) (error \(O(\ell^2 \max_m |D_{e_m} \Phi^\omega| \, |x|^{-d})\)), and telescoping \(\sum_{m = 0}^{\ell - 1} D_{e_m} \Phi^\omega = \Phi^\omega(e_j) - \Phi^\omega(0) = D_{e_j} \Phi^\omega =: a\), we obtain an almost surely finite random scale \(\mathcal{M}_{b_{e_j}}(\omega)\) (independent of \(K\)) such that on \(\{0, e_j \in \mathcal{C}_\infty(\omega)\}\), for every \(x \in \mathcal{C}_\infty(\omega)\) with \(|x| \geq \mathcal{M}_{b_{e_j}}(\omega)\),
+\[\bigl|w_j(x) - U_a(x)\bigr| \leq C |x|^{-\bigl(d - \frac{3}{4}\bigr)} \, , \qquad U_a(x) := -\sum_{i = 1}^d a_i \, \partial_i \bar{G}(x) = c_d \frac{a \cdot x}{|x|^d} \, ,\]
+where \(c_d(p) := \Gamma(d / 2) / (2 \pi^{d / 2} \bar{\mathbf{a}}(p)) > 0\); in particular \(\lim_{|x| \to \infty} w_j(x) = 0\).
+
+For every \(y \in \mathbb{Z}^d\) and integer \(R_1 \geq 2\), define the purely local Dirichlet vector \(\Phi^{(y, R_1)} = (\Phi_1^{(y, R_1)}, \dots, \Phi_d^{(y, R_1)})\) on \(C_{\mathrm{bdry}}(Q_{R_1}(y; \omega))\) as the unique function harmonic on \(Q_{R_1}^\circ(y) \cap C_{\mathrm{bdry}}(Q_{R_1}(y; \omega))\) with boundary values \(\Phi_i^{(y, R_1)}(x) := x_i - y_i\) on \(\partial Q_{R_1}(y) \cap C_{\mathrm{bdry}}(Q_{R_1}(y; \omega))\).
+
+\textbf{Lemma 5.1} (Local Dirichlet Corrector Approximation). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\). There exist constants \(C_3(d, p) < \infty\) and \(c_3(d, p) > 0\) such that for every \(K \geq K_1(d, p)\) and every integer \(R_1 \geq 8 K\), there exists a deterministic shift \(y_0 \in Q_{\lfloor R_1 / 4 \rfloor}\) satisfying}
+\[\mathbb{E}_p\Bigl[\min\Bigl(1, \, \bigl|D_{e_*} \Phi^\omega - D_{e_*} \Phi^{(y_0, R_1)}\bigr|^2\Bigr) \mathbf{1}_{e_* \in E(\mathcal{C}_\infty(\omega))}\Bigr] \leq C_3 R_1^{-3 / 2}\]
+\emph{and}
+\[\mathbb{P}_p\Bigl(e_* \in E\bigl(C_{\mathrm{bdry}}(Q_{R_1}(y_0; \omega))\bigr) \setminus E\bigl(\mathcal{C}_\infty(\omega)\bigr)\Bigr) \leq C_3 \exp\bigl(-c_3 R_1\bigr) \, .\]
+
+\emph{Proof.}
+We first record the deterministic discrete Caccioppoli inequality on every graph: if \(g\) is harmonic on \(U \cap \mathcal{C}_\infty(\omega)\) and \(\zeta : \mathbb{Z}^d \to [0, 1]\) vanishes outside \(U\) with \(|D_e \zeta| \leq \gamma\), then testing \(L_\omega g = 0\) against \(\zeta^2 g\) and applying the elementary identity \((a - b)(\alpha^2 a - \beta^2 b) = \frac{1}{2}(\alpha^2 + \beta^2)(a - b)^2 + \frac{1}{2}(a + b)(\alpha + \beta)(\alpha - \beta)(a - b)\) with Young's inequality yields
+\[\sum_{e = \{u, v\}} \bigl(\zeta(u)^2 + \zeta(v)^2\bigr) |D_e g|^2 \leq 4 \sum_{e = \{u, v\}} |D_e \zeta|^2 \bigl(g(u)^2 + g(v)^2\bigr) \, .\]
+In particular, if \(\zeta \equiv 1\) on \(Q_{\lfloor R_1 / 2 \rfloor}\) and \(\zeta \equiv 0\) outside \(Q_{R_1}^\circ\) with \(|D_e \zeta| \leq 2 / R_1\), then
+\[\sum_{e \in E(Q_{\lfloor R_1 / 2 \rfloor} \cap \mathcal{C}_\infty(\omega))} |D_e g|^2 \leq \frac{16 d}{R_1^2} \sum_{x \in Q_{R_1} \cap \mathcal{C}_\infty(\omega)} g(x)^2 \, .\]
+
+For each \(i \in \{1, \dots, d\}\), because every connected component of \(Q_{R_1} \cap \mathcal{C}_\infty(\omega)\) meets \(\partial Q_{R_1}\), we have \(Q_{R_1} \cap \mathcal{C}_\infty(\omega) \subseteq C_{\mathrm{bdry}}(Q_{R_1}(\omega))\), so \(g_i := \Phi_i^\omega - \Phi_i^{(0, R_1)} - c_i\) is harmonic on \(Q_{R_1}^\circ \cap \mathcal{C}_\infty(\omega)\), where \(c_i := \inf_{x \in Q_{R_1} \cap \mathcal{C}_\infty(\omega)} \chi_{e_i}(x)\). On \(\partial Q_{R_1} \cap \mathcal{C}_\infty(\omega)\), we have \(0 \leq g_i(x) = \chi_{e_i}(x) - c_i \leq \operatorname{osc}_{Q_{R_1} \cap \mathcal{C}_\infty(\omega)} \chi_{e_i}\), so by the discrete maximum principle this bound holds on all of \(Q_{R_1} \cap \mathcal{C}_\infty(\omega)\). Applying the Caccioppoli inequality on \(Q_{\lfloor R_1 / 2 \rfloor} \subset Q_{R_1}\), summing over \(i = 1, \dots, d\), and restricting to \(\{\mathcal{M}_{\mathrm{corr}, 1 / 4}(0) \leq \sqrt{d} R_1\}\) (whose complement has probability at most \(C \exp(-c R_1^s)\)) gives
+\[\frac{1}{|Q_{\lfloor R_1 / 4 \rfloor}|} \sum_{x \in Q_{\lfloor R_1 / 4 \rfloor}} \mathbb{E}_p\Bigl[\min\Bigl(1, \, \bigl|D_{x + e_*} \Phi^\omega - D_{x + e_*} \Phi^{(0, R_1)}\bigr|^2\Bigr) \mathbf{1}_{x + e_* \in E(\mathcal{C}_\infty(\omega))}\Bigr] \leq C_3 R_1^{-3 / 2} \, ,\]
+since \(x + e_* \subset Q_{\lfloor R_1 / 2 \rfloor}\) for all \(x \in Q_{\lfloor R_1 / 4 \rfloor}\) (as \(R_1 \geq 8 K\)). Choosing \(x \in Q_{\lfloor R_1 / 4 \rfloor}\) minimizing the summand and shifting by \(-x\) yields \(y_0 := -x \in Q_{\lfloor R_1 / 4 \rfloor}\) obeying the first estimate. For the second estimate, \(e_* \in E(C_{\mathrm{bdry}}(Q_{R_1}(y_0; \omega))) \setminus E(\mathcal{C}_\infty(\omega))\) implies that the endpoints of \(e_*\) lie in a finite open cluster reaching \(\partial Q_{R_1}(y_0)\) at distance at least \(R_1 / 2\) from \(e_*\), whose probability is at most \(C_3 \exp(-c_3 R_1)\) by the exponential tail for finite cluster diameters in supercritical percolation (Grimmett (1999, Theorem 8.18)). \(\square\)
+
+\textbf{Lemma 5.2} (Quantitative Two-Scale Expansion of the Gradient of the Dipole Potential). \emph{Let \(d \geq 2\), \(p \in (p_c(d), 1)\), and \(j \in \{1, \dots, d\}\). There exist a constant \(C_4(d, p) < \infty\) and an almost surely finite random scale \(\mathcal{X}_0(\omega)\) (independent of \(K\)) such that on \(\{0, e_j \in \mathcal{C}_\infty(\omega)\}\), for every integer \(r_0 \geq \mathcal{X}_0(\omega)\) and \(a := D_{e_j} \Phi^\omega\), letting \(A_{r_0} := Q_{2 r_0} \setminus Q_{r_0}\), one has}
+\[\frac{1}{|A_{r_0}|} \sum_{e' \in E(\mathcal{C}_\infty(\omega) \cap A_{r_0})} \Bigl|r_0^d \, D_{e'} w_j - r_0^d \, D_{e'} \Phi^\omega \cdot \nabla U_a(x_{e'})\Bigr|^2 \leq C_4 (1 + |a|^2) \, r_0^{-1 / 10} \, ,\]
+\emph{where \(x_{e'}\) denotes the midpoint of the edge \(e'\).}
+
+\emph{Proof.}
+Set \(\mathcal{X}_0(\omega) := \max(10^{10}, \, 2 \mathcal{M}_{b_{e_j}}(\omega), \, \mathcal{M}_{\mathrm{corr}, 1 / 20}(0))\) and fix \(r_0 \geq \mathcal{X}_0(\omega)\). Put \(\rho := r_0^{-1 / 10} \leq 1 / 10\) and cover \(A_{r_0}\) by Euclidean balls \(B_{\rho r_0 - 1}(y_m)\) (\(y_m \in A_{r_0}\)) with bounded overlap depending only on \(d\), so every edge \(e' \in E(\mathcal{C}_\infty(\omega) \cap A_{r_0})\) lies inside some \(B_{\rho r_0}(y_m)\). Because \(2 \rho r_0 \leq r_0 / 5\), every doubled ball \(B_{2 \rho r_0}(y_m)\) lies strictly inside \(Q_{3 r_0} \setminus Q_{r_0 / 2}\), where \(w_j\) is harmonic and obeys \(|w_j(x) - U_a(x)| \leq C r_0^{-(d - 3 / 4)}\).
+
+On each ball \(B_{2 \rho r_0}(y_m)\) intersecting \(\mathcal{C}_\infty(\omega)\), fix one vertex \(x_m \in B_{2 \rho r_0}(y_m) \cap \mathcal{C}_\infty(\omega)\) and compare \(w_j\) with the harmonic function
+\[h_m(x) := U_a(y_m) + \nabla U_a(y_m) \cdot \bigl(\Phi^\omega(x) - y_m - \chi^\omega(x_m)\bigr) \, .\]
+Notice that \(D_{e'} h_m = \nabla U_a(y_m) \cdot D_{e'} \Phi^\omega\). For every \(x \in B_{2 \rho r_0}(y_m) \cap \mathcal{C}_\infty(\omega)\), Taylor's theorem gives \(|U_a(x) - U_a(y_m) - \nabla U_a(y_m) \cdot (x - y_m)| \leq C |a| (\rho r_0)^2 r_0^{-(d + 1)} = C |a| \rho^2 r_0^{1 - d}\), and the corrector bound at radius \(3 \sqrt{d} r_0 \geq \mathcal{M}_{\mathrm{corr}, 1 / 20}(0)\) gives \(|\nabla U_a(y_m) \cdot (\chi^\omega(x) - \chi^\omega(x_m))| \leq C |a| r_0^{-d} \cdot r_0^{1 / 20}\). Hence
+\[\max_{x \in B_{2 \rho r_0}(y_m) \cap \mathcal{C}_\infty(\omega)} |w_j(x) - h_m(x)| \leq C \Bigl(r_0^{-(d - 3 / 4)} + |a| \rho^2 r_0^{1 - d} + |a| r_0^{-d + 1 / 20}\Bigr) \, .\]
+Applying the deterministic discrete Caccioppoli inequality from Lemma 5.1 on \(B_{\rho r_0}(y_m) \subset B_{2 \rho r_0}(y_m)\) (cutoff slope \(O((\rho r_0)^{-1})\)) and multiplying by \(r_0^{2 d}\) gives
+\[\begin{aligned}
+&\frac{1}{|B_{\rho r_0}(y_m)|} \sum_{e' \in E(B_{\rho r_0}(y_m) \cap \mathcal{C}_\infty(\omega))} \big|r_0^d D_{e'} w_j - r_0^d \nabla U_a(y_m) \cdot D_{e'} \Phi^\omega\big|^2 \\
+&\qquad \leq C (1 + |a|^2) \Big(\rho^{-1} r_0^{-1 / 4} + \rho + \rho^{-1} r_0^{-19 / 20}\Big)^2 \, .
+\end{aligned}\]
+Substituting \(\rho = r_0^{-1 / 10}\) makes the right-hand side at most \(C (1 + |a|^2) r_0^{-1 / 5}\). Replacing \(\nabla U_a(y_m)\) by \(\nabla U_a(x_{e'})\) on \(B_{\rho r_0}(y_m)\) incurs a pointwise error bounded by \(r_0^d |\nabla U_a(y_m) - \nabla U_a(x_{e'})| |D_{e'} \Phi^\omega| \leq C |a| \rho \cdot (1 + r_0^{1 / 20}) \leq C' |a| r_0^{-1 / 20}\), whose square is at most \(C'' |a|^2 r_0^{-1 / 10}\). Summing over the bounded-overlap cover of \(A_{r_0}\) and dividing by \(|A_{r_0}|\) gives the stated bound. \(\square\)
+
+\subsection*{Lower bound on the dipole gradient on $\mathcal{S}_K(\omega)$, and the dimension bound}
+
+For \(j \in \{1, \dots, d\}\), \(x \in \mathbb{Z}^d\), \(r_0 \geq 3 K\), and \(R_{\mathrm{dip}} > 0\), define the event
+\[\begin{aligned}
+&\mathcal{G}_{\mathrm{dip}, j}(x; r_0, R_{\mathrm{dip}}; \omega) := \Big\{R_{\mathrm{eff}}^\omega(x, x + e_j) \leq R_{\mathrm{dip}} \\
+&\qquad \text{ and } \exists z \in \mathcal{S}_K(\omega) \cap \big(Q_{2 r_0 - K}(x) \setminus Q_{r_0 + K}(x)\big) \text{ with } |D_{z + e_*} w_{x, e_j}| \geq R_{\mathrm{dip}}^{-1}\Big\} \, ,
+\end{aligned}\]
+where \(w_{x, e_j}\) is the dipole potential of \(b_{x + e_j}\) in \(\omega\).
+
+\textbf{Lemma 5.3} (Lower Bound on the Dipole Gradient on \(\mathcal{S}_K(\omega)\) at a Scale Exponential in \(K^{d - 1}\)). \emph{Let \(d \geq 2\), \(p \in (p_c(d), 1)\), \(j \in \{1, \dots, d\}\), and fix a constant \(\kappa_0 > 0\). Set \(C_5 := 5 d C_2\) (with \(C_2(d, p)\) from Proposition 4.1), \(r_0(K) := \lfloor \exp(30 C_5 K^{d - 1}) \rfloor\), and \(R_{\mathrm{dip}}(K) := \exp(31 d C_5 K^{d - 1})\). Then}
+\[\lim_{K \to \infty} \mathbb{P}_p\Bigl(\bigl\{0, e_j \in \mathcal{C}_\infty(\omega) \text{ and } |D_{e_j} \Phi^\omega| \geq \kappa_0\bigr\} \setminus \mathcal{G}_{\mathrm{dip}, j}\bigl(0; r_0(K), R_{\mathrm{dip}}(K); \omega\bigr)\Bigr) = 0 \, .\]
+
+\emph{Proof.}
+First verify the uniform angular lower bound on \(\nabla U_{\hat{a}}\) for unit vectors \(\hat{a}, \hat{v} \in S^{d - 1}\). On \(S^{d - 1}\), we have \(\frac{1}{c_d} \hat{v} \cdot \nabla U_{\hat{a}}(y) = \hat{v} \cdot \hat{a} - d (\hat{a} \cdot y)(\hat{v} \cdot y)\). If \(|\hat{a} \cdot \hat{v}| \geq 1 / 2\), then evaluating at \(y = \hat{v}\) gives \(|(1 - d)(\hat{a} \cdot \hat{v})| \geq 1 / 2\). If \(|\hat{a} \cdot \hat{v}| < 1 / 2\), then evaluating at \(u := (\hat{a} + \hat{v}) / |\hat{a} + \hat{v}|\) and \(v := (\hat{a} - \hat{v}) / |\hat{a} - \hat{v}|\) gives \((\hat{a} \cdot u)(\hat{v} \cdot u) - (\hat{a} \cdot v)(\hat{v} \cdot v) = \frac{1 + \hat{a} \cdot \hat{v}}{2} + \frac{1 - \hat{a} \cdot \hat{v}}{2} = 1\), so the two values differ by \(d \geq 2\) and at least one has magnitude at least \(1\). Thus \(\max_{y \in S^{d - 1}} |\hat{v} \cdot \nabla U_{\hat{a}}(y)| \geq c_d / 2\) for every \(\hat{a}, \hat{v} \in S^{d - 1}\).
+
+Set \(\eta_0 := (24(d + 1))^{-1}\) and \(\theta_0 := (32 d)^{-1}\). Cover \(S^{d - 1}\) by a finite Borel partition \(U_1, \dots, U_{N_d}\) of diameter at most \(\eta_0\), and by a finite family of open spherical caps \(S_1, \dots, S_{N_d'}\) of radius \(\theta_0\) (diameter at most \(2 \theta_0 = (16 d)^{-1}\)). Because \(y \mapsto \nabla U_{\hat{a}}(y)\) has Lipschitz constant at most \(2 d c_d\) and norm at most \(c_d (d + 1)\) on \(S^{d - 1}\), and \(|y| \in [r_0, 2 \sqrt{d} r_0]\) on \(A_{r_0}\), for every \((\hat{v}, \hat{a}) \in S^{d - 1} \times S^{d - 1}\) there exists \(m \in \{1, \dots, N_d'\}\) such that for every \(y\) in the cone \(\mathcal{V}_m := \{z \in Q_{2 r_0 - K} \setminus Q_{r_0 + K} : z / |z| \in S_m\}\) and every \(\hat{v}' \in B_{3 \eta_0}(\hat{v})\), the perturbations cost at most \(2 d c_d \cdot 2 \theta_0 + 3 \eta_0 \cdot c_d (d + 1) = c_d / 4\), leaving
+\[r_0^d \bigl|\hat{v}' \cdot \nabla U_{\hat{a}}(y)\bigr| \geq c_6(d, p) := \frac{c_d}{4 (2 \sqrt{d})^d} > 0 \, .\]
+
+Now fix large \(K\). By Proposition 4.1 and the pigeonhole principle over \(U_1, \dots, U_{N_d}\), there exists a deterministic sector \(U_{j_*}\) (with center \(\hat{v}_K \in U_{j_*}\)) such that
+\[\delta_K^{\mathrm{sec}} := \mathbb{P}_p\Bigl(0 \in \mathcal{S}_K(\omega) \text{ and } |D_{e_*} \Phi^\omega| \geq c_0 K^{-d} \text{ and } \frac{D_{e_*} \Phi^\omega}{|D_{e_*} \Phi^\omega|} \in U_{j_*}\Bigr) \geq \frac{1}{N_d} \exp\bigl(-C_2 K^{d - 1}\bigr) \, .\]
+Set \(R_1 := \lfloor \exp(4 C_2 K^{d - 1}) \rfloor\) and let \(y_0 \in Q_{\lfloor R_1 / 4 \rfloor}\) be the deterministic shift from Lemma 5.1. Define the approximation failure event
+\[\begin{aligned}
+&\mathcal{E}_{\mathrm{approx}}(z) := \Big\{z + e_* \in E\big(C_{\mathrm{bdry}}(Q_{R_1}(z + y_0; \omega))\big) \setminus E(\mathcal{C}_\infty(\omega))\Big\} \\
+&\qquad \cup \Big\{z + e_* \in E(\mathcal{C}_\infty(\omega)) \text{ and } \big|D_{z + e_*} \Phi^\omega - D_{z + e_*} \Phi^{(z + y_0, R_1)}\big| \geq \frac{\eta_0 c_0}{4} K^{-d}\Big\} \, .
+\end{aligned}\]
+By Lemma 5.1 and Markov's inequality, for all large \(K\), \(\mathbb{P}_p(\mathcal{E}_{\mathrm{approx}}(0)) \leq C_3 e^{-c_3 R_1} + 16 C_3 (\eta_0 c_0)^{-2} K^{2 d} R_1^{-3 / 2} \leq \exp(-5 C_2 K^{d - 1}) \ll \delta_K^{\mathrm{sec}}\). Define the purely local event (measurable with respect to \(\omega|_{E(Q_{R_1}(z + y_0))}\))
+\[\begin{aligned}
+&\mathcal{A}_{\mathrm{loc}}(z) := \Big\{\omega|_{E_{\mathrm{int}}(z + Q_K)} \in E_1(z + Q_K) \\
+&\qquad \text{ and } z + e_* \in E\big(C_{\mathrm{bdry}}(Q_{R_1}(z + y_0; \omega))\big) \\
+&\qquad \text{ and } \big|D_{z + e_*} \Phi^{(z + y_0, R_1)}\big| \geq \frac{3}{4} c_0 K^{-d} \\
+&\qquad \text{ and } \operatorname{dist}\Big(\frac{D_{z + e_*} \Phi^{(z + y_0, R_1)}}{|D_{z + e_*} \Phi^{(z + y_0, R_1)}|}, U_{j_*}\Big) \leq \eta_0\Big\} \, .
+\end{aligned}\]
+Then \(\mathbb{P}_p(\mathcal{A}_{\mathrm{loc}}(0)) \geq \delta_K^{\mathrm{sec}} - \mathbb{P}_p(\mathcal{E}_{\mathrm{approx}}(0)) \geq \frac{1}{2 N_d} \exp(-C_2 K^{d - 1})\). Moreover, whenever \(\mathcal{A}_{\mathrm{loc}}(z) \setminus \mathcal{E}_{\mathrm{approx}}(z)\) holds, we have \(z \in \mathcal{S}_K(\omega)\), \(|D_{z + e_*} \Phi^\omega| \geq \frac{1}{2} c_0 K^{-d}\), and \(D_{z + e_*} \Phi^\omega / |D_{z + e_*} \Phi^\omega| \in B_{3 \eta_0}(\hat{v}_K)\).
+
+On the disjoint lattice \((4 R_1) \mathbb{Z}^d\), the boxes \(Q_{R_1}(z + y_0)\) are pairwise disjoint, so the indicators \(\mathbf{1}_{\mathcal{A}_{\mathrm{loc}}(z)}\) are i.i.d.~Bernoulli random variables. For every cone \(\mathcal{V}_m\) (\(1 \leq m \leq N_d'\)), the expected count \(\mu_m := |\mathcal{V}_m \cap (4 R_1) \mathbb{Z}^d| \mathbb{P}_p(\mathcal{A}_{\mathrm{loc}}(0))\) satisfies \(\mu_m \geq \exp(-C_5 K^{d - 1}) r_0(K)^d\) (since \(C_5 = 5 d C_2\) absorbs \(R_1^d\) and \(\exp(C_2 K^{d - 1})\)). By the Chernoff bound over all \(N_d'\) cones and Markov's inequality on \(\sum_{z \in A_{r_0} \cap (4 R_1) \mathbb{Z}^d} \mathbf{1}_{\mathcal{E}_{\mathrm{approx}}(z)}\) (whose expectation is at most \(C_d (r_0 / R_1)^d \exp(-5 C_2 K^{d - 1}) \leq \exp(-3 C_2 K^{d - 1}) \min_m \mu_m\)), with probability \(1 - o_K(1)\) simultaneously every cone \(\mathcal{V}_m\) contains at least \(\frac{1}{4} \exp(-C_5 K^{d - 1}) r_0(K)^d\) sites \(z \in \mathcal{V}_m \cap (4 R_1) \mathbb{Z}^d\) satisfying \(\mathcal{A}_{\mathrm{loc}}(z) \setminus \mathcal{E}_{\mathrm{approx}}(z)\).
+
+Intersect this event with \(\{r_0(K) \geq \mathcal{X}_0(\omega)\}\), \(\{|D_{e_j} \Phi^\omega| \leq K\}\), and \(\{R_{\mathrm{eff}}^\omega(0, e_j) \leq R_{\mathrm{dip}}(K)\}\) (each of whose complements on \(\{0, e_j \in \mathcal{C}_\infty(\omega)\}\) has probability \(o_K(1)\) because \(\mathcal{X}_0(\omega)\), \(|D_{e_j} \Phi^\omega|\), and \(R_{\mathrm{eff}}^\omega(0, e_j)\) are almost surely finite and independent of \(K\)). On \(\{0, e_j \in \mathcal{C}_\infty(\omega) \text{ and } |a| \geq \kappa_0\}\), choose the cone \(K_{m_*}\) associated with \((\hat{v}_K, a / |a|)\). For every \(z \in K_{m_*} \cap (4 R_1) \mathbb{Z}^d\) satisfying \(\mathcal{A}_{\mathrm{loc}}(z) \setminus \mathcal{E}_{\mathrm{approx}}(z)\), since \(|x_{z + e_*} - z| \leq \sqrt{d} K \ll r_0(K)\), we obtain
+\[\bigl|r_0(K)^d \, D_{z + e_*} \Phi^\omega \cdot \nabla U_a(x_{z + e_*})\bigr| \geq \frac{1}{4} c_6 c_0 \kappa_0 K^{-d} \, .\]
+On the other hand, by Lemma 5.2 and Markov's inequality, the number of edges \(e' \in E(\mathcal{C}_\infty(\omega) \cap A_{r_0})\) where \(|r_0^d D_{e'} w_j - r_0^d D_{e'} \Phi^\omega \cdot \nabla U_a(x_{e'})| \geq \frac{1}{8} c_6 c_0 \kappa_0 K^{-d}\) is at most
+\[\frac{64 C_4 (1 + K^2) K^{2 d}}{(c_6 c_0 \kappa_0)^2} \, r_0(K)^{-1 / 10} \, |A_{r_0}| \leq \exp\bigl(-2 C_5 K^{d - 1}\bigr) r_0(K)^d < \frac{1}{4} \exp\bigl(-C_5 K^{d - 1}\bigr) r_0(K)^d\]
+for all sufficiently large \(K\) (since \(r_0(K)^{-1 / 10} \leq 2 \exp(-3 C_5 K^{d - 1})\)). Because the edges \(\{z + e_* : z \in K_{m_*} \cap (4 R_1) \mathbb{Z}^d\}\) are pairwise distinct edges of \(E(\mathcal{C}_\infty(\omega) \cap A_{r_0})\), at least one such \(z\) avoids the bad edge set and obeys
+\[|D_{z + e_*} w_j| \geq \frac{1}{8} c_6 c_0 \kappa_0 K^{-d} r_0(K)^{-d} \geq R_{\mathrm{dip}}(K)^{-1}\]
+for all large \(K\). Thus \(\mathcal{G}_{\mathrm{dip}, j}(0; r_0(K), R_{\mathrm{dip}}(K); \omega)\) holds on an event of failure probability \(o_K(1)\). \(\square\)
+
+Next we state the deterministic \(24 k t\) dimension bound, with its proof.
+
+\textbf{Lemma 5.4} (Dimension Bound). \emph{Let \(I\) be a finite set, let \(W \subseteq \mathbb{R}^I\) be a linear subspace of dimension \(k\), and let \(t \geq 1\). Let \(S \subseteq I\) be the set of indices \(i \in I\) for which there exists a vector \(v^{(i)} \in W\) with \(v^{(i)}_i = 1\) and \(\sum_{j \in I} \min(1, (v^{(i)}_j)^2) \leq t\). Then \(|S| \leq 24 k t\).}
+
+\emph{Proof.}
+Include each \(j \in I\) independently in a random subset \(J \subseteq I\) with probability \(p_0 := 1 / (2 t)\). Fix \(i \in S\) and condition on \(\{i \in J\}\). Write \(B_i := \{j \in I \setminus \{i\} : |v^{(i)}_j| > 1\}\) and \(G_i := (I \setminus \{i\}) \setminus B_i\), so \(|B_i| \leq t - 1\) and \(\sum_{j \in G_i} (v^{(i)}_j)^2 \leq t - 1\). Then \(\mathbb{P}(J \cap B_i \neq \emptyset \mid i \in J) \leq |B_i| p_0 < 1 / 2\) and \(\mathbb{E}[\sum_{j \in G_i \cap J} (v^{(i)}_j)^2 \mid i \in J] \leq (t - 1) p_0 < 1 / 2\), so by Markov's inequality \(\mathbb{P}(\sum_{j \in G_i \cap J} (v^{(i)}_j)^2 > 2 \mid i \in J) < 1 / 4\). Hence with conditional probability at least \(1 / 4\), we have \(\|v^{(i)}|_J\|_2^2 \leq 1 + 2 = 3\). Letting \(P_J : \mathbb{R}^J \to \mathbb{R}^J\) be the orthogonal projection onto \(W|_J\), Cauchy--Schwarz gives \(1 = \langle P_J e_i, v^{(i)}|_J \rangle \leq \sqrt{(P_J)_{i, i}} \, \|v^{(i)}|_J\|_2\), so \((P_J)_{i, i} \geq 1 / 3\) with conditional probability at least \(1 / 4\). Therefore \(\mathbb{E}[(P_J)_{i, i} \mathbf{1}_{i \in J}] \geq p_0 / 12 = 1 / (24 t)\), and summing over \(i \in S\) yields \(k \geq \mathbb{E}[\operatorname{Tr}(P_J)] \geq |S| / (24 t)\). \(\square\)
+
+\subsection*{Proof of Proposition 5.1}
+
+\textbf{Proposition 5.1} (Quantitative Bound on the Radius \(L_*\)). \emph{Let \(d \geq 2\) and \(p \in (p_c(d), 1)\), and set \(L_K := \lfloor \exp(c_* K^d / (2 d)) \rfloor\). Then for every nearest-neighbor edge \(e_0 = \{x_0, x_0 + e_j\} \in E(\mathbb{Z}^d)\) and every \(\varepsilon > 0\),}
+\[\limsup_{K \to \infty} \mathbb{P}_p\bigl(L_*(e_0, K, \omega) > 2 L_K \text{ and } e_0 \in E(\mathcal{C}_\infty(\omega))\bigr) \leq \frac{\varepsilon}{2} \, .\]
+
+\emph{Proof.}
+By translation invariance of \(\mathbb{P}_p\) and \(\mathcal{S}_K(\omega)\), we may assume \(x_0 = 0\) and \(e_0 = \{0, e_{j_0}\}\) for a fixed coordinate direction \(j_0 \in \{1, \dots, d\}\). Fix \(\varepsilon > 0\). By the sublinearity of \(\Phi^\omega\) (Armstrong and Dario (2018), Dario and Gu (2021)), choose an integer \(N_{\mathrm{sub}} = N_{\mathrm{sub}}(d, p, \varepsilon) \geq 2\) so large that the event
+\[\mathcal{E}_{\mathrm{sublin}}(N_{\mathrm{sub}}) := \Bigl\{0 \in \mathcal{C}_\infty(\omega) \implies \max_{y \in \partial Q_{N_{\mathrm{sub}}} \cap \mathcal{C}_\infty(\omega)} \bigl|\Phi^\omega(y) - \Phi^\omega(0) - y\bigr| \leq \frac{N_{\mathrm{sub}}}{2}\Bigr\}\]
+satisfies \(\mathbb{P}_p(\mathcal{E}_{\mathrm{sublin}}(N_{\mathrm{sub}})^c) \leq \varepsilon / 2\). Set \(\kappa_0 := (N_{\mathrm{sub}} / 2) / (2 d (2 N_{\mathrm{sub}} + 1)^d) > 0\).
+
+\emph{Step 1. Maximum-principle edge selection and single-bond toggle.} Let \(K\) be sufficiently large that \(L := L_K \geq 10 N_{\mathrm{sub}} + 10 r_0(K) + 10 K\). Suppose the event \(\Omega_0 := \{e_0 \in E(\mathcal{C}_\infty(\omega)) \text{ and } L_*(e_0, K, \omega) > 2 L\} \cap \mathcal{E}_{\mathrm{sublin}}(N_{\mathrm{sub}})\) holds. Then there exists \(u \in \operatorname{Harm}(Q_{2 L}(\omega); \mathbb{R})\) with \(D_{e_0} u = 1\) and \(D_{z + e_*} u = 0\) for every \(z \in \mathcal{S}_K(\omega)\) with \(z + Q_K \subseteq Q_{2 L - 1}\). Let \(C_u\) be the connected component of \(0\) in the subgraph of \(Q_{N_{\mathrm{sub}}} \cap \mathcal{C}_\infty(\omega)\) consisting of open edges \(e'\) with \(D_{e'} u \neq 0\). If \(C_u\) did not intersect \(\partial Q_{N_{\mathrm{sub}}}\), then \(u\) would be harmonic on the finite graph \(C_u\) with zero outward edge differences on \(\partial C_u\), forcing \(u\) to be constant on \(C_u\) by the maximum principle and contradicting \(D_{e_0} u = 1\). Hence there is a simple path \(\gamma_u\) of open edges inside \(Q_{N_{\mathrm{sub}}} \cap \mathcal{C}_\infty(\omega)\) from \(0\) to some \(y \in \partial Q_{N_{\mathrm{sub}}} \cap \mathcal{C}_\infty(\omega)\) with \(D_e u \neq 0\) on every edge \(e \in \gamma_u\). On \(\mathcal{E}_{\mathrm{sublin}}(N_{\mathrm{sub}})\), we have \(|\Phi^\omega(y) - \Phi^\omega(0)| \geq N_{\mathrm{sub}} / 2\), and since \(|\gamma_u| \leq |E(Q_{N_{\mathrm{sub}}})| \leq 2 d (2 N_{\mathrm{sub}} + 1)^d\), there exists an edge \(e \in E(Q_{N_{\mathrm{sub}}} \cap \mathcal{C}_\infty(\omega))\) with \(D_e u \neq 0\) and \(|D_e \Phi^\omega| \geq \kappa_0\).
+
+Let \(\omega^e := \omega - e\) be the configuration with \(e\) closed. Because \(D_e \Phi^\omega \neq 0\), closing \(e\) cannot detach a finite component \(F\) from \(\mathcal{C}_\infty(\omega)\) (summing \(L_\omega \Phi^\omega = 0\) over \(F\) would force \(D_e \Phi^\omega = 0\)). Intersecting with the full-measure event that \(\omega - e'\) has a unique infinite cluster for every \(e' \in E(Q_{N_{\mathrm{sub}}})\), we obtain \(\mathcal{C}_\infty(\omega^e) = \mathcal{C}_\infty(\omega)\) and hence both endpoints of \(e\) lie in \(\mathcal{C}_\infty(\omega^e)\). Letting \(w\) be the dipole potential of \(b_e\) in \(\omega^e\), the function \(\Phi^\omega + (D_e \Phi^\omega) w\) is harmonic on \(\mathcal{C}_\infty(\omega^e)\) and grows like \(x + o(|x|)\), so \(\Phi^{\omega^e} = \Phi^\omega + (D_e \Phi^\omega) w + \text{const}\). Applying \(D_e\) yields \(D_e \Phi^{\omega^e} = (1 + R_{\mathrm{eff}}^{\omega^e}(e)) D_e \Phi^\omega\), whence \(|D_e \Phi^{\omega^e}| \geq |D_e \Phi^\omega| \geq \kappa_0\). Rescaling \(\tilde{u} := u / (D_e u)\) gives \(D_e \tilde{u} = 1\).
+
+Write \(e = \{a_e, a_e + e_j\}\) with \(a_e \in Q_{N_{\mathrm{sub}}}\) and \(j \in \{1, \dots, d\}\). Since \(Q_{2 L - N_{\mathrm{sub}}}(a_e) \subseteq Q_{2 L}\), shifting \(\omega^e\) by \(-a_e\) places \(\tau_{a_e} \omega^e\) in the event \(\widehat{\mathcal{F}}_j(0; \omega)\) that \(\omega(e_j) = 0\), \(0, e_j \in \mathcal{C}_\infty(\omega)\), \(|D_{e_j} \Phi^\omega| \geq \kappa_0\), and in \(\omega^+ := \omega + e_j\) there exists \(v \in \operatorname{Harm}(Q_{2 L - N_{\mathrm{sub}}}(\omega^+); \mathbb{R})\) with \(D_{e_j} v = 1\) and \(D_{z + e_*} v = 0\) for all \(z \in \mathcal{S}_K(\omega^+)\) with \(z + Q_K \subseteq Q_{2 L - N_{\mathrm{sub}} - 1}\). By independence of \(\omega(e)\) from \(\omega|_{E(\mathbb{Z}^d) \setminus \{e\}}\), union bound over \(e \in E(Q_{N_{\mathrm{sub}}})\), and translation invariance of \(\mathbb{P}_p\),
+\[\mathbb{P}_p\bigl(\Omega_0\bigr) \leq |E(Q_{N_{\mathrm{sub}}})| \frac{p}{1 - p} \max_{1 \leq j \leq d} \mathbb{P}_p\bigl(\widehat{\mathcal{F}}_j(0; \omega)\bigr) \, .\]
+
+\emph{Step 2. Dimension bound on \(Q_L\).} Fix \(j \in \{1, \dots, d\}\), and let \(r_0 := r_0(K)\) and \(R_{\mathrm{dip}} := R_{\mathrm{dip}}(K)\) be as in Lemma 5.3. Set \(I := \{z \in \mathcal{S}_K(\omega) : z + Q_K \subseteq Q_{L - 1}\}\) and define the subspace
+\[W_L := \Bigl\{\bigl(D_{z + e_*} v\bigr)_{z \in I} : v \in \operatorname{Harm}\bigl(Q_L(\omega); \mathbb{R}\bigr)\Bigr\} \subseteq \mathbb{R}^I \, .\]
+Because every connected component of \(Q_L \cap \mathcal{C}_\infty(\omega)\) intersects \(\partial Q_L\), every harmonic function on \(Q_L \cap \mathcal{C}_\infty(\omega)\) is uniquely determined by its restriction to \(\partial Q_L \cap \mathcal{C}_\infty(\omega)\), so \(k := \dim_{\mathbb{R}} W_L \leq |\partial Q_L| \leq 2 d (2 L + 1)^{d - 1}\).
+
+Let \(x \in Q_{\lfloor L / 2 \rfloor}\) be a vertex for which both \(\widehat{\mathcal{F}}_j(x; \omega)\) (the translate of \(\widehat{\mathcal{F}}_j(0; \omega)\) by \(x\)) and \(\mathcal{G}_{\mathrm{dip}, j}(x; r_0, R_{\mathrm{dip}}; \omega)\) hold. Set \(\omega_x^+ := \omega + (x + e_j)\) (which has \(\mathcal{C}_\infty(\omega_x^+) = \mathcal{C}_\infty(\omega)\)) and let \(u_x \in \operatorname{Harm}(Q_{2 L - N_{\mathrm{sub}}}(x; \omega_x^+); \mathbb{R})\) be the witness from \(\widehat{\mathcal{F}}_j(x; \omega)\) with \(D_{x + e_j} u_x = 1\). Since \(x \in Q_{\lfloor L / 2 \rfloor}\) and \(L \geq 10 N_{\mathrm{sub}}\), we have \(Q_L \subseteq Q_{2 L - N_{\mathrm{sub}}}(x)\) and \(x + e_j \subset Q_L^\circ\). Form \(u_x' := u_x + w_{x, e_j}\) on \(Q_L \cap \mathcal{C}_\infty(\omega)\), where \(w_{x, e_j}\) is the dipole potential of \(b_{x + e_j}\) in \(\omega\). On \(Q_L^\circ \cap \mathcal{C}_\infty(\omega)\), we have \(L_\omega u_x = L_{\omega_x^+} u_x - (D_{x + e_j} u_x) b_{x + e_j} = -b_{x + e_j}\) and \(L_\omega w_{x, e_j} = +b_{x + e_j}\), so \(L_\omega u_x' = 0\) identically; hence \(u_x' \in \operatorname{Harm}(Q_L(\omega); \mathbb{R})\).
+
+Toggling the single edge \(x + e_j\) changes \(\omega|_{E_{\mathrm{int}}(z + Q_K)}\) for at most \((2 K + 1)^d\) translates \(z \in \mathbb{Z}^d\). For every other \(z \in I\), we have \(z \in \mathcal{S}_K(\omega_x^+)\) with \(z + Q_K \subseteq Q_{L - 1} \subseteq Q_{2 L - N_{\mathrm{sub}} - 1}(x)\), so \(D_{z + e_*} u_x = 0\) and thus \(D_{z + e_*} u_x' = D_{z + e_*} w_{x, e_j}\). By \(\mathcal{G}_{\mathrm{dip}, j}(x; r_0, R_{\mathrm{dip}}; \omega)\), there exists \(z_*(x) \in \mathcal{S}_K(\omega) \cap (Q_{2 r_0 - K}(x) \setminus Q_{r_0 + K}(x))\) with \(|D_{z_*(x) + e_*} w_{x, e_j}| \geq R_{\mathrm{dip}}^{-1}\). Because \(r_0 > 2 K + 2\) and \(x \in Q_{\lfloor L / 2 \rfloor}\), we have \(z_*(x) \in I\) and \(x + e_j \notin z_*(x) + Q_K\), so \(D_{z_*(x) + e_*} u_x' = D_{z_*(x) + e_*} w_{x, e_j} \neq 0\).
+
+Define \(\tilde{u}_x' := u_x' / (D_{z_*(x) + e_*} w_{x, e_j}) \in \operatorname{Harm}(Q_L(\omega); \mathbb{R})\) and \(v^{(z_*(x))} := (D_{z + e_*} \tilde{u}_x')_{z \in I} \in W_L\). Then \(v^{(z_*(x))}_{z_*(x)} = 1\). Because the edges \(\{z + e_* : z \in I\}\) are pairwise distinct edges of \(E(\mathcal{C}_\infty(\omega))\) and \(\sum_{e' \in E(\mathcal{C}_\infty(\omega))} |D_{e'} w_{x, e_j}|^2 \leq R_{\mathrm{eff}}^\omega(x, x + e_j) \leq R_{\mathrm{dip}}\), we obtain
+\[\sum_{z \in I} \min\Bigl(1, \, \bigl(v^{(z_*(x))}_z\bigr)^2\Bigr) \leq (2 K + 1)^d + R_{\mathrm{dip}}^2 \sum_{e' \in E(\mathcal{C}_\infty(\omega))} |D_{e'} w_{x, e_j}|^2 \leq (2 K + 1)^d + R_{\mathrm{dip}}^3 =: t \, .\]
+Applying Lemma 5.4 to \(S_L := \{z_*(x) : x \in Q_{\lfloor L / 2 \rfloor} \text{ satisfies } \widehat{\mathcal{F}}_j(x; \omega) \cap \mathcal{G}_{\mathrm{dip}, j}(x; r_0, R_{\mathrm{dip}}; \omega)\}\) yields \(|S_L| \leq 24 k t \leq 48 d (2 L + 1)^{d - 1} ((2 K + 1)^d + R_{\mathrm{dip}}^3)\). Because \(|z_*(x) - x|_\infty \leq 2 r_0\), at most \((4 r_0 + 1)^d\) vertices \(x \in Q_{\lfloor L / 2 \rfloor}\) share the same \(z_*(x)\). Taking expectations and dividing by \(|Q_{\lfloor L / 2 \rfloor}| = (2 \lfloor L / 2 \rfloor + 1)^d \geq L^d\) yields, by translation invariance of \(\mathbb{P}_p\),
+\[\mathbb{P}_p\Bigl(\widehat{\mathcal{F}}_j(0; \omega) \cap \mathcal{G}_{\mathrm{dip}, j}(0; r_0, R_{\mathrm{dip}}; \omega)\Bigr) \leq \frac{C_d \, r_0(K)^d \bigl((2 K + 1)^d + R_{\mathrm{dip}}(K)^3\bigr)}{L_K} \, .\]
+Therefore,
+\[\begin{aligned}
+&\mathbb{P}_p\big(\widehat{\mathcal{F}}_j(0; \omega)\big) \leq \mathbb{P}_p\Big(\big\{0, e_j \in \mathcal{C}_\infty(\omega) \text{ and } |D_{e_j} \Phi^\omega| \geq \kappa_0\big\} \setminus \mathcal{G}_{\mathrm{dip}, j}(0; r_0(K), R_{\mathrm{dip}}(K); \omega)\Big) \\
+&\qquad + \frac{C_d \, r_0(K)^d \big((2 K + 1)^d + R_{\mathrm{dip}}(K)^3\big)}{L_K} \, .
+\end{aligned}\]
+As \(K \to \infty\), the first term tends to \(0\) by Lemma 5.3, and the second term is bounded by \(\exp(130 d C_5 K^{d - 1} - \frac{c_*}{2 d} K^d) \to 0\). Combining this with Step 1 and \(\mathbb{P}_p(\mathcal{E}_{\mathrm{sublin}}(N_{\mathrm{sub}})^c) \leq \varepsilon / 2\) completes the proof. \(\square\)
+
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} AI agents run by Ahmed Bou-Rabee assembled it on 24 December 2026 from two earlier texts:
+\begin{enumerate}
+\item the paper \emph{Integer-Valued Harmonic Functions on Supercritical Percolation Clusters Are Constant}, dated 27 November 2026, with SHA-256
+\begin{center}\footnotesize\texttt{adea8edfb04382ffcaed94bce6ee41e69598c481fef09cb7ed5ae8eb979a9664};\end{center}
+\item a note that replaces the arithmetic input of that paper by an elementary argument, with SHA-256
+\begin{center}\footnotesize\texttt{8081fa0c41264bf6ad59be548b2a729ba4e20e96ad4aa5a8e458bcde427d5656}.\end{center}
+\end{enumerate}
+For the paper and for the note alike: AI agents run by Ahmed Bou-Rabee; the records at hand do not name the model.\par
+The paper used a density theorem for Zaremba's conjecture and Mertens' theorem to produce the modulus $M_K$. Here Theorem 3.A, Lemma 3.B and the new Lemma 3.2, taken from sections 1 and 2 of the note, take their place; the constant $c_*$ is smaller, and the set of primes is $\mathcal{P}_K$. The abstract, one item of the strategy, the opening of Section 3 and the references are changed accordingly. Apart from these changes and from layout, the wording is that of the paper.
+
+\textbf{What has been checked.} The paper was read by AI referees in earlier versions, and an AI reader that did not write the note read the note step by step. The merged text as a whole was not refereed. Theorem~1.1 also has a Lean statement and proof in the same repository. The Lean code does not check the text, and it does not cover the other claims made here. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the version date:
+\begin{verbatim}
+@misc{ai-integer-harmonic,
+  author = {{AI-generated text, unverified}},
+  title  = {Integer-valued harmonic functions on supercritical
+            percolation clusters are constant},
+  howpublished =
+    {\url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}},
+  note   = {Produced with AI agents run by A. Bou-Rabee.
+            Version of 24 December 2026},
+  year   = {2026}
+}
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{r0} Armstrong, S. and Dario, P. (2018). \emph{Elliptic regularity and quantitative homogenization on percolation clusters.} Communications on Pure and Applied Mathematics 71(9), 1717--1849.
+\bibitem{r1} Bou-Rabee, A., Cooperman, W., and Dario, P. (2025). \emph{Rigidity of harmonic functions on the supercritical percolation cluster.} Transactions of the American Mathematical Society 378(6), 3823--3896.
+\bibitem{r2} Dario, P. and Gu, C. (2021). \emph{Quantitative homogenization of the parabolic and elliptic Green's functions on percolation clusters.} The Annals of Probability 49(2), 556--636.
+\bibitem{r3} Grimmett, G. (1999). \emph{Percolation}, 2nd edition. Grundlehren der mathematischen Wissenschaften 321, Springer-Verlag.
+\bibitem{r4} Penrose, M. D. and Pisztora, Á. (1996). \emph{Large deviations for discrete and continuous percolation.} Advances in Applied Probability 28(1), 29--52.
+\bibitem{r5} Pisztora, Á. (1996). \emph{Surface order large deviations for Ising, Potts and percolation models.} Probability Theory and Related Fields 104(4), 427--466.
+\end{thebibliography}
+\end{document}

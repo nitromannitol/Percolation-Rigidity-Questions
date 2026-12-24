@@ -63,14 +63,14 @@ jobs:
             one-v1-lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
       - name: Forbidden tokens
-        run: python3 -I scripts/forbidden.py RapidDecay RigidityZeroSets
+        run: python3 -I scripts/forbidden.py IntegerRigidity RapidDecay RigidityZeroSets
 
       - name: Build, with no warning in this repository
         shell: bash
         run: |
           set -o pipefail
           lake build 2>&1 | tee production-build.log
-          if grep -E '^(warning|error): (RapidDecay|RigidityZeroSets)' production-build.log; then
+          if grep -E '^(warning|error): (IntegerRigidity|RapidDecay|RigidityZeroSets)' production-build.log; then
             echo "The build must have no warnings and no errors."
             exit 1
           fi
